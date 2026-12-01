@@ -4,7 +4,7 @@ export interface Milestone {
     title: string;
     subTitle?: string;
     period: string;
-    badge: "ACTUAL" | "ACADÉMICO" | "TÉCNICO";
+    badge: "ACTUAL" | "ACADÉMICO" | "TÉCNICO" | "PRÁCTICAS";
     description: string;
     detail: MilestoneDetail;
 }

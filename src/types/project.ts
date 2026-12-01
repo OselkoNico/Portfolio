@@ -1,9 +1,12 @@
+export type ProjectCategory = "Angular" | "React" | "Node.js & Backend" | "Full Stack";
+
 export interface Project {
     id: string;
     title: string;
     description: string;
+    longDescription?: string;
     tag: string;
-    category: ("Angular" | "React" | "Node.js & Backend" | "Full Stack")[];
+    category: ProjectCategory[];
     tech: string[];
     links: {
         label: string;

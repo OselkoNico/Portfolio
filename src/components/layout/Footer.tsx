@@ -1,36 +1,40 @@
 import { MapPin, ArrowUp, Copyright, Mail } from "lucide-react";
 import { SiGithub } from "react-icons/si";
+import { CONTACT_EMAIL, GITHUB_URL } from "../../data/contact";
+
+const footerLinkClass = "flex items-center gap-2 px-3 py-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 transition-colors";
 
 export default function Footer() {
-    
+
     function scrollToTop() {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
     }
 
     return(
-        <footer className="flex justify-between items-center px-8 py-6 bg-[#070d18]">
+        <footer className="flex flex-col md:flex-row md:justify-between md:items-center gap-4 px-4 sm:px-6 lg:px-8 py-6 bg-night-deep text-sm text-slate-300">
             <div className="flex flex-col gap-1">
                 <p className="flex items-center gap-2">
-                    <MapPin size={14} className="text-cyan-300"/>
-                    Sopela, Bizcaia • FullStack Developer
+                    <MapPin size={14} className="shrink-0 text-cyan-300" aria-hidden="true" />
+                    Sopela, Bizkaia • FullStack Developer
                 </p>
                 <p className="flex items-center gap-2">
-                    <Copyright size={14} />
+                    <Copyright size={14} className="shrink-0" aria-hidden="true" />
                     2026 Osel Francisco Nicolás Benitez. Hecho con TypeScript y Tailwind.
                 </p>
             </div>
 
-            <div className="flex items-center gap-4">
-                <a href="mailto:oselfrancisco.nb@gmail.com" className="flex items-center gap-2 px-3 py-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
-                    <Mail size={20} /> Email
+            <div className="flex flex-wrap items-center gap-2 -ml-3 md:ml-0">
+                <a href={`mailto:${CONTACT_EMAIL}`} className={footerLinkClass}>
+                    <Mail size={20} aria-hidden="true" /> Email
                 </a>
 
-                <a href="https://github.com/OselkoNico" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-3 py-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
-                    <SiGithub size={20} /> GitHub
+                <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className={footerLinkClass}>
+                    <SiGithub size={20} aria-hidden="true" /> GitHub
                 </a>
 
-                <button onClick={scrollToTop} className="flex items-center gap-2 px-3 py-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer">
-                    <ArrowUp size={20} /> Subir
+                <button type="button" onClick={scrollToTop} className={`${footerLinkClass} cursor-pointer`}>
+                    <ArrowUp size={20} aria-hidden="true" /> Subir
                 </button>
             </div>
         </footer>

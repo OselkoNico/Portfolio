@@ -1,5 +1,7 @@
 import type { IconName, IconSkillBrand, IconSkillGeneric } from "./icon";
 
+export type SkillLevel = "Consolidado" | "Fundamentos sólidos" | "En formación";
+
 export interface Skill {
     id: string;
     icon: SkillIcon;
@@ -11,18 +13,19 @@ export interface Skill {
         label: string;
         value: string;
     };
-    percentage?: number;
     subSkills?: string[];
     focus?: string;
-    level?: string;
+    level?: SkillLevel;
 }
 
 export interface SkillCategory {
+    id: string;
+    filterLabel: string;
     title: string;
     icon: IconName;
     skills: Skill[];
 }
 
 type SkillIcon =
-  | { source: "brand"; name: IconSkillBrand }
-  | { source: "generic"; name: IconSkillGeneric };
+    | { source: "brand"; name: IconSkillBrand }
+    | { source: "generic"; name: IconSkillGeneric };

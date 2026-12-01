@@ -1,3 +1,15 @@
+import ProjectsGrid from "../sections/ProjectsGrid"
+import ProjectsHeader from "../sections/ProjectsHeader"
+import { projects } from "../data/projects"
+import { useProjectFilter } from "../hooks/useProjectFilter"
+
 export default function Projects() {
-    return <h1 className="text-white text-3x1 p-8">Proyectos</h1>
+    const { activeFilter, setActiveFilter, filteredProjects } = useProjectFilter(projects);
+
+    return(
+        <>
+            <ProjectsHeader activeFilter={activeFilter} onFilterChange={setActiveFilter} />
+            <ProjectsGrid projects={filteredProjects} />
+        </>
+    )
 }

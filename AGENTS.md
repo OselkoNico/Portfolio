@@ -301,4 +301,5 @@ Medido el 2026-12-01 en `feature/projects-page` (`b431df1`), actualizado tras el
 | 2026-12-01 | Skills de diseño: Impeccable (sin hook) y `/jury` | Pulir el diseño de los mockups sin rehacerlo |
 | 2026-12-01 | Despliegue en Vercel; el formulario envía con una función `api/contact.ts` y Resend; validación compartida en `utils/validateContactForm.ts` | Envío real sin un segundo servidor y sin exponer la clave |
 | 2026-12-01 | El teléfono no se publica en la web | Privacidad; va en el CV descargable |
+| 2026-12-01 | Excepción a §A15: ramas encadenadas `feature/responsive-design` → `feature/skills-page` → `feature/about-page` → `feature/contact-api`, que salen de `feature/projects-page` sin fusionar | Los cambios dependen unos de otros; se fusionan en ese orden |
 | — | Pendientes: librería de i18n, activar `strict`, dominio propio para Resend, regla de rate limit en el panel de Vercel | — |

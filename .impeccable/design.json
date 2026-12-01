@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T17:21:56.539224+00:00",
+  "title": "Design System: Portfolio de Osel F. Nicolás Benitez",
+  "extensions": {
+    "colorMeta": {
+      "cyan-signal": {
+        "role": "primary",
+        "displayName": "Cian señal",
+        "tonalRamp": [
+          "#083344",
+          "#164e63",
+          "#155e75",
+          "#0e7490",
+          "#0891b2",
+          "#22d3ee",
+          "#67e8f9",
+          "#cffafe"
+        ]
+      },
+      "cyan-soft": {
+        "role": "primary",
+        "displayName": "Cian suave",
+        "tonalRamp": [
+          "#083344",
+          "#164e63",
+          "#155e75",
+          "#0e7490",
+          "#0891b2",
+          "#22d3ee",
+          "#67e8f9",
+          "#cffafe"
+        ]
+      },
+      "blue-depth": {
+        "role": "secondary",
+        "displayName": "Azul profundo",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#3b82f6",
+          "#93c5fd",
+          "#dbeafe"
+        ]
+      },
+      "violet-keyword": {
+        "role": "tertiary",
+        "displayName": "Violeta palabra clave",
+        "tonalRamp": [
+          "#3b0764",
+          "#581c87",
+          "#6b21a8",
+          "#7e22ce",
+          "#a855f7",
+          "#d8b4fe",
+          "#e9d5ff",
+          "#faf5ff"
+        ]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Noche",
+        "tonalRamp": [
+          "#03060c",
+          "#070d18",
+          "#0a1120",
+          "#111a2e",
+          "#1a2540",
+          "#2a3656",
+          "#4a5677",
+          "#8b95b0"
+        ]
+      },
+      "night-deep": {
+        "role": "neutral",
+        "displayName": "Noche profunda",
+        "tonalRamp": [
+          "#03060c",
+          "#070d18",
+          "#0a1120",
+          "#111a2e",
+          "#1a2540",
+          "#2a3656",
+          "#4a5677",
+          "#8b95b0"
+        ]
+      },
+      "slate-surface": {
+        "role": "neutral",
+        "displayName": "Pizarra superficie",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "slate-raised": {
+        "role": "neutral",
+        "displayName": "Pizarra elevada",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "slate-line": {
+        "role": "neutral",
+        "displayName": "Pizarra línea",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "text-strong": {
+        "role": "neutral",
+        "displayName": "Texto fuerte",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "text-body": {
+        "role": "neutral",
+        "displayName": "Texto de cuerpo",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Texto apagado",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "El nombre en el Hero; único h1 de Inicio."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "h1 de las páginas interiores."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h2 de cada sección."
+      },
+      "card-title": {
+        "displayName": "Card title",
+        "purpose": "h3 dentro de las tarjetas."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Introducciones, máx. 65ch."
+      },
+      "body-sm": {
+        "displayName": "Body small",
+        "purpose": "Descripciones de tarjetas y banners."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Rótulos de sección y etiquetas, en mayúsculas."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Solo dentro de CodeWindow."
+      }
+    },
+    "shadows": [
+      {
+        "name": "brillo-accion",
+        "value": "0 0 10px rgba(34,211,238,0.5)",
+        "purpose": "Botón principal."
+      },
+      {
+        "name": "halo-pieza",
+        "value": "0 0 40px rgba(34,211,238,0.15)",
+        "purpose": "Tarjeta de perfil y código del Hero."
+      }
+    ],
+    "motion": [
+      {
+        "name": "transicion-color",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "transition-colors de Tailwind en hovers; se anula con prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px (navegación completa)"
+      },
+      {
+        "name": "2xl",
+        "value": "1536px"
+      },
+      {
+        "name": "base-112",
+        "value": "1920px (html 112.5%)"
+      },
+      {
+        "name": "base-125",
+        "value": "2560px (html 125%)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal de la pantalla; la única que brilla.",
+      "html": "<button class=\"ds-btn-primary\">Ver proyectos <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border:0;border-radius:8px;font-weight:600;color:#000;background:linear-gradient(to right,#22d3ee,#3b82f6);box-shadow:0 0 10px rgba(34,211,238,.5);cursor:pointer;transition:filter .15s}.ds-btn-primary:hover{filter:brightness(1.1)}.ds-btn-primary:focus-visible{outline:2px solid #22d3ee;outline-offset:2px}"
+    },
+    {
+      "name": "Botón secundario",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Segunda acción (Ver CV).",
+      "html": "<button class=\"ds-btn-secondary\">Ver CV</button>",
+      "css": ".ds-btn-secondary{padding:12px 24px;border:1px solid #475569;border-radius:8px;font-weight:600;color:#fff;background:#1e293b;cursor:pointer;transition:background .15s}.ds-btn-secondary:hover{background:#334155}.ds-btn-secondary:focus-visible{outline:2px solid #22d3ee;outline-offset:2px}"
+    },
+    {
+      "name": "Botón discreto",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Acciones de banner y copiar email.",
+      "html": "<button class=\"ds-btn-quiet\">Copiar email</button>",
+      "css": ".ds-btn-quiet{padding:8px 16px;border:0;border-radius:8px;font-size:14px;color:#cbd5e1;background:#334155;cursor:pointer;transition:background .15s}.ds-btn-quiet:hover{background:#475569}.ds-btn-quiet:focus-visible{outline:2px solid #22d3ee;outline-offset:2px}"
+    },
+    {
+      "name": "Navegación",
+      "kind": "nav",
+      "refersTo": "nav-link-active",
+      "description": "Grupo de enlaces en píldora; el activo en cian.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link is-active\" href=\"#\">Inicio</a><a class=\"ds-nav-link\" href=\"#\">Proyectos</a><a class=\"ds-nav-link\" href=\"#\">Aptitudes</a></nav>",
+      "css": ".ds-nav{display:inline-flex;gap:4px;padding:4px;background:rgba(30,41,59,.5);border:1px solid #1e293b;border-radius:9999px}.ds-nav-link{padding:8px 16px;border-radius:9999px;color:#94a3b8;text-decoration:none;transition:color .15s}.ds-nav-link:hover{color:#fff}.ds-nav-link.is-active{background:#22d3ee;color:#020617;font-weight:500}.ds-nav-link:focus-visible{outline:2px solid #22d3ee;outline-offset:2px}"
+    },
+    {
+      "name": "Etiqueta de tecnología",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Única forma de pintar una tecnología.",
+      "html": "<span class=\"ds-tag\">TypeScript</span>",
+      "css": ".ds-tag{display:inline-block;padding:4px 8px;border-radius:4px;font-size:12px;color:#67e8f9;background:#1e293b}"
+    },
+    {
+      "name": "Estado disponible",
+      "kind": "chip",
+      "refersTo": "status-pill",
+      "description": "OPEN TO WORK en la navegación.",
+      "html": "<span class=\"ds-status\"><span class=\"ds-dot\"></span>OPEN TO WORK</span>",
+      "css": ".ds-status{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:9999px;font-size:12px;font-weight:500;color:#22d3ee;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3)}.ds-dot{width:6px;height:6px;border-radius:9999px;background:#22d3ee}"
+    },
+    {
+      "name": "Tarjeta",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Contenedor de proyectos y especialidades.",
+      "html": "<div class=\"ds-card\"><span class=\"ds-card-label\">CAPA DE CLIENTE</span><h3 class=\"ds-card-title\">Frontend Moderno</h3><p class=\"ds-card-text\">Interfaces reactivas y accesibles.</p></div>",
+      "css": ".ds-card{padding:24px;border-radius:12px;background:#0f172a;border:1px solid #1e293b;display:flex;flex-direction:column;gap:8px;max-width:320px}.ds-card-label{font-size:12px;font-weight:500;letter-spacing:.025em;color:#67e8f9}.ds-card-title{margin:0;font-size:18px;font-weight:700;color:#fff}.ds-card-text{margin:0;font-size:14px;color:rgba(203,213,225,.9)}"
+    },
+    {
+      "name": "Ventana de código",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Pieza firma del Hero.",
+      "html": "<div class=\"ds-code\"><div class=\"ds-code-bar\"><span style=\"background:#ef4444\"></span><span style=\"background:#eab308\"></span><span style=\"background:#22c55e\"></span><em>developer.config.ts</em></div><pre><b>const</b> developer = {\n  location: <i>\"Sopela, Bizkaia\"</i>\n};</pre></div>",
+      "css": ".ds-code{background:#070d18;border:1px solid #334155;border-radius:8px;overflow:hidden;max-width:360px}.ds-code-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #334155}.ds-code-bar span{width:12px;height:12px;border-radius:9999px}.ds-code-bar em{margin-left:auto;font-style:normal;font-size:12px;color:#94a3b8}.ds-code pre{margin:0;padding:16px;font:14px/1.45 ui-monospace,Menlo,monospace;color:#fff}.ds-code b{font-weight:400;color:#d8b4fe}.ds-code i{font-style:normal;color:#67e8f9}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La consola del oficio",
+    "overview": "Un IDE de noche en el que alguien que viene del oficio enseña su trabajo. Fondo azul noche, superficies planas separadas por bordes de pizarra y una sola luz, el cian, para lo que importa.",
+    "keyCharacteristics": [
+      "Tema oscuro único (color-scheme: dark), sin modo claro.",
+      "Un acento: cian. El azul solo aparece como final del degradado del botón principal.",
+      "Plano por defecto, con bordes slate-700 / slate-800; el brillo cian es la única profundidad.",
+      "Rótulo pequeño en cian con punto encima de cada título de sección, como en los mockups.",
+      "Todo en rem: la base sube a 112,5 % desde 1920 px y a 125 % desde 2560 px."
+    ],
+    "rules": [
+      {
+        "name": "La regla de la única luz",
+        "body": "El cian es la única señal de color de la interfaz. Si una pantalla tiene cian en más sitios que la acción principal, el estado y los datos técnicos, sobra alguno.",
+        "section": "colors"
+      },
+      {
+        "name": "La regla del cian único",
+        "body": "El cian de rótulos y acentos es cyan-400; el de etiquetas y valores de código es cyan-300. No se usan hex sueltos.",
+        "section": "colors"
+      },
+      {
+        "name": "La regla del título equilibrado",
+        "body": "Los títulos de varias líneas llevan text-balance.",
+        "section": "typography"
+      },
+      {
+        "name": "La regla del brillo escaso",
+        "body": "El brillo cian se reserva a la acción principal y a una pieza destacada por pantalla. El resto, plano y con borde.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do usar bg-night / bg-night-deep y la paleta slate / cyan de Tailwind; nada de hex sueltos en className.",
+      "Do usar la terna de márgenes px-4 sm:px-6 lg:px-8 y el contenedor max-w-screen-2xl mx-auto en cada sección.",
+      "Do pintar las tecnologías con Tag y los rótulos de sección con Eyebrow.",
+      "Do dar 8px a los controles y 12px a los paneles.",
+      "Do probar cada pantalla a 375 px, 1440 px y en un monitor grande, sin scroll horizontal.",
+      "Do poner aria-hidden=\"true\" a los iconos decorativos y aria-label a los botones que solo tienen icono."
+    ],
+    "donts": [
+      "Don't usar texto con degradado (el subtítulo del Hero es cian liso, como en el mockup).",
+      "Don't usar emojis como iconos; los iconos salen de lucide-react o react-icons.",
+      "Don't añadir un segundo color de acento ni usar el violeta fuera del código.",
+      "Don't añadir sombras a tarjetas o banners para darles importancia.",
+      "Don't copiar cifras, métricas o textos de relleno de los mockups (cobertura, latencias, «0 días»…)."
+    ]
+  }
+}

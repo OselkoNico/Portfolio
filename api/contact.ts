@@ -1,5 +1,5 @@
-import { hasContactFormErrors, validateContactForm } from "../src/utils/validateContactForm.ts";
-import type { ContactForm } from "../src/types/contactForm.ts";
+import { hasContactFormErrors, validateContactForm } from "../src/utils/validateContactForm.js";
+import type { ContactForm } from "../src/types/contactForm.js";
 
 const MAX_BODY_BYTES = 10 * 1024;
 const RESEND_TIMEOUT_MS = 8000;

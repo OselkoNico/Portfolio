@@ -1,73 +1,75 @@
 import { NavLink, Link } from "react-router-dom";
 import { useState } from "react";
-import type { NavItem } from "../../types/navLink";
-import { CircleDot, FileDown, Share2, CopyCheck } from "lucide-react";
-import { SiGithub } from "react-icons/si";
+import { CircleDot, Menu, X } from "lucide-react";
+import NavActions from "./NavActions";
+import { navigation, AVAILABILITY_STATUS } from "../../data/navigation";
+
+function getDesktopLinkClass({ isActive }: { isActive: boolean }) {
+    return isActive
+        ? "text-slate-950 bg-cyan-400 font-medium rounded-full px-4 py-2"
+        : "text-slate-400 hover:text-white rounded-full px-4 py-2 transition-colors";
+}
+
+function getMobileLinkClass({ isActive }: { isActive: boolean }) {
+    return isActive
+        ? "text-slate-950 bg-cyan-400 font-medium rounded-lg px-4 py-3"
+        : "text-slate-300 hover:text-white hover:bg-slate-800 rounded-lg px-4 py-3 transition-colors";
+}
 
 export default function Navbar() {
-    const navigation: NavItem[] = [
-        { label: "Inicio", path: "/" },
-        { label: "Proyectos", path: "/proyectos" },
-        { label: "Aptitudes", path: "/aptitudes" },
-        { label: "Sobre mí y Contacto", path: "/sobre-mi" }
-    ];
-
-    const availabilityStatus: string = "OPEN TO WORK";
-
-    const [isCopied, setIsCopied] = useState(false);
-
-    function copyWindow() {
-    navigator.clipboard.writeText(window.location.origin);
-    setIsCopied(true);
-    setTimeout(() => {
-        setIsCopied(false)
-    }, 2000)
-    }
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     return(
-        <nav className="flex justify-between items-center px-8 py-4 bg-[#070d18]">
+        <header className="bg-night-deep">
+            <nav aria-label="Principal" className="flex justify-between items-center gap-4 px-4 sm:px-6 lg:px-8 py-4">
+                <div className="flex items-center gap-4 min-w-0">
+                    <Link to="/" className="flex items-center gap-2 min-w-0" onClick={() => setIsMenuOpen(false)}>
+                        <CircleDot size={20} className="shrink-0" aria-hidden="true" />
+                        <span className="text-base sm:text-xl font-bold text-white truncate">Osel F. Nicolás Benitez</span>
+                    </Link>
 
-            <div className="flex items-center gap-4">
-                <Link to="/" className="flex items-center gap-2">
-                    <CircleDot size={20} />
-                    <span className="text-xl font-bold text-white">Osel F. Nicolás Benitez</span>
-                </Link>
-
-                    <span className="flex items-center gap-2 text-xs font-medium text-cyan-400 bg-cyan-400/10 border border-cyan-400/30 rounded-full px-3 py-1">
-                        <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full"></span>
-                        {availabilityStatus}
+                    <span className="hidden sm:flex items-center gap-2 shrink-0 text-xs font-medium text-cyan-400 bg-cyan-400/10 border border-cyan-400/30 rounded-full px-3 py-1">
+                        <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full" aria-hidden="true"></span>
+                        {AVAILABILITY_STATUS}
                     </span>
-            </div>
+                </div>
 
-            <div className="flex items-center gap-2">
-                {navigation.map((item) => (
-                    <NavLink
-                        key={item.label}
-                        to={item.path}
-                        className={({ isActive }) =>
-                            isActive
-                                ? "text-white bg-slate-800 rounded-full px-4 py-2"
-                                : "text-slate-400 px-4 py-2"
-                        }
-                    >
-                        {item.label}
-                    </NavLink>
-                ))}
-            </div>
+                <div className="hidden xl:flex items-center gap-1 p-1 bg-slate-800/50 border border-slate-800 rounded-full">
+                    {navigation.map((item) => (
+                        <NavLink key={item.path} to={item.path} className={getDesktopLinkClass}>
+                            {item.label}
+                        </NavLink>
+                    ))}
+                </div>
 
-            <div className="flex items-center gap-4">
-                <a href="/cv-osel-francisco-nicolas-benitez.pdf" className="flex items-center gap-2 px-3 py-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 transition-colors" download>
-                    <FileDown size={20} /> CV
-                </a>
+                <div className="hidden xl:block">
+                    <NavActions />
+                </div>
 
-                <a href="https://github.com/OselkoNico" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-3 py-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
-                    <SiGithub size={20} />
-                </a>
-
-                <button onClick={copyWindow} className="flex items-center gap-2 px-3 py-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer">
-                    {isCopied ? <CopyCheck size={20} /> : <Share2 size={20} />}
+                <button
+                    type="button"
+                    onClick={() => setIsMenuOpen(!isMenuOpen)}
+                    className="xl:hidden shrink-0 p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                    aria-expanded={isMenuOpen}
+                    aria-controls="mobile-menu"
+                    aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
+                >
+                    {isMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
                 </button>
-            </div>
-        </nav>
+            </nav>
+
+            {isMenuOpen && (
+                <div id="mobile-menu" className="xl:hidden flex flex-col gap-4 px-4 sm:px-6 lg:px-8 pb-6 border-b border-slate-800">
+                    <div className="flex flex-col gap-1">
+                        {navigation.map((item) => (
+                            <NavLink key={item.path} to={item.path} className={getMobileLinkClass} onClick={() => setIsMenuOpen(false)}>
+                                {item.label}
+                            </NavLink>
+                        ))}
+                    </div>
+                    <NavActions />
+                </div>
+            )}
+        </header>
     );
 }

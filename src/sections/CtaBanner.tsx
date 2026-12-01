@@ -1,32 +1,44 @@
 import { Terminal, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 interface CtaBannerProps {
     title: string;
     description: string;
     buttonLabel: string;
     buttonUrl: string;
+    buttonVariant?: "quiet" | "primary";
 }
 
-export default function CtaBanner({title, description, buttonLabel, buttonUrl}: CtaBannerProps) {
-    return(
-        <div className="flex items-center justify-between gap-8 px-8 py-6 max-w-[1476px] mx-auto bg-slate-800/50 border border-slate-700 rounded-xl mt-6">
-                <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-slate-700">
-                        <Terminal size={20} className="text-cyan-400" />
-                    </div>
-                    <div>
-                        <h3 className="text-base font-bold text-white">{ title }</h3>
-                        <p className="text-sm text-slate-400">{ description }</p>
-                    </div>
-                </div>
+const BUTTON_VARIANT_CLASSES = {
+    quiet: "text-slate-300 bg-slate-700 px-4 py-2 hover:bg-slate-600",
+    primary: "text-black font-semibold px-6 py-3 bg-linear-to-r from-cyan-400 to-blue-500 shadow-[0_0_10px_rgba(34,211,238,0.5)] hover:brightness-110"
+};
 
-                <a
-                    href={ buttonUrl }
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm text-slate-300 bg-slate-700 rounded-lg px-4 py-2 hover:bg-slate-600 transition-colors flex items-center gap-2 whitespace-nowrap">
-                        { buttonLabel } <ArrowUpRight size={16} />
-                </a>
+export default function CtaBanner({ title, description, buttonLabel, buttonUrl, buttonVariant = "quiet" }: CtaBannerProps) {
+    const buttonClass = `text-sm rounded-lg transition-colors motion-reduce:transition-none flex items-center gap-2 w-fit ${BUTTON_VARIANT_CLASSES[buttonVariant]}`;
+    const buttonContent = <>{buttonLabel} <ArrowUpRight size={16} aria-hidden="true" /></>;
+    const isInternal = buttonUrl.startsWith("/") && !buttonUrl.startsWith("//");
+    const Heading = isInternal ? "h2" : "h3";
+
+    return (
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 md:gap-8 p-6 md:px-8 bg-slate-800/50 border border-slate-700 rounded-xl">
+            <div className="flex items-center gap-4">
+                <div className="w-10 h-10 shrink-0 flex items-center justify-center rounded-lg bg-slate-700">
+                    <Terminal size={20} className="text-cyan-400" aria-hidden="true" />
+                </div>
+                <div>
+                    <Heading className="text-base font-bold text-white">{title}</Heading>
+                    <p className="text-sm text-slate-400">{description}</p>
+                </div>
             </div>
-    )
+
+            {isInternal ? (
+                <Link to={buttonUrl} className={buttonClass}>{buttonContent}</Link>
+            ) : (
+                <a href={buttonUrl} target="_blank" rel="noopener noreferrer" className={buttonClass}>
+                    {buttonContent}
+                </a>
+            )}
+        </div>
+    );
 }

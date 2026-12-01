@@ -2,6 +2,8 @@ import type { SkillCategory } from "../types/skill";
 
 export const skillCategories: SkillCategory[] = [
     {
+        id: "lenguajes",
+        filterLabel: "Lenguajes",
         title: "Lenguajes Núcleo",
         icon: "globe-code",
         skills: [
@@ -10,24 +12,24 @@ export const skillCategories: SkillCategory[] = [
                 icon: { source: "brand", name: "javascript" },
                 title: "JavaScript (ES6+)",
                 subTitle: "ECMAScript Moderno • Runtime Agnostic",
-                description: "Uso riguroso de concurrencia con Async/Await, programación funcional, closures, manipulación eficiente del DOM, context binding y herencia prototípica limpia.",
-                badge: "Fundamentos sólidos",
-                percentage: 50,
-                subSkills: ["Async/Await", "Closures", "DOM API", "Prototipos"]
+                description: "Uso JavaScript para escribir la lógica de aplicaciones web y trabajar con operaciones asíncronas.",
+                level: "Fundamentos sólidos",
+                subSkills: ["JavaScript ES6+", "Async/await", "Promesas"]
             },
             {
                 id: "typescript",
                 icon: { source: "brand", name: "typescript" },
                 title: "TypeScript",
                 subTitle: "Static Typing • Enterprise Reliability",
-                description: "Diseño de contratos robustos mediante interfaces, Generic constraints, tipos condicionales, Utility types y Type Guards para arquitecturas predecibles y mantenibles.",
-                badge: "En formación",
-                percentage: 43,
-                subSkills: ["Generics", "Type Guards", "Interfaces", "Discriminated Unions"]
+                description: "Uso interfaces y uniones para tipar los datos que pasan entre componentes y las respuestas de las APIs.",
+                level: "En formación",
+                subSkills: ["Interfaces", "Uniones de tipos", "Tipos de datos"]
             },
         ]
     },
     {
+        id: "frontend",
+        filterLabel: "Frontend",
         title: "Frontend & UI Architecture",
         icon: "monitor-pc",
         skills: [
@@ -35,46 +37,48 @@ export const skillCategories: SkillCategory[] = [
                 id: "angular",
                 icon: { source: "brand", name: "angular" },
                 title: "Angular",
-                description: "Arquitectura modular estructurada, componentes desacoplados, servicios singleton, inyección de dependencias (DI) jerárquica y enrutamiento con guards.",
-                badge: "Fundamentos sólidos",
-                subSkills: ["DI", "Modules", "Routing Guards"]
+                description: "En Gestión de Proveedores usé componentes independientes, formularios reactivos y un interceptor para enviar el token JWT.",
+                level: "Fundamentos sólidos",
+                subSkills: ["Componentes independientes", "Formularios reactivos", "Interceptores"]
             },
             {
                 id: "react-vite",
                 icon: { source: "brand", name: "react" },
                 title: "React & Vite",
-                description: "Ecosistema moderno con hooks personalizados (Custom Hooks), optimizaciones de ciclo de vida con memo/useMemo, Context API y flujos rápidos de bundle con Vite.",
-                badge: "Fundamentos sólidos",
-                subSkills: ["Custom Hooks", "Context API", "Vite SPA"]
+                description: "Construí la interfaz de Gestión de Pacientes con React y Vite. Separé la lógica de pacientes en un hook propio y las peticiones HTTP en un servicio.",
+                level: "Fundamentos sólidos",
+                subSkills: ["Hooks propios", "Vite", "Servicios HTTP"]
             },
             {
                 id: "rxjs",
                 icon: { source: "brand", name: "rxjs" },
                 title: "RxJS",
-                description: "Programación reactiva funcional: Observables, BehaviorSubjects, gestión de streams asíncronos y operadores analíticos de transformación (switchMap, debounceTime).",
-                badge: "En formación",
-                subSkills: ["Observables", "Subjects", "Pipes"]
+                description: "Usé RxJS en Gestión de Proveedores para esperar a que el usuario deje de escribir antes de lanzar una búsqueda.",
+                level: "En formación",
+                subSkills: ["Observables", "Operadores", "Búsqueda con antirrebote"]
             },
             {
                 id: "redux-context",
                 icon: { source: "brand", name: "redux" },
                 title: "Redux & Context",
-                description: "Gestión de estado global escalable y predecible, inmutabilidad de datos, dispatchers asíncronos y partición de stores para reducir re-renders innecesarios.",
-                badge: "En formación",
-                subSkills: ["Redux Toolkit", "State Slices", "Immutability"]
+                description: "Conozco Redux por la formación. Sigo practicando cómo compartir estado entre componentes de React.",
+                level: "En formación",
+                subSkills: ["Estado compartido", "Redux"]
             },
             {
                 id: "html5",
                 icon: { source: "brand", name: "html" },
                 title: "HTML5 Semántico & Tailwind CSS",
-                description: "Diseño adaptativo Mobile-First, layouts con CSS Grid y Flexbox avanzado, microanimaciones de alto rendimiento e integración de accesibilidad WCAG y buenas prácticas SEO.",
-                badge: "Consolidado",
-                subSkills: ["CSS Grid/Flex", "Tailwind Utility-First", "WCAG A11y", "Responsive Ergonomics"]
+                description: "Uso HTML semántico y Tailwind CSS para adaptar la interfaz de este portfolio a móvil y escritorio.",
+                level: "Consolidado",
+                subSkills: ["HTML semántico", "Tailwind CSS", "Diseño adaptable"]
 
             }
         ]
     },
     {
+        id: "backend",
+        filterLabel: "Backend & API",
         title: "Backend & Arquitectura",
         icon: "server",
         skills: [
@@ -82,33 +86,35 @@ export const skillCategories: SkillCategory[] = [
                 id: "nodejs",
                 icon: { source: "brand", name: "node.js" },
                 title: "Node.js",
-                description: "Arquitectura no bloqueante en servidor, aprovechamiento profundo del Event Loop, manejo eficiente de Buffer y Streams.",
+                description: "Uso Node.js para crear APIs REST con Express y conectarlas a MySQL o MongoDB.",
                 focus: "Server Runtime"
             },
             {
                 id: "express",
                 icon: { source: "brand", name: "express" },
                 title: "Express",
-                description: "Diseño de pipelines modulares, middlewares de autenticación y validación, gestión centralizada y segura de errores.",
+                description: "En mis APIs separo las rutas de la validación y la lógica de cada operación. En la API de suministros centralicé el manejo de errores.",
                 focus: "Middleware Stack"
             },
             {
                 id: "api-restful",
                 icon: { source: "generic", name: "network" },
                 title: "APIs RESTful",
-                description: "Endpoints semánticos estandarizados, códigos de estado HTTP precisos, contratos versionados y schemas validados.",
+                description: "Diseño rutas para dar de alta, consultar, actualizar y eliminar registros. Valido los datos y devuelvo un código HTTP según el resultado.",
                 focus: "API Design"
             },
             {
                 id: "jwt-auth",
                 icon: { source: "generic", name: "key-round" },
                 title: "JWT & Auth",
-                description: "Autenticación stateless, esquemas Access/Refresh Tokens seguros, hashing robusto con Bcrypt y Role-Based Access Control.",
+                description: "En la API de Proveedores usé JWT para el inicio de sesión, bcrypt para proteger las contraseñas y roles para controlar los permisos.",
                 focus: "Security • RBAC"
             }
         ]
     },
     {
+        id: "bases-de-datos",
+        filterLabel: "Bases de datos",
         title: "Persistencia & Bases de Datos",
         icon: "database",
         skills: [
@@ -116,7 +122,7 @@ export const skillCategories: SkillCategory[] = [
                 id: "mysql",
                 icon: { source: "brand", name: "mysql" },
                 title: "MySQL",
-                description: "Diseño relacional 3NF, relaciones foráneas (1:N, N:M), consultas optimizadas con JOINs, creación de índices compuestos y transacciones ACID.",
+                description: "En Gestión de Proveedores usé MySQL para guardar usuarios y proveedores, y para consultar el catálogo con búsqueda y paginación.",
                 badge: "RELACIONAL",
                 focus: "Optimización SQL",
                 level: "Consolidado"
@@ -125,7 +131,7 @@ export const skillCategories: SkillCategory[] = [
                 id: "mongodb",
                 icon: { source: "brand", name: "mongodb" },
                 title: "MongoDB",
-                description: "Almacenamiento NoSQL orientado a documentos BSON, pipeline de agregación, colecciones desacopladas y modelado de datos desnormalizados de alto rendimiento.",
+                description: "Uso MongoDB para guardar el catálogo de la API de suministros. Cada artículo se consulta mediante su SKU.",
                 badge: "NOSQL",
                 focus: "Aggregation Pipeline",
                 level: "Fundamentos sólidos"
@@ -134,7 +140,7 @@ export const skillCategories: SkillCategory[] = [
                 id: "mongoose",
                 icon: { source: "brand", name: "mongoose" },
                 title: "Mongoose",
-                description: "Modelado de esquemas fuertemente tipados, hooks pre/post save, middlewares de validación a nivel de modelo y population eficiente entre colecciones.",
+                description: "Definí el esquema de artículos y sus reglas de validación con Mongoose en la API de suministros.",
                 badge: "ODM LAYER",
                 focus: "Schema Validation",
                 level: "En formación"
@@ -142,6 +148,8 @@ export const skillCategories: SkillCategory[] = [
         ]
     },
     {
+        id: "testing-devops",
+        filterLabel: "Testing & DevOps",
         title: "Testing, DevOps & Herramientas",
         icon: "robot-arm",
         skills: [
@@ -149,42 +157,74 @@ export const skillCategories: SkillCategory[] = [
                 id: "vitest-supertest",
                 icon: { source: "brand", name: "vitest" },
                 title: "Vitest & Supertest",
-                description: "Testing unitario ágil con Vitest simulando dependencias complejas. Pruebas de integración para endpoints HTTP con Supertest verificando contratos reales.",
+                description: "Uso Vitest y Supertest para comprobar las respuestas HTTP de las APIs de Gestión de Proveedores y Gestión de Pacientes.",
                 badge: "UNIT • INTEGRATION",
-                subSkills: ["TDD Basics", "Mocks & Spies", "HTTP Assertions"]
+                subSkills: ["Vitest", "Peticiones HTTP", "Códigos de estado"]
             },
             {
                 id: "jest-cypress",
                 icon: { source: "brand", name: "jest" },
                 title: "Jest & Cypress",
-                description: "Suites de pruebas en frontend y backend, comprobación de snapshots de interfaz y testing End-to-End simulando interacción real del usuario en el navegador.",
+                description: "Vi Jest y Cypress durante la formación para escribir pruebas automatizadas.",
                 badge: "E2E • COMPONENTS",
-                subSkills: ["E2E Flows", "UI Coverage", "Regression Checks"]
+                subSkills: ["Jest", "Pruebas de navegador con Cypress"]
             },
             {
                 id: "git-github",
                 icon: { source: "brand", name: "git" },
                 title: "Git & GitHub",
-                description: "Gestión estricta de ramas (GitFlow), resolución controlada de conflictos, commits semánticos, apertura de Pull Requests y revisiones de código en equipo.",
+                description: "Uso Git y GitHub para organizar cambios en ramas y abrir pull requests. En las prácticas participo en revisiones de código.",
                 badge: "VERSION CONTROL",
-                subSkills: ["Semantic Commits", "Code Reviews", "Branching Strategy"]
+                subSkills: ["Ramas", "Pull requests", "Revisión de código"]
             },
             {
                 id: "github-actions",
                 icon: { source: "brand", name: "github-actions" },
                 title: "GitHub Actions",
-                description: "Configuración de pipelines CI/CD automatizados para validación linter, compilación de TypeScript y ejecución de test en cada push y PR.",
+                description: "Configuré GitHub Actions en la API de Proveedores para ejecutar las pruebas con cada push y pull request.",
                 badge: "AUTOMATION",
-                subSkills: ["Workflows YAML", "CI Gates", "Build Automation"]
+                subSkills: ["Flujos en YAML", "Pruebas automatizadas"]
             },
             {
                 id: "docker",
                 icon: { source: "brand", name: "docker" },
                 title: "Docker",
-                description: "Contenedorización de entornos de desarrollo, creación de Dockerfiles eficientes, multi-stage builds, orquestación local de base de datos + backend vía Docker Compose.",
+                description: "Trabajé con Dockerfile y Docker Compose durante la formación.",
                 badge: "CONTAINERS",
-                subBadge: { label: "ESTADO DE USO", value: "Dev • Compose Stack"},
-                subSkills: ["Dockerfile", "Docker Compose", "Container Isolation"]
+                subBadge: { label: "ESTADO DE USO", value: "Formación"},
+                subSkills: ["Dockerfile", "Docker Compose"]
+            }
+        ]
+    },
+    {
+        id: "ia",
+        title: "IA aplicada al desarrollo",
+        filterLabel: "IA aplicada",
+        icon: "sparkles",
+        skills: [
+            {
+                id: "claude-code",
+                icon: { source: "brand", name: "claude" },
+                title: "Claude Code",
+                badge: "USO DIARIO",
+                description: "Lo uso a diario para desarrollar, depurar y documentar. He creado skills propias que automatizan la documentación de tickets, pull requests y commits, manteniendo siempre la revisión del código.",
+                subSkills: ["Skills propias", "Documentación de PRs", "Revisión de código"]
+            },
+            {
+                id: "llm-agentes",
+                icon: { source: "generic", name: "bot" },
+                title: "LLM y agentes",
+                badge: "EN APRENDIZAJE",
+                description: "Estoy aprendiendo cómo funcionan los modelos de lenguaje y los agentes, y cómo integrarlos en aplicaciones web.",
+                subSkills: ["LLM", "Agentes", "Integración web"]
+            },
+            {
+                id: "prompt-engineering",
+                icon: { source: "generic", name: "message-square-code" },
+                title: "Prompt engineering",
+                badge: "PRÁCTICA",
+                description: "Redacto instrucciones claras y con contexto para que la IA trabaje dentro del alcance de cada tarea, y reviso siempre lo que produce.",
+                subSkills: ["Contexto", "Instrucciones", "Revisión"]
             }
         ]
     }

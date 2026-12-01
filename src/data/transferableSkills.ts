@@ -28,7 +28,7 @@ export const transferableSkills: TransferableSkill[] = [
     {
         icon: "circle-check",
         title: "Atención al Detalle",
-        description: "Cuidado exhaustivo de contratos de tipos, cobertura de pruebas, edge cases y consistencia en el diseño UI.",
+        description: "Cuido los tipos, las pruebas, los casos límite y la coherencia de la interfaz.",
         finalNote: "PIXEL & LOGIC"
     }
 ];

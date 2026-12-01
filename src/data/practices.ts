@@ -10,7 +10,7 @@ export const practices: Practice[] = [
     { 
         icon: "git-pull-request-create-arrow",
         title: "Git Flow Ordenado",
-        description: "Estrategia rigurosa de ramas ('feature/*', 'fix/*', 'release/*'), convencional commits semánticos y Pull Requests con code reviews exhaustivas.",
+        description: "Estrategia rigurosa de ramas ('feature/*', 'fix/*', 'release/*'), Conventional Commits semánticos y Pull Requests con code reviews exhaustivas.",
         finalNote: "Conventional Commits"
     },
     { 

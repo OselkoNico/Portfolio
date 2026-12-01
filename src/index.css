@@ -1,1 +1,49 @@
 @import "tailwindcss";
+
+/* Colores propios del sistema (ver DESIGN.md); el resto sale de la paleta slate/cyan de Tailwind */
+@theme {
+    --color-night: #0a1120;
+    --color-night-deep: #070d18;
+}
+
+@layer base {
+    html {
+        color-scheme: dark;
+        scrollbar-color: var(--color-slate-700) var(--color-night-deep);
+    }
+
+    /* Todo el sistema va en rem: subir la base agranda la web entera en monitores grandes */
+    @media (min-width: 1920px) {
+        html {
+            font-size: 112.5%;
+        }
+    }
+
+    @media (min-width: 2560px) {
+        html {
+            font-size: 125%;
+        }
+    }
+
+    ::selection {
+        background-color: color-mix(in oklab, var(--color-cyan-400) 35%, transparent);
+        color: var(--color-white);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-cyan-400);
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+            transition-duration: 0.01ms !important;
+        }
+    }
+}

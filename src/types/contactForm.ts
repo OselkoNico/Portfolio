@@ -4,3 +4,5 @@ export interface ContactForm {
     subject: string;
     message: string;
 }
+
+export type ContactFormErrors = Partial<Record<keyof ContactForm, string>>;

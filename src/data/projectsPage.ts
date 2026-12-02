@@ -5,7 +5,7 @@ export const PROJECTS_PAGE: ProjectsPageContent = {
     sourcePath: "/ src / work / showcase.ts",
     title: "Proyectos",
     titleAccent: "Destacados",
-    description: "Proyectos Full Stack con código abierto en GitHub: frontend, APIs y pruebas automatizadas.",
+    description: "Proyectos Full Stack con código abierto en GitHub: frontend, APIs y pruebas automatizadas. Este portfolio lo desarrollo con Claude Code y Codex, y coordino el trabajo en Orca.",
     filterLabel: "Filtrar proyectos por categoría",
     githubLinkLabel: "Código en GitHub",
     emptyMessage: "Todavía no hay proyectos en esta categoría."

@@ -1,0 +1,40 @@
+@media (prefers-reduced-motion: no-preference) {
+    .hero-code-typing {
+        animation-name: hero-code-caret-blink;
+        animation-timing-function: step-end;
+    }
+
+    .hero-code-character {
+        position: relative;
+        animation: hero-code-type 0s backwards;
+    }
+
+    .hero-code-character::after {
+        content: "";
+        position: absolute;
+        inset-inline-start: 100%;
+        inset-block-start: 0.1em;
+        inline-size: 1px;
+        block-size: 1em;
+        background-color: var(--color-cyan-400);
+        opacity: var(--hero-code-caret-opacity, 1);
+        visibility: hidden;
+        animation: hero-code-caret-active var(--hero-code-step);
+        animation-delay: inherit;
+    }
+}
+
+@keyframes hero-code-type {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Solo el último carácter escrito dibuja el cursor, incluso en las líneas partidas. */
+@keyframes hero-code-caret-active {
+    from, to { visibility: visible; }
+}
+
+@keyframes hero-code-caret-blink {
+    from { --hero-code-caret-opacity: 1; }
+    50%, to { --hero-code-caret-opacity: 0; }
+}

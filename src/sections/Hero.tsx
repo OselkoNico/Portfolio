@@ -1,49 +1,12 @@
 import { useNavigate } from "react-router-dom";
 import Button from "../components/ui/Button";
-import { ArrowRight, FileUser, CircleCheck, MapPin } from "lucide-react";
-import CodeWindow from "../components/ui/CodeWindow";
+import { ArrowRight, CircleCheck, FileUser, MapPin } from "lucide-react";
 import Card from "../components/ui/Card";
 import avatar112 from "../assets/avatar-112.webp?no-inline";
 import avatar168 from "../assets/avatar-168.webp?no-inline";
 import { CV_PATH } from "../data/contact";
 import { HERO } from "../data/hero";
-import type { HeroCodeLine } from "../types/hero";
-
-const CODE_VALUE_COLOR = "text-cyan-300";
-
-function DeveloperCodeLine({ line }: { line: HeroCodeLine }) {
-  if (line.type === "array") {
-    return (
-      <>
-        <p className="pl-4">{line.key}: [</p>
-        <p className={`pl-8 ${CODE_VALUE_COLOR}`}>{line.value.map((value) => JSON.stringify(value)).join(", ")}</p>
-        <p className="pl-4">],</p>
-      </>
-    );
-  }
-
-  return (
-    <p className="pl-4">
-      {line.key}: <span className={CODE_VALUE_COLOR}>{JSON.stringify(line.value)}</span>,
-    </p>
-  );
-}
-
-function DeveloperCode() {
-  const { fileName, variableName, typeName, lines } = HERO.code;
-
-  return (
-    <CodeWindow fileName={fileName}>
-      <p>
-        <span className="text-purple-300">const </span>
-        <span className={CODE_VALUE_COLOR}>{variableName}</span>
-        : <span className={CODE_VALUE_COLOR}>{typeName}</span> = {"{"}
-      </p>
-      {lines.map((line) => <DeveloperCodeLine key={line.key} line={line} />)}
-      <p>{"};"}</p>
-    </CodeWindow>
-  );
-}
+import DeveloperCode from "./DeveloperCode";
 
 export default function Hero() {
   const navigate = useNavigate();
@@ -61,9 +24,10 @@ export default function Hero() {
         </div>
 
         <section className="flex flex-col gap-2">
-          <h1 className="text-4xl sm:text-5xl xl:text-6xl font-bold leading-tight text-balance">{HERO.name}</h1>
+          <h1 className="text-4xl sm:text-5xl xl:text-6xl font-bold leading-tight text-balance">{HERO.headline}</h1>
           <p className="text-lg sm:text-xl font-semibold text-cyan-400 text-balance">
-            {HERO.subtitle}
+            <span className="block">{HERO.name}</span>
+            <span className="block text-base sm:text-lg font-medium text-slate-300">{HERO.subtitle}</span>
           </p>
           <p className="text-slate-300/90 max-w-prose text-pretty">
             {HERO.description}
@@ -79,7 +43,7 @@ export default function Hero() {
             target="_blank"
             rel="noopener noreferrer"
             className="px-6 py-3 rounded-lg font-semibold cursor-pointer transition-colors text-white bg-slate-800 border border-slate-600 hover:bg-slate-700 flex items-center justify-center gap-2 w-fit">
-            <FileUser size={18} className={CODE_VALUE_COLOR} aria-hidden="true" /> {HERO.cvLabel}
+            <FileUser size={18} className="text-cyan-300" aria-hidden="true" /> {HERO.cvLabel}
           </a>
         </div>
       </div>
@@ -100,13 +64,10 @@ export default function Hero() {
               <span className="text-sm text-slate-300">{githubHandle}</span>
             </div>
 
-            <DeveloperCode />
-
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs bg-slate-900 border border-slate-700 rounded-lg px-4 py-3">
-              <span className="flex items-center gap-2 text-slate-300">
-                <CircleCheck size={18} className={`shrink-0 ${CODE_VALUE_COLOR}`} aria-hidden="true" /> {HERO.status.description}
-              </span>
-              <span className="text-cyan-300 font-medium">{HERO.status.label}</span>
+            <DeveloperCode code={HERO.code} />
+            <div className="flex items-center gap-2 text-xs text-slate-300 bg-slate-900 border border-slate-700 rounded-lg px-4 py-3">
+              <CircleCheck size={18} className="shrink-0 text-cyan-300" aria-hidden="true" />
+              {HERO.status.description}
             </div>
           </div>
         </Card>

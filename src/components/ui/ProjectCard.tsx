@@ -2,14 +2,46 @@ import Card from "./Card";
 import Tag from "./Tag";
 import { SiGithub } from "react-icons/si";
 import type { Project } from "../../types/project";
-import { Code } from "lucide-react";
+import { Code, Terminal } from "lucide-react";
 
-type ProjectCardProps = { project: Project } & (
+type ProjectCardProps = { project: Project; spansTwoColumns?: boolean } & (
     | { detailed?: false; githubLinkLabel?: never }
     | { detailed: true; githubLinkLabel: string }
 );
 
-export default function ProjectCard({ project, detailed, githubLinkLabel }: ProjectCardProps) {
+// Los tamaños alternativos descuentan el relleno, el borde y la separación entre columnas.
+const SINGLE_COLUMN_IMAGE_SIZES = "(min-width: 40rem) calc(100vw - 6rem - 2px), calc(100vw - 5rem - 2px)";
+const IMAGE_SIZES = `auto, (min-width: 64rem) calc(min(50vw, 48rem) - 5.75rem - 2px), (min-width: 48rem) calc(50vw - 5.25rem - 2px), ${SINGLE_COLUMN_IMAGE_SIZES}`;
+const WIDE_IMAGE_SIZES = `auto, (min-width: 64rem) calc(min(100vw, 96rem) - 7rem - 2px), ${SINGLE_COLUMN_IMAGE_SIZES}`;
+
+function ProjectImageBlock({ image, spansTwoColumns }: { image: Project["image"]; spansTwoColumns: boolean }) {
+    // Sin captura (API o repositorio sin interfaz) se muestra un recuadro neutro, sin datos inventados.
+    if (!image) {
+        const heightClass = spansTwoColumns ? "md:max-h-96" : "";
+
+        return (
+            <div aria-hidden="true" className={`flex aspect-[16/10] items-center justify-center rounded-lg border border-slate-800 bg-slate-950 ${heightClass}`}>
+                <Terminal size={40} className="text-slate-700" />
+            </div>
+        );
+    }
+
+    return (
+        <img
+            src={image.src}
+            srcSet={image.srcSet}
+            sizes={spansTwoColumns ? WIDE_IMAGE_SIZES : IMAGE_SIZES}
+            width={image.width}
+            height={image.height}
+            alt={image.alt}
+            loading="lazy"
+            decoding="async"
+            className="aspect-[16/10] w-full rounded-lg border border-slate-800 object-cover object-top"
+        />
+    );
+}
+
+export default function ProjectCard({ project, detailed, githubLinkLabel, spansTwoColumns = false }: ProjectCardProps) {
     const description = detailed ? (project.longDescription ?? project.description) : project.description;
 
     const hasMultipleGithubLinks = detailed && project.links.filter((link) => link.icon === "github").length > 1;
@@ -17,6 +49,7 @@ export default function ProjectCard({ project, detailed, githubLinkLabel }: Proj
     return(
         <Card className="flex flex-col h-full">
                     <div className="flex flex-col gap-4 flex-1">
+                        <ProjectImageBlock image={project.image} spansTwoColumns={spansTwoColumns} />
                         <span className="text-xs font-medium text-cyan-300 bg-slate-800 rounded px-2 py-1 w-fit">
                             {project.tag}
                         </span>

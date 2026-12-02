@@ -1,7 +1,9 @@
 import { useEffect, useRef } from "react";
 
-// Solo con ratón o trackpad: en táctil no hay cursor que seguir y el foco quedaría fijo donde se tocó
-const FINE_POINTER_QUERY = "(hover: hover) and (pointer: fine)";
+// Solo con ratón o trackpad y sin movimiento reducido: en táctil no hay cursor que seguir y el foco quedaría fijo donde se tocó
+const GLOW_QUERY = "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
+// En equipos híbridos el puntero primario puede ser fino y aun así llegar toques: solo siguen el foco el ratón y el lápiz
+const GLOW_POINTER_TYPES = new Set(["mouse", "pen"]);
 
 /**
  * Publica la posición del puntero dentro del elemento como variables CSS
@@ -13,7 +15,7 @@ export function usePointerGlow<T extends HTMLElement>(isEnabled = true) {
 
     useEffect(() => {
         const element = ref.current;
-        if (!isEnabled || !element || !window.matchMedia(FINE_POINTER_QUERY).matches) return;
+        if (!isEnabled || !element || !window.matchMedia(GLOW_QUERY).matches) return;
 
         let frame = 0;
         let lastEvent: PointerEvent | null = null;
@@ -27,6 +29,7 @@ export function usePointerGlow<T extends HTMLElement>(isEnabled = true) {
         };
 
         const handleMove = (event: PointerEvent) => {
+            if (!GLOW_POINTER_TYPES.has(event.pointerType)) return;
             lastEvent = event;
             element.dataset.glow = "on";
             if (!frame) frame = requestAnimationFrame(paint);

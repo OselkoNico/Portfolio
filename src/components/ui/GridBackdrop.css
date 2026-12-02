@@ -21,6 +21,9 @@
 
 /* Cabecera de página: la cuadrícula arranca arriba y se apaga en unos 600px, sea cual sea el alto de la página */
 .grid-backdrop[data-variant="page"] {
+    /* La capa acaba donde se apaga la cuadrícula: en páginas largas no se pinta una máscara de miles de píxeles */
+    bottom: auto;
+    height: min(100%, 720px);
     --grid-line: color-mix(in oklab, var(--color-slate-400) 13%, transparent);
     --grid-line-lit: color-mix(in oklab, var(--color-cyan-400) 50%, transparent);
     --grid-fade: radial-gradient(ellipse 110% 600px at 50% 0, black 35%, transparent 100%);
@@ -34,6 +37,9 @@
 
 /* Zona de contenido: solo la cuadrícula, más tenue y centrada, para acompañar sin competir */
 .grid-backdrop[data-variant="quiet"] {
+    /* Centrada en la zona y con tope de alto: en móvil la zona apila tarjetas y llega a varios miles de píxeles */
+    height: min(100%, 1200px);
+    margin-block: auto;
     --grid-line: color-mix(in oklab, var(--color-slate-400) 12%, transparent);
     --grid-fade: radial-gradient(ellipse 75% 70% at 50% 50%, black 15%, transparent 100%);
 }
@@ -78,8 +84,11 @@
     transition: opacity 0.4s ease-out;
 }
 
-[data-glow] > .grid-backdrop .grid-backdrop__focus {
-    opacity: 1;
+/* Segunda barrera por si la preferencia cambia con la página abierta: con movimiento reducido el foco no aparece */
+@media (prefers-reduced-motion: no-preference) {
+    [data-glow] > .grid-backdrop .grid-backdrop__focus {
+        opacity: 1;
+    }
 }
 
 /* Barrido de escáner una sola vez al cargar: se mueve con transform, sin repintar */

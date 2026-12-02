@@ -14,7 +14,7 @@ export const HERO: HeroContent = {
         fileName: "developer.config.ts",
         variableName: "developer",
         typeName: "FullStackProfile",
-        comment: "de las tuberías a los pipelines",
+        comment: "del taller al terminal",
         lines: [
             { key: "background", type: "string", value: "Maestro fontanero → Full Stack" },
             { key: "primaryStack", type: "array", value: ["React", "Angular", "Node.js", "API REST"] },

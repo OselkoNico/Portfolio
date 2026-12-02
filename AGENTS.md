@@ -265,11 +265,11 @@ Adaptado de Organic Driven Development (repositorio gentle-shell de Gentleman Pr
 |---|---|
 | `App.tsx` | Rutas: `/` Home, `/proyectos` Projects, `/aptitudes` Skills, `/sobre-mi` About |
 | `components/layout/` | `Layout` (Navbar + `<Outlet/>` + Footer), `Navbar` (con menú móvil por debajo de `xl`), `NavActions`, `Footer` |
-| `components/ui/` | `Button`, `Badge` (sin uso), `Card`, `CodeWindow`, `Eyebrow`, `Tag`, `ProjectCard`, `SkillCard` |
+| `components/ui/` | `Button`, `Badge` (sin uso), `Card`, `CodeWindow`, `Eyebrow`, `Tag`, `ProjectCard`, `SkillCard`, `GridBackdrop` (plano técnico de fondo: `hero`, `page`, `quiet`), `GridZone` (envuelve una zona con ese fondo) |
 | `sections/` | `Hero`, `Specialities`, `FeaturedProjects`, `ContactCTA`, `CtaBanner`, `ProjectsHeader`, `ProjectsGrid`, `SkillsHeader`, `SkillCategorySection`, `TransferableSkills`, `AboutHeader`, `AboutStory`, `AvailabilityCard`, `MilestoneTimeline`, `ContactInfo`, `ContactForm` |
 | `pages/` | `Home`, `Projects`, `Skills`, `About` |
 | `data/` | `projects`, `skills`, `specialties`, `stats`, `milestones`, `practices`, `transferableSkills`, `contact` (email, GitHub y CV), `navigation` |
-| `hooks/` | `useProjectFilter`, `useCopyToClipboard` |
+| `hooks/` | `useProjectFilter`, `useCopyToClipboard`, `usePointerGlow` |
 | `types/` | Una interfaz por entidad (`project.ts`, `skill.ts`, `milestone.ts`…) e `icon.ts` con las uniones de iconos |
 | `utils/` | `iconMaps.ts` |
 | `assets/` | `avatar.png` |

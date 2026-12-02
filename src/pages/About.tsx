@@ -1,3 +1,4 @@
+import GridZone from "../components/ui/GridZone";
 import Eyebrow from "../components/ui/Eyebrow";
 import { ABOUT_PAGE } from "../data/aboutPage";
 import AboutHeader from "../sections/AboutHeader";
@@ -12,16 +13,18 @@ export default function About() {
 
     return (
         <>
-            <div className="mx-auto max-w-screen-2xl px-4 pb-16 sm:px-6 lg:px-8">
-                <AboutHeader />
-                <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-                    <div className="min-w-0 space-y-6">
-                        <AboutStory />
-                        <AvailabilityCard />
+            <GridZone variant="page">
+                <div className="mx-auto max-w-screen-2xl px-4 pb-16 sm:px-6 lg:px-8">
+                    <AboutHeader />
+                    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+                        <div className="min-w-0 space-y-6">
+                            <AboutStory />
+                            <AvailabilityCard />
+                        </div>
+                        <MilestoneTimeline />
                     </div>
-                    <MilestoneTimeline />
                 </div>
-            </div>
+            </GridZone>
             <section id="contacto" aria-labelledby="about-contact" className="bg-night-deep">
                 <div className="mx-auto max-w-screen-2xl px-4 py-16 sm:px-6 lg:px-8">
                     <header className="space-y-3 pb-8 md:pb-10">

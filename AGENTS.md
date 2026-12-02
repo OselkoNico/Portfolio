@@ -19,7 +19,7 @@ npm run lint                                       # oxlint: 0 errores y 0 aviso
 npm run build                                      # tsc + build de producción; tiene que terminar sin errores
 ```
 
-Lee **§A16 (reglas para IA)** y **§A17 (definición de terminado)** antes de dar una tarea por acabada. El contexto de producto y de diseño está en `PRODUCT.md` (y en `DESIGN.md` cuando exista).
+Lee **§A16 (reglas para IA)** y **§A18 (flujo de trabajo)** antes de empezar, y **§A17 (definición de terminado)** antes de dar una tarea por acabada. El contexto de producto y de diseño está en `PRODUCT.md` (y en `DESIGN.md` cuando exista).
 
 ---
 
@@ -168,6 +168,7 @@ Las primitivas de `components/ui/` no conocen el dominio y sus variantes son pro
 
 - No hay tests automáticos. Cada cambio se **prueba a mano** en `npm run dev`: escritorio y móvil (375 px), navegación con teclado y las rutas afectadas. Se apunta cómo en el PR.
 - El código se escribe **testeable**: lógica en funciones puras exportadas, fuera de los componentes.
+- Cuando haya tests, un cambio de comportamiento **PREFIERE** test primero (§A18.6).
 
 ## A13. Rendimiento
 
@@ -201,7 +202,7 @@ Las primitivas de `components/ui/` no conocen el dominio y sus variantes son pro
 9. Después de aplicar los cambios, **explica cada uno en dos líneas** (archivo y líneas, qué cambia y por qué) para que Osel revise el diff. Es un proyecto de aprendizaje: cuando aparezca un concepto nuevo de React o TypeScript, explica brevemente el porqué.
 10. Tras aplicar los cambios, **revisa el diff**, pasa las comprobaciones y **mira el resultado en el navegador** (escritorio y móvil) antes de darlos por buenos.
 11. Si una verificación falla, **dilo con la salida**; no lo ocultes ni lo des por bueno.
-12. **Reparto entre Claude y Codex:** Claude se encarga del plan, el diseño y la arquitectura. Codex hace tareas mecánicas dentro de un plan ya aceptado (rellenar `data/` desde el CV, traducciones ES→EN, cambios repetidos con un patrón decidido) y la revisión final con `/codex:review` contra `main`. Codex nunca hace push ni cambia de rama.
+12. **Reparto entre Claude y Codex:** Claude se encarga del plan, el diseño y la arquitectura. Codex hace tareas mecánicas dentro de un plan ya aceptado (rellenar `data/` desde el CV, traducciones ES→EN, cambios repetidos con un patrón decidido) y la revisión final con `/codex:review` contra `main`. Codex nunca hace push ni cambia de rama. Se delega solo con un motivo (§A18).
 
 ## A17. Definición de terminado
 
@@ -213,7 +214,33 @@ Las primitivas de `components/ui/` no conocen el dominio y sus variantes son pro
 - [ ] Sin `any`, `console.*`, código comentado ni tipos duplicados nuevos.
 - [ ] Probado en el navegador: escritorio y móvil, teclado y las rutas afectadas.
 - [ ] Coherente con los mockups y con `DESIGN.md`.
+- [ ] Cierre con lo verificado, lo pendiente, la línea `Riesgo:` y qué revisar (§A18.7).
 - [ ] El diff solo contiene lo que pedía la tarea.
+
+## A18. Flujo de trabajo (adaptado de ODD)
+
+Adaptado de Organic Driven Development (repositorio gentle-shell de Gentleman Programming). Complementa A16: A16 dice qué no se hace; esta sección dice en qué orden se trabaja y cuánto proceso lleva cada tarea. Se aplica en cada petición sin que Osel lo pida.
+
+1. **Autorizar.** Una pregunta, una revisión o una propuesta son **solo lectura**: nada cambia hasta que se pide un cambio y se acepta el plan (A16.8). Si la intención no está clara, se hace **una** pregunta y se espera.
+2. **Explorar antes de proponer**, en proporción a la tarea: el código implicado, lo que ya existe (A16.4) y el mockup si el cambio es visual. Si entenderlo pide más de unas 3 búsquedas, la exploración se delega (subagente de solo lectura o Codex) y vuelve un resumen con `archivo:línea`.
+3. **Resolver dudas.** Solo se pregunta lo que decide Osel (producto, diseño, alcance); el resto se resuelve leyendo el código. Se separan los hechos comprobados de las suposiciones. Si un cambio de alto riesgo se apoya en una premisa importante sin comprobar, se contrasta una vez (Codex en solo lectura) antes de construir sobre ella.
+4. **Clasificar.** Una tarea es **pequeña** cuando se cumplen las tres: está entendida, no toca ningún punto de alto riesgo y se podría terminar solo con la petición y el `git diff`. Lleva un plan corto, se hace directamente y sin subagentes. Es **grande** solo cuando falla esa última prueba (varias sesiones, esperas externas, requisitos tan largos que se perderían al resumir la conversación). Entonces el seguimiento (petición literal, pasos con su criterio de aceptación, lo hecho y el siguiente paso) se guarda en la memoria de Claude del proyecto, nunca en un archivo del repositorio. El número de archivos o de líneas nunca decide el tamaño.
+5. **Alto riesgo** es un error difícil de ver, difícil de deshacer o que llega más allá del cambio. En este proyecto:
+   1. `api/contact.ts`, variables de entorno, secretos o Resend.
+   2. Datos personales que se publican (A11).
+   3. `vercel.json`, el build, el despliegue o las dependencias.
+   4. Algo que ya usan varias páginas o secciones (primitivas de `components/ui/`, `data/` compartido, rutas).
+   5. Un cambio cuyo fallo no detectaría ninguna comprobación (tsc, lint, build ni navegador).
+
+   Un cambio de alto riesgo lleva, además de las comprobaciones normales, una verificación independiente (revisión de Codex en solo lectura) y va en su propio commit.
+6. **Implementar tarea a tarea.** Test primero cuando haya un test que se pueda ejecutar y cubra el cambio: se ve fallar, se arregla y se ve pasar. Mientras se trabaja, comprobaciones rápidas de lo tocado; al final, las de A17 completas. Commits que se puedan revisar: unas 400 líneas como referencia, no como límite.
+7. **Cerrar con pruebas.** El resumen final dice qué se ha verificado y cómo, qué comprobaciones fallan o quedan pendientes (con la salida, A16.11) y el siguiente paso; termina con la línea `Riesgo: ninguno` o `Riesgo: punto N (motivo)` y con 2–3 cosas concretas que Osel debe mirar (en el navegador o en líneas del diff). Nada se da por hecho sin haberlo visto funcionar.
+
+**Delegar por un motivo, no por tamaño.** Solo se delega para una búsqueda amplia, para dos o más partes grandes e independientes que tocan archivos distintos, o para verificar algo de alto riesgo. Sin motivo, se trabaja directamente. El encargo lleva la petición de Osel literal, sin parafrasear, y lo que haga falta saber (A16.12). Si una revisión encuentra fallos: una ronda que los corrige todos y una recomprobación solo de esos puntos; si siguen, se informa como pendiente en vez de entrar en bucle.
+
+**Proporcionalidad.** No se añaden comprobaciones, documentos ni pasos sin un motivo concreto (un criterio de aceptación o un riesgo con nombre).
+
+**Incidentes.** Si algo sale mal fuera del cambio (carpeta o rama equivocada, un comando de git no previsto, un arreglo del entorno), se para, se explica y se diagnostica antes de seguir.
 
 ---
 
@@ -302,4 +329,5 @@ Medido el 2026-12-01 en `feature/projects-page` (`b431df1`), actualizado tras el
 | 2026-12-01 | Despliegue en Vercel; el formulario envía con una función `api/contact.ts` y Resend; validación compartida en `utils/validateContactForm.ts` | Envío real sin un segundo servidor y sin exponer la clave |
 | 2026-12-01 | El teléfono no se publica en la web | Privacidad; va en el CV descargable |
 | 2026-12-01 | Excepción a §A15: ramas encadenadas `feature/responsive-design` → `feature/skills-page` → `feature/about-page` → `feature/contact-api`, que salen de `feature/projects-page` sin fusionar | Los cambios dependen unos de otros; se fusionan en ese orden |
+| 2026-12-02 | Flujo de trabajo de §A18, adaptado de ODD (gentle-shell); el seguimiento de las tareas grandes va en la memoria de Claude, no en el repositorio | Proceso proporcional al riesgo y cierres con pruebas que Osel pueda revisar sin leer todo el código |
 | — | Pendientes: librería de i18n, activar `strict`, dominio propio para Resend, regla de rate limit en el panel de Vercel | — |

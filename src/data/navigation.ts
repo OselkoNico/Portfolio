@@ -7,5 +7,4 @@ export const navigation: NavItem[] = [
     { label: "Sobre mí y Contacto", path: "/sobre-mi" }
 ];
 
-export const AVAILABILITY_STATUS = "OPEN TO WORK";
 export const SKIP_LINK_LABEL = "Saltar al contenido";

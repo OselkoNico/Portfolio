@@ -50,7 +50,7 @@ export default function MilestoneTimeline() {
 
     return (
         <section aria-labelledby="about-timeline" className="min-w-0">
-            <Card className="shadow-[0_0_40px_rgba(34,211,238,0.15)]">
+            <Card className="shadow-feature">
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                     <h2 id="about-timeline" className="flex items-center gap-2 text-xl font-bold text-balance">
                         <TrendingUp size={20} className="shrink-0 text-cyan-400" aria-hidden="true" />

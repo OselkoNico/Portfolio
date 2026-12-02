@@ -27,7 +27,7 @@ export default function ContactCTA() {
                 <div className="flex flex-wrap gap-3">
                     <a
                         href={`mailto:${CONTACT_EMAIL}`}
-                        className="px-6 py-3 rounded-lg font-semibold cursor-pointer transition-colors text-black bg-linear-to-r from-cyan-400 to-blue-500 shadow-[0_0_10px_rgba(34,211,238,0.5)] hover:brightness-110"
+                        className="primary-action px-6 py-3 rounded-lg font-semibold cursor-pointer transition-colors"
                     >
                         <span className="flex items-center justify-center gap-2">
                             <Mail size={20} aria-hidden="true" /> {emailLabel}

@@ -11,7 +11,7 @@ interface CtaBannerProps {
 
 const BUTTON_VARIANT_CLASSES = {
     quiet: "text-slate-300 bg-slate-700 px-4 py-2 hover:bg-slate-600",
-    primary: "text-black font-semibold px-6 py-3 bg-linear-to-r from-cyan-400 to-blue-500 shadow-[0_0_10px_rgba(34,211,238,0.5)] hover:brightness-110"
+    primary: "primary-action font-semibold px-6 py-3"
 };
 
 export default function CtaBanner({ title, description, buttonLabel, buttonUrl, buttonVariant = "quiet" }: CtaBannerProps) {

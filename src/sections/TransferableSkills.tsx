@@ -8,7 +8,7 @@ export default function TransferableSkills() {
     const { eyebrow, title, description, pill } = TRANSFERABLE_SKILLS;
 
     return (
-        <section className="rounded-xl border border-slate-700 bg-slate-900 p-6 sm:p-10 shadow-[0_0_40px_rgba(34,211,238,0.15)]">
+        <section className="rounded-xl border border-slate-700 bg-slate-900 p-6 sm:p-10 shadow-feature">
             <div className="flex flex-col gap-6 pb-8 lg:flex-row lg:items-start lg:justify-between">
                 <div className="flex flex-col gap-3">
                     <Eyebrow text={eyebrow} />

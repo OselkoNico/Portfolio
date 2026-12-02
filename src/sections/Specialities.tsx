@@ -16,7 +16,7 @@ export default function Specialities() {
           <h2 className="text-2xl font-bold leading-tight text-balance">{title}</h2>
         </div>
 
-        <p className="flex-1 text-slate-300/90 text-sm md:self-end">
+        <p className="flex-1 text-slate-300/90 text-sm text-pretty md:self-end">
           {description}
         </p>
       </div>
@@ -35,7 +35,7 @@ export default function Specialities() {
                             <h3 className="text-lg font-bold text-white text-balance">{specialty.title}</h3>
                         </div>
 
-                        <p className="text-sm text-slate-300/90">{specialty.description}</p>
+                        <p className="text-sm text-slate-300/90 text-pretty">{specialty.description}</p>
 
                         <div className="flex flex-wrap gap-2">
                             {specialty.tech.map((tech) => (

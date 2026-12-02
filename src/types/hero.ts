@@ -21,8 +21,6 @@ export interface HeroContent {
         lines: HeroCodeLine[];
     };
     status: {
-        descriptions: [string, string, string];
-        pauseLabel: string;
-        resumeLabel: string;
+        description: string;
     };
 }

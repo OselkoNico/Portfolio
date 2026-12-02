@@ -1,27 +1,11 @@
-.hero-status-message:not(:first-child) {
-    opacity: 0;
-}
-
 @media (prefers-reduced-motion: no-preference) {
     .hero-code-reveal {
         animation-name: hero-code-type;
         animation-fill-mode: backwards;
-    }
-
-    .hero-status-message {
-        animation-name: hero-status-cycle;
-        animation-iteration-count: infinite;
-        animation-timing-function: step-end;
     }
 }
 
 @keyframes hero-code-type {
     from { clip-path: inset(0 100% 0 0); }
     to { clip-path: inset(0); }
-}
-
-/* La barra muestra cada uno de los tres datos durante un tercio del ciclo. */
-@keyframes hero-status-cycle {
-    from { opacity: 1; }
-    33.333333%, to { opacity: 0; }
 }

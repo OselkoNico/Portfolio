@@ -26,12 +26,6 @@ export const HERO: HeroContent = {
         ]
     },
     status: {
-        descriptions: [
-            "Tests con Vitest y Supertest en 2 proyectos",
-            "Integración continua con GitHub Actions",
-            "Portfolio desplegado en Vercel"
-        ],
-        pauseLabel: "Pausar la rotación de datos",
-        resumeLabel: "Reanudar la rotación de datos"
+        description: "Tests con Vitest y Supertest en 2 proyectos"
     }
 };

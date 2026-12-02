@@ -1,13 +1,12 @@
 import { useNavigate } from "react-router-dom";
 import Button from "../components/ui/Button";
-import { ArrowRight, FileUser, MapPin } from "lucide-react";
+import { ArrowRight, CircleCheck, FileUser, MapPin } from "lucide-react";
 import Card from "../components/ui/Card";
 import avatar112 from "../assets/avatar-112.webp?no-inline";
 import avatar168 from "../assets/avatar-168.webp?no-inline";
 import { CV_PATH } from "../data/contact";
 import { HERO } from "../data/hero";
 import DeveloperCode from "./DeveloperCode";
-import HeroStatus from "./HeroStatus";
 
 export default function Hero() {
   const navigate = useNavigate();
@@ -66,7 +65,10 @@ export default function Hero() {
             </div>
 
             <DeveloperCode code={HERO.code} />
-            <HeroStatus status={HERO.status} />
+            <div className="flex items-center gap-2 text-xs text-slate-300 bg-slate-900 border border-slate-700 rounded-lg px-4 py-3">
+              <CircleCheck size={18} className="shrink-0 text-cyan-300" aria-hidden="true" />
+              {HERO.status.description}
+            </div>
           </div>
         </Card>
       </div>

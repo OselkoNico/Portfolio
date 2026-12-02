@@ -87,7 +87,7 @@ export default function ContactForm() {
                         {status === "error" && (
                             <>
                                 {FORM_COPY.error}{" "}
-                                <a href={`mailto:${CONTACT_EMAIL}`} className="rounded-sm break-all underline hover:text-white focus-visible:text-white">{CONTACT_EMAIL}</a>.
+                                <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex min-h-11 min-w-11 items-center rounded-sm break-all underline hover:text-white focus-visible:text-white">{CONTACT_EMAIL}</a>.
                             </>
                         )}
                     </p>

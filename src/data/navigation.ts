@@ -8,3 +8,4 @@ export const navigation: NavItem[] = [
 ];
 
 export const AVAILABILITY_STATUS = "OPEN TO WORK";
+export const SKIP_LINK_LABEL = "Saltar al contenido";

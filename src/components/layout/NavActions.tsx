@@ -3,7 +3,7 @@ import { SiGithub } from "react-icons/si";
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";
 import { CV_PATH, GITHUB_URL } from "../../data/contact";
 
-const actionClass = "flex items-center gap-2 px-3 py-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 transition-colors";
+const actionClass = "flex min-h-11 min-w-11 items-center justify-center gap-2 px-3 py-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 transition-colors";
 
 const shareLabels = {
     idle: { icon: Share2, label: "Copiar enlace de la web" },

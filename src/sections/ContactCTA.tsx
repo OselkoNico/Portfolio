@@ -37,7 +37,7 @@ export default function ContactCTA() {
                     <button
                         type="button"
                         onClick={() => copy(CONTACT_EMAIL)}
-                        className="text-sm text-slate-300 bg-slate-700 rounded-lg px-4 py-2 hover:bg-slate-600 transition-colors flex items-center gap-2 whitespace-nowrap cursor-pointer"
+                        className="text-sm text-slate-300 bg-slate-700 rounded-lg px-4 py-2 hover:bg-slate-600 transition-colors flex min-h-11 min-w-11 items-center gap-2 whitespace-nowrap cursor-pointer"
                     >
                         <CopyIcon size={20} aria-hidden="true" />
                         <span aria-live="polite">{copyLabels[status]}</span>

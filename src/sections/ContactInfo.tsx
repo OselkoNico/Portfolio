@@ -21,7 +21,7 @@ function EmailCard() {
                     <Mail size={20} className="shrink-0 text-cyan-400" aria-hidden="true" />
                     <div className="min-w-0">
                         <p className="text-xs font-medium tracking-wide text-slate-400">{email.label}</p>
-                        <a href={`mailto:${CONTACT_EMAIL}`} className="mt-1 inline-block rounded-sm font-semibold break-all hover:text-cyan-300 focus-visible:text-cyan-300">
+                        <a href={`mailto:${CONTACT_EMAIL}`} className="mt-1 inline-flex min-h-11 min-w-11 items-center rounded-sm font-semibold break-all hover:text-cyan-300 focus-visible:text-cyan-300">
                             {CONTACT_EMAIL}
                         </a>
                     </div>
@@ -29,7 +29,7 @@ function EmailCard() {
                 <button
                     type="button"
                     onClick={() => copy(CONTACT_EMAIL)}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-slate-700 px-3 py-2 text-sm text-slate-300 hover:bg-slate-600 focus-visible:bg-slate-600"
+                    className="inline-flex min-h-11 min-w-11 cursor-pointer items-center gap-2 rounded-lg bg-slate-700 px-3 py-2 text-sm text-slate-300 hover:bg-slate-600 focus-visible:bg-slate-600"
                 >
                     <CopyIcon size={16} aria-hidden="true" />
                     <span aria-live="polite">{email.copy[status]}</span>

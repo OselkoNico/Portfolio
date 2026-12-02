@@ -15,7 +15,7 @@ const BUTTON_VARIANT_CLASSES = {
 };
 
 export default function CtaBanner({ title, description, buttonLabel, buttonUrl, buttonVariant = "quiet" }: CtaBannerProps) {
-    const buttonClass = `text-sm rounded-lg transition-colors motion-reduce:transition-none flex items-center gap-2 w-fit ${BUTTON_VARIANT_CLASSES[buttonVariant]}`;
+    const buttonClass = `text-sm rounded-lg transition-colors motion-reduce:transition-none flex min-h-11 min-w-11 items-center gap-2 w-fit ${BUTTON_VARIANT_CLASSES[buttonVariant]}`;
     const buttonContent = <>{buttonLabel} <ArrowUpRight size={16} aria-hidden="true" /></>;
     const isInternal = buttonUrl.startsWith("/") && !buttonUrl.startsWith("//");
     const Heading = isInternal ? "h2" : "h3";

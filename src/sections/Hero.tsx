@@ -4,7 +4,8 @@ import { stats } from "../data/stats";
 import { ArrowRight, FileUser, BadgeCheck, CircleCheck, MapPin } from "lucide-react";
 import CodeWindow from "../components/ui/CodeWindow";
 import Card from "../components/ui/Card";
-import avatarImg from "../assets/avatar.png";
+import avatar112 from "../assets/avatar-112.webp?no-inline";
+import avatar168 from "../assets/avatar-168.webp?no-inline";
 import { CV_PATH } from "../data/contact";
 import { HERO } from "../data/hero";
 import type { HeroCodeLine } from "../types/hero";
@@ -102,7 +103,11 @@ export default function Hero() {
             <div className="flex items-center gap-3">
               <div className="relative">
                 <img
-                  src={avatarImg}
+                  src={avatar112}
+                  srcSet={`${avatar112} 2x, ${avatar168} 3x`}
+                  width={56}
+                  height={56}
+                  decoding="async"
                   alt={HERO.shortName}
                   className="w-14 h-14 rounded-xl object-cover"
                 />

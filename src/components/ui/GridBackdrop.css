@@ -1,0 +1,120 @@
+/* Plano técnico detrás del Hero. Todo es decorativo: el texto y la tarjeta quedan por encima. */
+.grid-backdrop {
+    --grid-cell: 32px;
+    --grid-line: color-mix(in oklab, var(--color-slate-400) 16%, transparent);
+    --grid-line-lit: color-mix(in oklab, var(--color-cyan-400) 70%, transparent);
+    --grid-fade: radial-gradient(ellipse 80% 75% at 50% 35%, black 30%, transparent 100%);
+
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+
+    @media (min-width: 64rem) {
+        --grid-cell: 48px;
+    }
+}
+
+.grid-backdrop__lines,
+.grid-backdrop__focus {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, var(--line-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--line-color) 1px, transparent 1px);
+    background-size: var(--grid-cell) var(--grid-cell);
+    background-position: center top;
+}
+
+/* La cuadrícula se desvanece hacia los bordes para no cortar en seco con la sección siguiente */
+.grid-backdrop__lines {
+    --line-color: var(--grid-line);
+    mask-image: var(--grid-fade);
+}
+
+/* Halo cian detrás de la tarjeta (debajo del texto en móvil, a la derecha en escritorio) */
+.grid-backdrop__halo {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(
+        ellipse 70% 30% at 50% 75%,
+        color-mix(in oklab, var(--color-cyan-400) 18%, transparent),
+        transparent
+    );
+
+    @media (min-width: 64rem) {
+        background-image: radial-gradient(
+            ellipse 36% 46% at 72% 50%,
+            color-mix(in oklab, var(--color-cyan-400) 18%, transparent),
+            transparent
+        );
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        animation: grid-backdrop-halo-in 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+}
+
+/* Las líneas se iluminan en cian alrededor del puntero (solo ratón, ver usePointerGlow) */
+.grid-backdrop__focus {
+    --line-color: var(--grid-line-lit);
+    opacity: 0;
+    /* Intersección con el desvanecido de la cuadrícula para que el foco tampoco corte en el borde */
+    mask-image:
+        radial-gradient(circle 240px at var(--glow-x, 50%) var(--glow-y, 50%), black, transparent),
+        var(--grid-fade);
+    mask-composite: intersect;
+    transition: opacity 0.4s ease-out;
+}
+
+[data-glow] > .grid-backdrop .grid-backdrop__focus {
+    opacity: 1;
+}
+
+/* Barrido de escáner una sola vez al cargar: se mueve con transform, sin repintar */
+.grid-backdrop__sweep {
+    display: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+        display: block;
+        position: absolute;
+        inset-inline: 0;
+        top: 0;
+        height: 40%;
+        background-image: linear-gradient(
+            to bottom,
+            transparent,
+            color-mix(in oklab, var(--color-cyan-400) 10%, transparent) 85%,
+            color-mix(in oklab, var(--color-cyan-400) 60%, transparent) calc(100% - 1px),
+            transparent
+        );
+        mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
+        opacity: 0;
+        animation: grid-backdrop-sweep 2.8s cubic-bezier(0.45, 0, 0.2, 1) 0.3s both;
+    }
+}
+
+@keyframes grid-backdrop-halo-in {
+    from {
+        opacity: 0;
+        scale: 0.85;
+    }
+}
+
+@keyframes grid-backdrop-sweep {
+    0% {
+        opacity: 0;
+        translate: 0 -100%;
+    }
+    15% {
+        opacity: 1;
+    }
+    85% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        translate: 0 250%;
+    }
+}

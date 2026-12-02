@@ -55,7 +55,7 @@ Personal portfolio of Osel Francisco Nicolás Benitez: the place where the thing
 - Training: Curso Superior FullStack Developer, Deusto Formación, 750 h (Feb–Sep 2026). Grado Medio de Instalaciones Eléctricas, Jesuitak Politeknikoa (2013–2015).
 - Languages: Spanish native, English B2, Basque A2.
 - Contact: oselfrancisco.nb@gmail.com, GitHub OselkoNico, LinkedIn (Osel Francisco Nicolás Benitez). Whether to publish the phone number is undecided.
-- Photo: `src/assets/avatar.png`.
+- Photo: `src/assets/avatar-112.webp` and `src/assets/avatar-168.webp`. Social previews use `public/avatar-social.jpg`.
 - **Absent, never fabricate:** test-coverage percentages, test counts, latency numbers, ISO certifications, "0 days" style claims, live demos or Swagger/Postman links (none are deployed), Docker setups not present in the repos, testimonials or client names.
 
 ## Product Principles

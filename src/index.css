@@ -4,6 +4,18 @@
 @theme {
     --color-night: #0a1120;
     --color-night-deep: #070d18;
+    --shadow-feature: 0 0 24px color-mix(in oklab, var(--color-cyan-400) 8%, transparent);
+}
+
+@utility primary-action {
+    color: var(--color-black);
+    background-image: linear-gradient(to right, var(--color-cyan-400), var(--color-cyan-500));
+
+    @variant hover {
+        &:not(:disabled) {
+            filter: brightness(1.05);
+        }
+    }
 }
 
 @layer base {

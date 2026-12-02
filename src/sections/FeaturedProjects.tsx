@@ -22,7 +22,7 @@ export default function FeaturedProjects() {
                     <h2 className="text-2xl font-bold leading-tight text-balance">{title}</h2>
                 </div>
 
-                <Link to="/proyectos" className="flex items-center gap-2 text-sm text-cyan-400 hover:text-cyan-300 transition-colors">
+                <Link to="/proyectos" className="flex min-h-11 min-w-11 w-fit items-center gap-2 text-sm text-cyan-400 hover:text-cyan-300 transition-colors">
                     {linkLabel} <ArrowRight size={16} aria-hidden="true" />
                 </Link>
             </div>

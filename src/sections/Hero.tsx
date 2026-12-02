@@ -1,10 +1,10 @@
 import { useNavigate } from "react-router-dom";
 import Button from "../components/ui/Button";
-import { stats } from "../data/stats";
-import { ArrowRight, FileUser, BadgeCheck, CircleCheck, MapPin } from "lucide-react";
+import { ArrowRight, FileUser, CircleCheck, MapPin } from "lucide-react";
 import CodeWindow from "../components/ui/CodeWindow";
 import Card from "../components/ui/Card";
-import avatarImg from "../assets/avatar.png";
+import avatar112 from "../assets/avatar-112.webp?no-inline";
+import avatar168 from "../assets/avatar-168.webp?no-inline";
 import { CV_PATH } from "../data/contact";
 import { HERO } from "../data/hero";
 import type { HeroCodeLine } from "../types/hero";
@@ -24,7 +24,7 @@ function DeveloperCodeLine({ line }: { line: HeroCodeLine }) {
 
   return (
     <p className="pl-4">
-      {line.key}: <span className={line.type === "boolean" ? `${CODE_VALUE_COLOR} font-bold` : CODE_VALUE_COLOR}>{JSON.stringify(line.value)}</span>,
+      {line.key}: <span className={CODE_VALUE_COLOR}>{JSON.stringify(line.value)}</span>,
     </p>
   );
 }
@@ -61,12 +61,11 @@ export default function Hero() {
         </div>
 
         <section className="flex flex-col gap-2">
-          <span className="text-xs font-medium tracking-wide text-cyan-400">{HERO.eyebrow}</span>
           <h1 className="text-4xl sm:text-5xl xl:text-6xl font-bold leading-tight text-balance">{HERO.name}</h1>
-          <p className="text-lg sm:text-xl font-semibold text-cyan-400">
+          <p className="text-lg sm:text-xl font-semibold text-cyan-400 text-balance">
             {HERO.subtitle}
           </p>
-          <p className="text-slate-300/90 max-w-prose">
+          <p className="text-slate-300/90 max-w-prose text-pretty">
             {HERO.description}
           </p>
         </section>
@@ -83,38 +82,22 @@ export default function Hero() {
             <FileUser size={18} className={CODE_VALUE_COLOR} aria-hidden="true" /> {HERO.cvLabel}
           </a>
         </div>
-
-        <div className="flex flex-wrap gap-x-8 gap-y-4">
-          {stats.map((stat) => (
-            <div key={stat.label} className="flex flex-col">
-              <span className={`text-2xl font-bold ${stat.highlight ? CODE_VALUE_COLOR : "text-white"}`}>
-                {stat.value}
-              </span>
-              <span className="text-xs text-slate-400">{stat.label}</span>
-            </div>
-          ))}
-        </div>
       </div>
 
       <div className="flex-1 min-w-0">
-        <Card className="shadow-[0_0_40px_rgba(34,211,238,0.15)]">
+        <Card className="shadow-feature">
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-3">
-              <div className="relative">
-                <img
-                  src={avatarImg}
-                  alt={HERO.shortName}
-                  className="w-14 h-14 rounded-xl object-cover"
-                />
-                <span className="absolute bottom-0 right-0 w-3 h-3 bg-cyan-400 rounded-full border-2 border-slate-800" aria-hidden="true"></span>
-              </div>
-              <div>
-                <div className="flex items-center gap-1">
-                  <span className="font-bold text-white">{HERO.shortName}</span>
-                  <BadgeCheck size={20} className={CODE_VALUE_COLOR} aria-hidden="true" />
-                </div>
-                <span className="text-xs text-slate-400">{githubHandle}</span>
-              </div>
+              <img
+                src={avatar112}
+                srcSet={`${avatar112} 2x, ${avatar168} 3x`}
+                width={56}
+                height={56}
+                decoding="async"
+                alt=""
+                className="w-14 h-14 rounded-xl object-cover"
+              />
+              <span className="text-sm text-slate-300">{githubHandle}</span>
             </div>
 
             <DeveloperCode />

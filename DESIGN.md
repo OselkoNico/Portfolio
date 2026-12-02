@@ -4,7 +4,6 @@ description: Portfolio de desarrollador Full Stack junior, oscuro y técnico, co
 colors:
   cyan-signal: "#22d3ee"
   cyan-soft: "#67e8f9"
-  blue-depth: "#3b82f6"
   violet-keyword: "#d8b4fe"
   night: "#0a1120"
   night-deep: "#070d18"
@@ -124,8 +123,8 @@ Sistema construido con Tailwind CSS 4 y su paleta `slate` / `cyan`. Los dos úni
 
 **Key Characteristics:**
 - Tema oscuro único (`color-scheme: dark`), sin modo claro.
-- Un acento: cian. El azul solo aparece como final del degradado del botón principal.
-- Plano por defecto, con bordes `slate-700` / `slate-800`; el brillo cian es la única profundidad.
+- Un acento cian, con un degradado discreto en la acción principal.
+- Superficies planas con bordes `slate-700` / `slate-800` y un halo tenue en piezas destacadas.
 - Rótulo pequeño en cian con punto encima de cada título de sección, como en los mockups.
 - Todo en `rem`: la base sube a 112,5 % desde 1920 px y a 125 % desde 2560 px.
 
@@ -134,11 +133,11 @@ Sistema construido con Tailwind CSS 4 y su paleta `slate` / `cyan`. Los dos úni
 Azul noche y pizarra de base, con una única señal cian que se gasta con cuidado.
 
 ### Primary
-- **Cian señal** (cyan-400): el acento del sistema. Rótulos de sección, iconos de las tarjetas, estado «OPEN TO WORK», subtítulo del Hero, enlace activo de la navegación, foco del teclado y comienzo del degradado del botón principal.
+- **Cian señal** (cyan-400): el acento del sistema. Rótulos de sección, iconos de las tarjetas, subtítulo del Hero, enlace activo de la navegación, foco del teclado y comienzo del degradado del botón principal.
 - **Cian suave** (cyan-300): texto de las etiquetas de tecnología, valores dentro de la ventana de código y cifras destacadas.
 
 ### Secondary
-- **Azul profundo** (blue-500): solo como final del degradado `cyan-400 → blue-500` del botón principal. Nunca suelto.
+- **Cian de acción** (cyan-500): final del degradado del botón principal.
 
 ### Tertiary
 - **Violeta palabra clave** (purple-300): exclusivo de la sintaxis dentro de `CodeWindow` (por ejemplo, `const`). No se usa fuera del código.
@@ -187,7 +186,7 @@ Azul noche y pizarra de base, con una única señal cian que se gasta con cuidad
 - **Ritmo vertical:** las secciones abren con `pt-16`; entre la cabecera de sección y su rejilla, `pb-8 md:pb-10`; rejillas con `gap-6`.
 - **Rejillas:** una columna en móvil; `md:grid-cols-2`; Especialidades llega a `lg:grid-cols-3`. En Proyectos, el primer proyecto ocupa las dos columnas (`md:col-span-2`).
 - **Filas que se apilan:** Hero (`lg:flex-row`), cabeceras de sección (`sm:` o `md:flex-row`), banners (`md:` o `lg:flex-row`), pie (`md:flex-row`).
-- **Navegación:** desde `xl` (1280 px), enlaces y acciones en línea; por debajo, botón de menú que despliega los enlaces y las acciones.
+- **Navegación:** desde `lg` (1024 px), enlaces y acciones en línea. En anchos menores, el botón de menú despliega los enlaces y las acciones.
 - **Pantallas grandes:** la base del `html` sube a 112,5 % (≥1920 px) y a 125 % (≥2560 px). Como todo está en `rem`, la web crece entera sin tocar componentes.
 
 ## Elevation & Depth
@@ -195,11 +194,10 @@ Azul noche y pizarra de base, con una única señal cian que se gasta con cuidad
 Plano con bordes. Las superficies se separan por tono (`night` → `night-deep` → `slate-900` → `slate-800`) y por bordes `slate-700` / `slate-800`, no por sombras.
 
 ### Shadow Vocabulary
-- **Brillo de acción** (`box-shadow: 0 0 10px rgba(34,211,238,0.5)`): el botón principal (degradado cian → azul).
-- **Halo de pieza** (`box-shadow: 0 0 40px rgba(34,211,238,0.15)`): la tarjeta del perfil y el código en el Hero.
+- **Halo de pieza** (`shadow-feature`): resplandor de 24 px con cian al 8 % para destacar una pieza por página.
 
 ### Named Rules
-**La regla del brillo escaso.** El brillo cian se reserva a la acción principal y a una pieza destacada por pantalla. El resto, plano y con borde. *(Provisional: Osel no lo ha confirmado todavía.)*
+**La regla del brillo escaso.** Los controles son planos. El halo queda reservado a piezas destacadas como la tarjeta de código del Hero.
 
 ## Shapes
 
@@ -207,14 +205,14 @@ Esquinas suaves y en tres escalones, más la píldora:
 - **Etiqueta** (4px, `rounded`): chips de tecnología y de categoría de proyecto.
 - **Control** (8px, `rounded-lg`): todos los botones y enlaces con forma de botón, la ventana de código y los iconos cuadrados de las tarjetas.
 - **Panel** (12px, `rounded-xl`): tarjetas, banners y el grupo de filtros.
-- **Píldora** (`rounded-full`): estado «OPEN TO WORK», ubicación del Hero, grupo y enlaces de la navegación, acciones de icono.
+- **Píldora** (`rounded-full`): ubicación y disponibilidad del Hero, grupo y enlaces de la navegación, acciones de icono.
 
 ## Components
 
 ### Buttons
-Directos y con mucho contraste; la acción principal brilla, las demás no.
+Los controles tienen contraste y objetivos táctiles de al menos 44 × 44 px en móvil.
 - **Shape:** control (8px).
-- **Primary** (`Button variant="primary"`, y los enlaces equivalentes): texto negro sobre degradado `cyan-400 → blue-500`, brillo de acción, `px-6 py-3`, `font-semibold`. Hover: `brightness-110`.
+- **Primary** (`Button variant="primary"`, y los enlaces equivalentes): `primary-action` aplica texto negro y un degradado `cyan-400 → cyan-500`. Almohadillado habitual `px-6 py-3` y texto en `font-semibold`. En hover, el brillo sube un 5 %.
 - **Secondary** (`variant="secondary"`, «Ver CV»): texto blanco sobre `slate-800` con borde `slate-600`. Hover: `slate-700`.
 - **Quiet** (enlaces de banner, «Copiar email»): `text-sm`, `slate-300` sobre `slate-700`, `px-4 py-2`. Hover: `slate-600`.
 - **Icon action** (CV, GitHub, compartir, pie): píldora sin fondo, `slate-400`; hover blanco sobre `slate-800`. Siempre con `aria-label` si solo hay icono.
@@ -228,14 +226,14 @@ Directos y con mucho contraste; la acción principal brilla, las demás no.
 ### Cards / Containers
 - **Corner Style:** panel (12px).
 - **Background:** `slate-900`; los banners usan `slate-800/50`.
-- **Shadow Strategy:** ninguna, salvo el halo de pieza del Hero.
+- **Shadow Strategy:** halo tenue reservado a piezas destacadas.
 - **Border:** `slate-800` en tarjetas, `slate-700` en banners.
 - **Internal Padding:** 24px (`p-6`); banners `p-6 md:px-8`.
 
 ### Navigation
-- Barra `night-deep`. Marca (icono + nombre, se trunca en móvil) y estado «OPEN TO WORK» (desde `sm`).
-- Desde `xl`: enlaces agrupados en una píldora `slate-800/50` con borde; el activo es una píldora `cyan-400` con texto `slate-950`, los inactivos `slate-400` con hover blanco.
-- Por debajo de `xl`: botón de menú (`aria-expanded`, `aria-controls`) que despliega enlaces de 8px de radio y las acciones.
+- Barra `night-deep` con icono y nombre. El nombre se trunca si falta espacio.
+- Desde `lg`, los enlaces se agrupan en una píldora `slate-800/50` con borde. El enlace activo usa `cyan-400` con texto `slate-950` y los demás, texto `slate-300`.
+- En anchos menores, el botón de menú (`aria-expanded`, `aria-controls`) despliega los enlaces con radio de 8 px y las acciones.
 
 ### Code Window (signature)
 `components/ui/CodeWindow.tsx`. Barra con los tres puntos (rojo, amarillo, verde) y el nombre del fichero a la derecha; cuerpo `font-mono`, `text-xs` en móvil y `sm:text-sm`, con corte de línea para no desbordar. Colores de sintaxis: valores `cyan-300`, palabras clave `purple-300`, resto blanco.

@@ -39,7 +39,7 @@ export default function ProjectsHeader({ activeFilter, onFilterChange }: Project
                                     type="button"
                                     aria-pressed={isActive}
                                     onClick={() => onFilterChange(filter)}
-                                    className={`text-sm px-4 py-2 rounded-lg cursor-pointer transition-colors ${
+                                    className={`min-h-11 min-w-11 text-sm px-4 py-2 rounded-lg cursor-pointer transition-colors ${
                                         isActive
                                             ? "bg-slate-700 text-white hover:bg-slate-600"
                                             : "text-slate-400 hover:text-white hover:bg-slate-800"

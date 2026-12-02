@@ -38,9 +38,9 @@ export default function ProjectCard({ project, detailed, githubLinkLabel }: Proj
                                 href={link.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className={`flex items-center gap-2 text-sm rounded-lg px-4 py-2 transition-colors ${
+                                className={`flex min-h-11 min-w-11 items-center gap-2 text-sm rounded-lg px-4 py-2 transition-colors ${
                                     detailed
-                                        ? "text-black bg-linear-to-r from-cyan-400 to-blue-500 shadow-[0_0_10px_rgba(34,211,238,0.5)] hover:brightness-110"
+                                        ? "primary-action"
                                         : "text-slate-300 bg-slate-800 border border-slate-700 hover:bg-slate-700"
                                     }`}
                                 >

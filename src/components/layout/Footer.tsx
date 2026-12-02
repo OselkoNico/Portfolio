@@ -2,7 +2,7 @@ import { MapPin, ArrowUp, Copyright, Mail } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import { CONTACT_EMAIL, GITHUB_URL } from "../../data/contact";
 
-const footerLinkClass = "flex items-center gap-2 px-3 py-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 transition-colors";
+const footerLinkClass = "flex min-h-11 min-w-11 items-center gap-2 px-3 py-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 transition-colors";
 
 export default function Footer() {
 

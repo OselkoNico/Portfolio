@@ -11,11 +11,11 @@ interface CtaBannerProps {
 
 const BUTTON_VARIANT_CLASSES = {
     quiet: "text-slate-300 bg-slate-700 px-4 py-2 hover:bg-slate-600",
-    primary: "text-black font-semibold px-6 py-3 bg-linear-to-r from-cyan-400 to-blue-500 shadow-[0_0_10px_rgba(34,211,238,0.5)] hover:brightness-110"
+    primary: "primary-action font-semibold px-6 py-3"
 };
 
 export default function CtaBanner({ title, description, buttonLabel, buttonUrl, buttonVariant = "quiet" }: CtaBannerProps) {
-    const buttonClass = `text-sm rounded-lg transition-colors motion-reduce:transition-none flex items-center gap-2 w-fit ${BUTTON_VARIANT_CLASSES[buttonVariant]}`;
+    const buttonClass = `text-sm rounded-lg transition-colors motion-reduce:transition-none flex min-h-11 min-w-11 items-center gap-2 w-fit ${BUTTON_VARIANT_CLASSES[buttonVariant]}`;
     const buttonContent = <>{buttonLabel} <ArrowUpRight size={16} aria-hidden="true" /></>;
     const isInternal = buttonUrl.startsWith("/") && !buttonUrl.startsWith("//");
     const Heading = isInternal ? "h2" : "h3";

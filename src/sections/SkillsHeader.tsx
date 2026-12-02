@@ -49,7 +49,7 @@ export default function SkillsHeader({ activeFilter, onFilterChange, categories,
                                 type="button"
                                 aria-pressed={isActive}
                                 onClick={() => onFilterChange(id)}
-                                className={`text-sm px-4 py-2 rounded-lg cursor-pointer transition-colors motion-reduce:transition-none ${
+                                className={`min-h-11 min-w-11 text-sm px-4 py-2 rounded-lg cursor-pointer transition-colors motion-reduce:transition-none ${
                                     isActive ? "bg-slate-700 text-white" : "text-slate-400 hover:text-white hover:bg-slate-800"
                                 }`}
                             >

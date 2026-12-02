@@ -77,7 +77,7 @@ export default function ContactForm() {
                     <button
                         type="submit"
                         disabled={isSending}
-                        className="cursor-pointer rounded-lg bg-linear-to-r from-cyan-400 to-blue-500 px-6 py-3 font-semibold text-black enabled:hover:brightness-110 disabled:cursor-wait disabled:opacity-70"
+                        className="primary-action cursor-pointer rounded-lg px-6 py-3 font-semibold disabled:cursor-wait disabled:opacity-70"
                     >
                         {isSending ? FORM_COPY.sending : FORM_COPY.submit}
                     </button>
@@ -87,7 +87,7 @@ export default function ContactForm() {
                         {status === "error" && (
                             <>
                                 {FORM_COPY.error}{" "}
-                                <a href={`mailto:${CONTACT_EMAIL}`} className="rounded-sm break-all underline hover:text-white focus-visible:text-white">{CONTACT_EMAIL}</a>.
+                                <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex min-h-11 min-w-11 items-center rounded-sm break-all underline hover:text-white focus-visible:text-white">{CONTACT_EMAIL}</a>.
                             </>
                         )}
                     </p>

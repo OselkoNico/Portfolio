@@ -2,12 +2,39 @@ import Card from "./Card";
 import Tag from "./Tag";
 import { SiGithub } from "react-icons/si";
 import type { Project } from "../../types/project";
-import { Code } from "lucide-react";
+import { Code, Terminal } from "lucide-react";
 
 type ProjectCardProps = { project: Project } & (
     | { detailed?: false; githubLinkLabel?: never }
     | { detailed: true; githubLinkLabel: string }
 );
+
+const IMAGE_SIZES = "(min-width: 1024px) 400px, (min-width: 640px) 45vw, 100vw";
+
+function ProjectImageBlock({ image }: { image: Project["image"] }) {
+    // Sin captura (API o repositorio sin interfaz) se muestra un recuadro neutro, sin datos inventados.
+    if (!image) {
+        return (
+            <div aria-hidden="true" className="flex aspect-[16/10] items-center justify-center rounded-lg border border-slate-800 bg-slate-950">
+                <Terminal size={40} className="text-slate-700" />
+            </div>
+        );
+    }
+
+    return (
+        <img
+            src={image.src}
+            srcSet={image.srcSet}
+            sizes={IMAGE_SIZES}
+            width={image.width}
+            height={image.height}
+            alt={image.alt}
+            loading="lazy"
+            decoding="async"
+            className="aspect-[16/10] w-full rounded-lg border border-slate-800 object-cover object-top"
+        />
+    );
+}
 
 export default function ProjectCard({ project, detailed, githubLinkLabel }: ProjectCardProps) {
     const description = detailed ? (project.longDescription ?? project.description) : project.description;
@@ -17,6 +44,7 @@ export default function ProjectCard({ project, detailed, githubLinkLabel }: Proj
     return(
         <Card className="flex flex-col h-full">
                     <div className="flex flex-col gap-4 flex-1">
+                        <ProjectImageBlock image={project.image} />
                         <span className="text-xs font-medium text-cyan-300 bg-slate-800 rounded px-2 py-1 w-fit">
                             {project.tag}
                         </span>

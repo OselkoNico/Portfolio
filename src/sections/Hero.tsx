@@ -4,7 +4,6 @@ import { ArrowRight, CircleCheck, FileUser, MapPin } from "lucide-react";
 import Card from "../components/ui/Card";
 import avatar112 from "../assets/avatar-112.webp?no-inline";
 import avatar168 from "../assets/avatar-168.webp?no-inline";
-import infrastructure from "../assets/hero-infraestructura.webp?no-inline";
 import { CV_PATH } from "../data/contact";
 import { HERO } from "../data/hero";
 import DeveloperCode from "./DeveloperCode";
@@ -49,7 +48,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="flex-1 min-w-0 flex flex-col gap-3">
+      <div className="flex-1 min-w-0">
         <Card className="shadow-feature">
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-3">
@@ -72,14 +71,6 @@ export default function Hero() {
             </div>
           </div>
         </Card>
-        <img
-          src={infrastructure}
-          width={960}
-          height={240}
-          alt={HERO.infrastructureAlt}
-          decoding="async"
-          className="aspect-[4/1] w-full rounded-lg border border-slate-800 object-cover"
-        />
       </div>
     </section>
   );

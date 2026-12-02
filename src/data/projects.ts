@@ -88,7 +88,7 @@ export const projects: Project[] = [
             srcSet: `${java640} 640w, ${java1280} 1280w`,
             width: 1280,
             height: 800,
-            alt: "Ilustración de un cuaderno abierto con llaves de código junto a bloques conectados"
+            alt: "Cuaderno con apuntes de código junto a símbolos de Java y Spring conectados a un diagrama de módulos"
         },
         category: [],
         tech: ["Java", "Spring Boot"],

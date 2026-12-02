@@ -5,7 +5,7 @@ export const ABOUT_PAGE: AboutPageContent = {
     header: {
         eyebrow: "PERFIL PROFESIONAL & CONEXIÓN DIRECTA",
         title: "Sobre mí: del oficio al desarrollo de software",
-        description: "Más de diez años resolviendo averías y tratando con clientes me enseñaron a diagnosticar antes de actuar. Ahora aplico ese método al desarrollo Full Stack con JavaScript y TypeScript, y uso la IA como herramienta de trabajo, siempre revisando lo que produce."
+        description: "Más de diez años resolviendo averías y tratando con clientes me enseñaron a diagnosticar antes de actuar. Ahora aplico ese método al desarrollo Full Stack con JavaScript y TypeScript, y reviso cada cambio que proponen los asistentes de IA."
     },
     story: {
         label: "PERSPECTIVA HÍBRIDA",
@@ -21,9 +21,9 @@ export const ABOUT_PAGE: AboutPageContent = {
             [
                 { text: "En 2026 di el salto al software con el Curso Superior FullStack Developer de Deusto (750 horas) y desde octubre trabajo en ", isHighlighted: false },
                 { text: "prácticas en Ddreamers", isHighlighted: true },
-                { text: ". Uso ", isHighlighted: false },
-                { text: "Claude Code", isHighlighted: true },
-                { text: " a diario para desarrollar, depurar y documentar, y he creado skills propias que automatizan la documentación de tickets, PRs y commits.", isHighlighted: false }
+                { text: ". En mi flujo de trabajo combino ", isHighlighted: false },
+                { text: "Claude Code y Codex", isHighlighted: true },
+                { text: " y coordino las tareas en Orca. También he creado skills propias para automatizar la documentación de tickets, PRs y commits.", isHighlighted: false }
             ]
         ]
     },
@@ -39,7 +39,7 @@ export const ABOUT_PAGE: AboutPageContent = {
     },
     ecosystem: {
         label: "Ecosistema central:",
-        tags: ["React", "Angular", "TypeScript", "Node.js / Express", "MySQL / MongoDB", "APIs REST", "Claude Code"]
+        tags: ["React", "Angular", "TypeScript", "Node.js / Express", "MySQL / MongoDB", "APIs REST", "Claude Code", "Codex", "Orca"]
     },
     timeline: {
         title: "Hitos y trayectoria",

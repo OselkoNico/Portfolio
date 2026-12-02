@@ -6,8 +6,8 @@ export const milestones: Milestone[] = [
         subTitle: "Ddreamers",
         period: "Octubre 2026 – Actual",
         badge: "PRÁCTICAS",
-        description: "Desarrollo y mantenimiento de USA-LO, una web internacional con productos, moneda e idioma adaptados a cada país. Trabajo por tickets en Jira dentro de un equipo, con revisión de código y seguimiento de un tutor, y uso Claude Code a diario con skills propias para documentar tickets, PRs y commits.",
-        detail: { type: "tags", items: ["Jira", "Code review", "Claude Code"] }
+        description: "Desarrollo y mantenimiento de USA-LO, una web internacional con productos, moneda e idioma adaptados a cada país. Trabajo por tickets en Jira dentro de un equipo, con revisión de código y seguimiento de un tutor. Uso a diario skills propias para documentar tickets, PRs y commits.",
+        detail: { type: "tags", items: ["Jira", "Code review", "Skills propias"] }
     },
     {
         title: "Curso Superior FullStack Developer",

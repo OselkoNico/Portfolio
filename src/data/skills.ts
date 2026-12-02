@@ -204,10 +204,10 @@ export const skillCategories: SkillCategory[] = [
         skills: [
             {
                 id: "claude-code",
-                icon: { source: "brand", name: "claude" },
-                title: "Claude Code",
-                badge: "USO DIARIO",
-                description: "Lo uso a diario para desarrollar, depurar y documentar. He creado skills propias que automatizan la documentación de tickets, pull requests y commits, manteniendo siempre la revisión del código.",
+                icon: { source: "generic", name: "network" },
+                title: "Asistentes de código",
+                badge: "PRÁCTICA",
+                description: "Uso Claude Code y Codex para desarrollar, depurar y documentar, y Orca para coordinar tareas. He creado skills propias para automatizar la documentación de tickets, pull requests y commits, y reviso el código antes de integrarlo.",
                 subSkills: ["Skills propias", "Documentación de PRs", "Revisión de código"]
             },
             {

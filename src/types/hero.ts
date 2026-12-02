@@ -1,6 +1,7 @@
 export type HeroCodeLine = { key: string } & (
     | { type: "string"; value: string }
     | { type: "array"; value: string[] }
+    | { type: "boolean"; value: boolean }
 );
 
 export interface HeroContent {
@@ -16,10 +17,12 @@ export interface HeroContent {
         fileName: string;
         variableName: string;
         typeName: string;
+        comment: string;
         lines: HeroCodeLine[];
     };
     status: {
-        description: string;
-        label: string;
+        descriptions: [string, string, string];
+        pauseLabel: string;
+        resumeLabel: string;
     };
 }

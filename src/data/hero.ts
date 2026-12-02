@@ -14,14 +14,24 @@ export const HERO: HeroContent = {
         fileName: "developer.config.ts",
         variableName: "developer",
         typeName: "FullStackProfile",
+        comment: "de las tuberías a los pipelines",
         lines: [
+            { key: "background", type: "string", value: "Maestro fontanero → Full Stack" },
             { key: "primaryStack", type: "array", value: ["React", "Angular", "Node.js", "API REST"] },
             { key: "currentRole", type: "string", value: "Prácticas Full Stack · Ddreamers" },
-            { key: "workModes", type: "array", value: ["Presencial", "Híbrido", "Remoto"] }
+            { key: "workModes", type: "array", value: ["Presencial", "Híbrido", "Remoto"] },
+            { key: "aiWorkflow", type: "array", value: ["Claude Code", "Codex", "Orca"] },
+            { key: "currentlyLearning", type: "array", value: ["Java", "Spring Boot"] },
+            { key: "openToWork", type: "boolean", value: true }
         ]
     },
     status: {
-        description: "Tests con Vitest y Supertest en 2 proyectos",
-        label: "EN GITHUB"
+        descriptions: [
+            "Tests con Vitest y Supertest en 2 proyectos",
+            "Integración continua con GitHub Actions",
+            "Portfolio desplegado en Vercel"
+        ],
+        pauseLabel: "Pausar la rotación de datos",
+        resumeLabel: "Reanudar la rotación de datos"
     }
 };

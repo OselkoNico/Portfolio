@@ -1,9 +1,11 @@
-/* Plano técnico detrás del Hero. Todo es decorativo: el texto y la tarjeta quedan por encima. */
+/* Plano técnico de fondo (Hero, cabeceras y zonas de contenido). Todo es decorativo: el contenido queda por encima. */
 .grid-backdrop {
     --grid-cell: 32px;
     --grid-line: color-mix(in oklab, var(--color-slate-400) 16%, transparent);
     --grid-line-lit: color-mix(in oklab, var(--color-cyan-400) 70%, transparent);
     --grid-fade: radial-gradient(ellipse 80% 75% at 50% 35%, black 30%, transparent 100%);
+    --halo-color: color-mix(in oklab, var(--color-cyan-400) 18%, transparent);
+    --halo-shape: ellipse 70% 30% at 50% 75%;
 
     position: absolute;
     inset: 0;
@@ -13,7 +15,27 @@
 
     @media (min-width: 64rem) {
         --grid-cell: 48px;
+        --halo-shape: ellipse 36% 46% at 72% 50%;
     }
+}
+
+/* Cabecera de página: la cuadrícula arranca arriba y se apaga en unos 600px, sea cual sea el alto de la página */
+.grid-backdrop[data-variant="page"] {
+    --grid-line: color-mix(in oklab, var(--color-slate-400) 13%, transparent);
+    --grid-line-lit: color-mix(in oklab, var(--color-cyan-400) 50%, transparent);
+    --grid-fade: radial-gradient(ellipse 110% 600px at 50% 0, black 35%, transparent 100%);
+    --halo-color: color-mix(in oklab, var(--color-cyan-400) 12%, transparent);
+    --halo-shape: ellipse 80% 320px at 70% 0;
+
+    @media (min-width: 64rem) {
+        --halo-shape: ellipse 40% 380px at 80% 0;
+    }
+}
+
+/* Zona de contenido: solo la cuadrícula, más tenue y centrada, para acompañar sin competir */
+.grid-backdrop[data-variant="quiet"] {
+    --grid-line: color-mix(in oklab, var(--color-slate-400) 12%, transparent);
+    --grid-fade: radial-gradient(ellipse 75% 70% at 50% 50%, black 15%, transparent 100%);
 }
 
 .grid-backdrop__lines,
@@ -37,19 +59,7 @@
 .grid-backdrop__halo {
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(
-        ellipse 70% 30% at 50% 75%,
-        color-mix(in oklab, var(--color-cyan-400) 18%, transparent),
-        transparent
-    );
-
-    @media (min-width: 64rem) {
-        background-image: radial-gradient(
-            ellipse 36% 46% at 72% 50%,
-            color-mix(in oklab, var(--color-cyan-400) 18%, transparent),
-            transparent
-        );
-    }
+    background-image: radial-gradient(var(--halo-shape), var(--halo-color), transparent);
 
     @media (prefers-reduced-motion: no-preference) {
         animation: grid-backdrop-halo-in 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;

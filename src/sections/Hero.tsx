@@ -7,18 +7,15 @@ import avatar168 from "../assets/avatar-168.webp?no-inline";
 import { CV_PATH } from "../data/contact";
 import { HERO } from "../data/hero";
 import DeveloperCode from "./DeveloperCode";
-import GridBackdrop from "../components/ui/GridBackdrop";
-import { usePointerGlow } from "../hooks/usePointerGlow";
+import GridZone from "../components/ui/GridZone";
 
 export default function Hero() {
   const navigate = useNavigate();
-  const backdropRef = usePointerGlow<HTMLDivElement>();
 
   const githubHandle = HERO.githubUrl.replace("https://", "");
 
   return (
-    <div ref={backdropRef} className="relative isolate">
-      <GridBackdrop />
+    <GridZone variant="hero">
       <section className="flex flex-col lg:flex-row gap-10 lg:gap-8 px-4 sm:px-6 lg:px-8 py-8 lg:py-6 max-w-screen-2xl mx-auto">
         <div className="flex-1 min-w-0 flex flex-col gap-6">
           <div>
@@ -78,6 +75,6 @@ export default function Hero() {
           </Card>
         </div>
       </section>
-    </div>
+    </GridZone>
   );
 }

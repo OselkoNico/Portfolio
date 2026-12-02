@@ -1,17 +1,30 @@
 import "./GridBackdrop.css";
 
 /**
- * Fondo decorativo de plano técnico: cuadrícula, halo cian, un barrido al cargar
- * y una zona iluminada que sigue al puntero (lee --glow-x/--glow-y y data-glow del padre).
+ * Intensidad del plano técnico:
+ * - hero: cuadrícula, halo, barrido al cargar y foco que sigue al puntero (punto fuerte del sitio).
+ * - page: cabecera de página; cuadrícula que se apaga hacia abajo, halo y foco del puntero, sin barrido.
+ * - quiet: solo cuadrícula tenue y fija, para zonas de contenido.
+ */
+export type GridBackdropVariant = "hero" | "page" | "quiet";
+
+interface GridBackdropProps {
+    variant?: GridBackdropVariant;
+}
+
+/**
+ * Fondo decorativo de plano técnico. El foco lee --glow-x/--glow-y y data-glow del padre (ver usePointerGlow).
  * El padre debe ser `relative isolate`; el fondo no recibe eventos ni lo leen los lectores de pantalla.
  */
-export default function GridBackdrop() {
+export default function GridBackdrop({ variant = "hero" }: GridBackdropProps) {
+    const hasHalo = variant !== "quiet";
+
     return (
-        <div className="grid-backdrop" aria-hidden="true">
+        <div className="grid-backdrop" data-variant={variant} aria-hidden="true">
             <div className="grid-backdrop__lines" />
-            <div className="grid-backdrop__halo" />
-            <div className="grid-backdrop__focus" />
-            <div className="grid-backdrop__sweep" />
+            {hasHalo && <div className="grid-backdrop__halo" />}
+            {hasHalo && <div className="grid-backdrop__focus" />}
+            {variant === "hero" && <div className="grid-backdrop__sweep" />}
         </div>
     );
 }

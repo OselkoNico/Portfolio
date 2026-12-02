@@ -8,12 +8,12 @@ const FINE_POINTER_QUERY = "(hover: hover) and (pointer: fine)";
  * (--glow-x, --glow-y) y marca con data-glow si el puntero está encima.
  * Se agrupa en un requestAnimationFrame para no escribir estilos más de una vez por fotograma.
  */
-export function usePointerGlow<T extends HTMLElement>() {
+export function usePointerGlow<T extends HTMLElement>(isEnabled = true) {
     const ref = useRef<T>(null);
 
     useEffect(() => {
         const element = ref.current;
-        if (!element || !window.matchMedia(FINE_POINTER_QUERY).matches) return;
+        if (!isEnabled || !element || !window.matchMedia(FINE_POINTER_QUERY).matches) return;
 
         let frame = 0;
         let lastEvent: PointerEvent | null = null;
@@ -43,7 +43,7 @@ export function usePointerGlow<T extends HTMLElement>() {
             element.removeEventListener("pointermove", handleMove);
             element.removeEventListener("pointerleave", handleLeave);
         };
-    }, []);
+    }, [isEnabled]);
 
     return ref;
 }

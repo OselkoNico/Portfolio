@@ -3,6 +3,10 @@ import proveedores640 from "../assets/projects/gestion-proveedores-640.webp?no-i
 import proveedores1280 from "../assets/projects/gestion-proveedores-1280.webp?no-inline";
 import pacientes640 from "../assets/projects/gestion-pacientes-640.webp?no-inline";
 import pacientes1280 from "../assets/projects/gestion-pacientes-1280.webp?no-inline";
+import suministros640 from "../assets/projects/gestion-suministros-api-640.webp?no-inline";
+import suministros1280 from "../assets/projects/gestion-suministros-api-1280.webp?no-inline";
+import java640 from "../assets/projects/aprendiendo-java-640.webp?no-inline";
+import java1280 from "../assets/projects/aprendiendo-java-1280.webp?no-inline";
 
 export const projects: Project[] = [
     {
@@ -39,6 +43,13 @@ export const projects: Project[] = [
         description: "API REST para un catálogo de artículos de suministro industrial, identificados por SKU.",
         longDescription: "API REST para un catálogo de artículos de suministro industrial, con alta, consulta, actualización y baja de artículos identificados por su SKU en lugar del _id interno de MongoDB. Está hecha con Node.js, Express 5 y Mongoose, y el foco del proyecto es el manejo de errores: los controladores solo contienen el camino correcto, lanzan un error propio con código HTTP asociado y un único middleware lo traduce a una respuesta JSON coherente. Devuelve un 409 cuando el SKU ya existe. Los errores de validación devuelven además el detalle de cada campo.",
         tag: "BACKEND • API REST",
+        image: {
+            src: suministros640,
+            srcSet: `${suministros640} 640w, ${suministros1280} 1280w`,
+            width: 1280,
+            height: 800,
+            alt: "Ilustración de cajas con códigos de barras conectadas a un servidor y a una base de datos documental"
+        },
         category: ["Node.js & Backend"],
         tech: ["Node.js", "Express", "MongoDB", "Mongoose", "dotenv"],
         links: [{
@@ -72,6 +83,13 @@ export const projects: Project[] = [
         id: "aprendiendo-java",
         title: "Aprendiendo Java",
         tag: "EN CURSO • JAVA",
+        image: {
+            src: java640,
+            srcSet: `${java640} 640w, ${java1280} 1280w`,
+            width: 1280,
+            height: 800,
+            alt: "Ilustración de un cuaderno abierto con llaves de código junto a bloques conectados"
+        },
         category: [],
         tech: ["Java", "Spring Boot"],
         description: "Plan de 24 semanas para pasar de TypeScript a Java y Spring Boot. Repositorio de aprendizaje, en curso.",

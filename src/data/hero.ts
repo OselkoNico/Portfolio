@@ -10,6 +10,7 @@ export const HERO: HeroContent = {
     projectsLabel: "Ver proyectos",
     cvLabel: "Ver CV",
     githubUrl: GITHUB_URL,
+    infrastructureAlt: "Ilustración de servidores conectados por líneas de red",
     code: {
         fileName: "developer.config.ts",
         variableName: "developer",

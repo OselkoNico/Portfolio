@@ -13,6 +13,7 @@ export interface HeroContent {
     projectsLabel: string;
     cvLabel: string;
     githubUrl: string;
+    infrastructureAlt: string;
     code: {
         fileName: string;
         variableName: string;

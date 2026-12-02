@@ -5,6 +5,7 @@ export type HeroCodeLine = { key: string } & (
 
 export interface HeroContent {
     locationAndAvailability: string;
+    headline: string;
     name: string;
     subtitle: string;
     description: string;

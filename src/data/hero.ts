@@ -3,9 +3,10 @@ import type { HeroContent } from "../types/hero";
 
 export const HERO: HeroContent = {
     locationAndAvailability: `${LOCATION} • Abierto a oportunidades`,
+    headline: "Pasé de arreglar tuberías a crear pipelines",
     name: "Osel Francisco Nicolás Benitez",
     subtitle: "Desarrollador Full Stack junior en JavaScript y TypeScript",
-    description: "Me interesa la IA aplicada. Uso Claude Code a diario para desarrollar, depurar y documentar. Vengo de más de diez años como maestro fontanero: diagnosticar averías y tratar con clientes sigue siendo mi forma de trabajar.",
+    description: "Más de diez años como maestro fontanero me enseñaron a diagnosticar averías y a tratar con clientes. Hoy lo aplico con Claude Code, que uso a diario para desarrollar, depurar y documentar.",
     projectsLabel: "Ver proyectos",
     cvLabel: "Ver CV",
     githubUrl: GITHUB_URL,

@@ -6,11 +6,11 @@ import { SKILLS_PAGE } from "../data/skillsPage";
 export default function SkillCategorySection() {
     const language = useLanguage();
     return (
-        <section aria-labelledby="skill-tools" className="mt-12">
-            <h2 id="skill-tools" className="section-rule mb-4">{SKILLS_PAGE[language].toolsTitle}</h2>
-            <div className="grid gap-x-12 gap-y-7 md:grid-cols-2">
+        <section aria-labelledby="skill-tools">
+            <h2 id="skill-tools" className="section-title mb-5">{SKILLS_PAGE[language].toolsTitle}</h2>
+            <div className="columns-[2_30rem] gap-x-12">
                 {skillCategories[language].map(({ title, skills }) => (
-                    <section key={title}>
+                    <section key={title} className="break-inside-avoid pb-6">
                         <h3 className="mb-1.5 text-lg leading-tight font-bold">{title}</h3>
                         <SkillFacts skills={skills} />
                     </section>

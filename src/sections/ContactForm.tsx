@@ -1,6 +1,5 @@
 import { useId } from "react";
 import { useLanguage } from "../hooks/useLanguage";
-import Card from "../components/ui/Card";
 import { ABOUT_PAGE } from "../data/aboutPage";
 import { ENGLISH_CONTACT_ERRORS, ENGLISH_CONTACT_ERROR_FALLBACK } from "../data/contactErrors";
 import { CONTACT_EMAIL } from "../data/contact";
@@ -58,7 +57,7 @@ export default function ContactForm() {
     const fieldHandlers = { onChange: handleChange, onBlur: handleBlur, isReadOnly: isSending };
 
     return (
-        <Card className="min-w-0">
+        <div className="min-w-0">
             <h3 id={titleId} className="text-lg leading-tight font-bold">{formCopy.title}</h3>
             <form ref={formRef} aria-labelledby={titleId} noValidate onSubmit={handleSubmit} className="relative mt-3.5 space-y-3.5">
                 <div className="grid gap-3.5 sm:grid-cols-2">
@@ -98,6 +97,6 @@ export default function ContactForm() {
                     </p>
                 </div>
             </form>
-        </Card>
+        </div>
     );
 }

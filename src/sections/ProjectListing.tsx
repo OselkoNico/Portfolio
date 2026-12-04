@@ -7,24 +7,20 @@ function ProjectListingImage({ image, listing }: Pick<Project, "image" | "listin
     if (!image) return null;
 
     const { isFeatured, imageAlt } = listing;
-    const frameClass = isFeatured
-        ? "rounded-b-xl bg-slate-800 p-2 lg:rounded-l-none lg:rounded-r-xl lg:p-3"
-        : "md:col-start-1 md:row-start-1";
-    const imageClass = isFeatured ? "object-contain" : "max-w-84 object-cover";
+    // La destacada va debajo del texto en móvil y a la izquierda en escritorio.
+    const placeClass = isFeatured ? "lg:col-start-1 lg:row-start-1" : "max-w-80";
 
     return (
-        <div className={`grid min-w-0 content-center ${frameClass}`}>
-            <img
-                className={`block aspect-[16/10] h-auto w-full rounded-lg ${imageClass}`}
-                src={image.src}
-                srcSet={isFeatured ? image.srcSet : undefined}
-                sizes={isFeatured ? "(min-width: 64rem) 56vw, 92vw" : undefined}
-                width={image.width}
-                height={image.height}
-                alt={imageAlt}
-                loading={isFeatured ? undefined : "lazy"}
-            />
-        </div>
+        <img
+            className={`block aspect-[16/10] h-auto w-full self-start rounded-lg border border-slate-800 object-cover object-top ${placeClass}`}
+            src={image.src}
+            srcSet={isFeatured ? image.srcSet : undefined}
+            sizes={isFeatured ? "(min-width: 64rem) 64vw, 92vw" : undefined}
+            width={image.width}
+            height={image.height}
+            alt={imageAlt}
+            loading={isFeatured ? undefined : "lazy"}
+        />
     );
 }
 
@@ -71,8 +67,8 @@ export default function ProjectListing({ project }: { project: Project }) {
 
     if (listing.isFeatured) {
         return (
-            <article className="grid rounded-xl border border-slate-800 bg-slate-900 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-                <div className="grid min-w-0 content-center gap-3 p-[clamp(1.25rem,3vw,2rem)]">
+            <article className="grid gap-6 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-10">
+                <div className="grid min-w-0 content-start justify-items-start gap-3">
                     <ProjectListingSummary title={title} listing={listing} />
                     <ProjectListingDetails links={links} listing={listing} />
                 </div>
@@ -82,16 +78,14 @@ export default function ProjectListing({ project }: { project: Project }) {
     }
 
     return (
-        <article className="grid gap-x-6 gap-y-4 border-b border-slate-700 py-6 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)]">
-            <div className="grid min-w-0 content-center gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,.86fr)] lg:gap-x-8">
-                <div className="grid content-start gap-2">
-                    <ProjectListingSummary title={title} listing={listing} />
-                </div>
-                <div className="grid content-start gap-2">
-                    <ProjectListingDetails links={links} listing={listing} />
-                </div>
-            </div>
+        <article className="grid gap-x-8 gap-y-3.5 min-[56rem]:grid-cols-[17rem_minmax(0,1fr)_minmax(0,1fr)]">
             <ProjectListingImage image={image} listing={listing} />
+            <div className="grid min-w-0 content-start justify-items-start gap-3">
+                <ProjectListingSummary title={title} listing={listing} />
+            </div>
+            <div className="grid min-w-0 content-start justify-items-start gap-3">
+                <ProjectListingDetails links={links} listing={listing} />
+            </div>
         </article>
     );
 }

@@ -32,10 +32,6 @@
     @apply text-3xl leading-tight font-bold tracking-[-0.01em] text-balance sm:text-4xl;
 }
 
-@utility section-rule {
-    @apply flex items-center gap-4 text-2xl leading-tight font-bold text-balance after:h-px after:flex-1 after:bg-slate-700 after:content-[''];
-}
-
 @utility section-title {
     @apply text-2xl leading-tight font-bold text-balance;
 }

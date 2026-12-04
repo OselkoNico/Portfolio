@@ -3,8 +3,8 @@ import CodeWindow from "../components/ui/CodeWindow";
 import type { HeroCodeLine, HeroContent } from "../types/hero";
 import "./HeroCode.css";
 
-const TYPING_DURATION_MS = 4000;
-const CARET_BLINK_COUNT = 5;
+const TYPING_DURATION_MS = 1800;
+const CARET_BLINK_COUNT = 3;
 const SYNTAX_COLORS = {
     boolean: "text-purple-300 font-semibold",
     comment: "text-slate-400 italic",
@@ -40,11 +40,15 @@ function formatFieldRows({ key, type, value }: HeroCodeLine): CodeRow[] {
     ];
 }
 
-function formatCodeRows({ comment, variableName, typeName, lines }: HeroContent["code"]): CodeRow[] {
+function formatCodeRows({ comment, variableName, typeName, lines }: HeroContent["code"], isCompact = false): CodeRow[] {
+    const fields = isCompact ? lines.filter(({ showOnMobile }) => showOnMobile) : lines;
+    const declaration: CodeToken[] = [["keyword", "const "], ["key", variableName]];
+    if (!isCompact) declaration.push(["sign", ": "], ["type", typeName]);
+
     return [
         { id: "comment", tokens: [["comment", `// ${comment}`]] },
-        { id: "declaration", tokens: [["keyword", "const "], ["key", variableName], ["sign", ": "], ["type", typeName], ["sign", " = {"]] },
-        ...lines.flatMap(formatFieldRows),
+        { id: "declaration", tokens: [...declaration, ["sign", " = {"]] },
+        ...fields.flatMap(formatFieldRows),
         { id: "end", tokens: [["sign", "};"]] }
     ];
 }
@@ -61,8 +65,7 @@ function indexCodeRows(rows: CodeRow[]) {
     return { indexedRows, characterCount };
 }
 
-export default function DeveloperCode({ code }: { code: HeroContent["code"] }) {
-    const rows = formatCodeRows(code);
+function AnimatedCode({ rows }: { rows: CodeRow[] }) {
     const plainCode = rows.map(({ tokens }) => tokens.map(([, text]) => text).join("")).join("\n");
     const { indexedRows, characterCount } = indexCodeRows(rows);
     const characterInterval = TYPING_DURATION_MS / characterCount;
@@ -73,7 +76,7 @@ export default function DeveloperCode({ code }: { code: HeroContent["code"] }) {
     };
 
     return (
-        <CodeWindow fileName={code.fileName}>
+        <div className="hidden sm:block">
             <pre className="sr-only select-none"><code>{plainCode}</code></pre>
             <pre aria-hidden="true" className="hero-code-typing whitespace-pre-wrap leading-relaxed" style={timing}>
                 <code>
@@ -101,6 +104,32 @@ export default function DeveloperCode({ code }: { code: HeroContent["code"] }) {
                     ))}
                 </code>
             </pre>
+        </div>
+    );
+}
+
+function CompactCode({ rows }: { rows: CodeRow[] }) {
+    return (
+        <pre className="whitespace-pre-wrap leading-relaxed wrap-anywhere sm:hidden">
+            <code>
+                {rows.map(({ id, tokens }, rowIndex) => (
+                    <span key={id}>
+                        {tokens.map(([kind, text], tokenIndex) => (
+                            <span key={tokenIndex} className={SYNTAX_COLORS[kind]}>{text}</span>
+                        ))}
+                        {rowIndex < rows.length - 1 ? "\n" : null}
+                    </span>
+                ))}
+            </code>
+        </pre>
+    );
+}
+
+export default function DeveloperCode({ code }: { code: HeroContent["code"] }) {
+    return (
+        <CodeWindow fileName={code.fileName}>
+            <CompactCode rows={formatCodeRows(code, true)} />
+            <AnimatedCode rows={formatCodeRows(code)} />
         </CodeWindow>
     );
 }

@@ -42,6 +42,10 @@
         color: var(--color-white);
     }
 
+    main p {
+        text-wrap: pretty;
+    }
+
     /* Deja espacio para la barra fija al saltar a un ancla o al mover el foco. */
     :where(main[id], main [id], main :focus-visible, footer :focus-visible) {
         scroll-margin-block-start: 6rem;

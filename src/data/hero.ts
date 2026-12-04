@@ -20,9 +20,9 @@ export const HERO: HeroContent = {
             { key: "primaryStack", type: "array", value: ["React", "Angular", "Node.js", "API REST"] },
             { key: "currentRole", type: "string", value: "Prácticas Full Stack · Ddreamers" },
             { key: "workModes", type: "array", value: ["Presencial", "Híbrido", "Remoto"] },
-            { key: "aiWorkflow", type: "array", value: ["Claude Code", "Codex", "Orca"] },
-            { key: "currentlyLearning", type: "array", value: ["Java", "Spring Boot"] },
-            { key: "openToWork", type: "boolean", value: true }
+            { key: "aiWorkflow", type: "array", value: ["Claude Code", "Codex", "Orca"], showOnMobile: true },
+            { key: "currentlyLearning", type: "array", value: ["Java", "Spring Boot"], showOnMobile: true },
+            { key: "openToWork", type: "boolean", value: true, showOnMobile: true }
         ]
     },
     status: {

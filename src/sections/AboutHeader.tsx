@@ -1,14 +1,22 @@
-import Eyebrow from "../components/ui/Eyebrow";
+import GridZone from "../components/ui/GridZone";
 import { ABOUT_PAGE } from "../data/aboutPage";
+import { CV_PATH } from "../data/contact";
 
 export default function AboutHeader() {
-    const { eyebrow, title, description } = ABOUT_PAGE.header;
+    const { title, description, contactLabel, cvLabel } = ABOUT_PAGE.header;
 
     return (
-        <header className="flex flex-col gap-3 pt-8 pb-8 md:pb-10">
-            <Eyebrow text={eyebrow} />
-            <h1 className="text-3xl sm:text-4xl font-bold leading-tight text-balance">{title}</h1>
-            <p className="max-w-prose text-slate-300">{description}</p>
-        </header>
+        <div className="inner-page-width">
+            <GridZone variant="intro">
+                <header className="inner-page-intro">
+                    <h1 className="inner-page-title">{title}</h1>
+                    <p className="mt-2 max-w-[65ch] text-slate-300">{description}</p>
+                    <div className="mt-5 flex flex-wrap gap-2">
+                        <a href="#contacto" className="compact-action primary-action">{contactLabel}</a>
+                        <a href={CV_PATH} className="compact-action secondary-action">{cvLabel}</a>
+                    </div>
+                </header>
+            </GridZone>
+        </div>
     );
 }

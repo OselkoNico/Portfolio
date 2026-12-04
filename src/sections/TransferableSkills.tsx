@@ -12,8 +12,8 @@ export default function TransferableSkills() {
     const paths = PAGE_PATHS[language];
 
     return (
-        <section aria-labelledby="skill-work" className="mt-12">
-            <h2 id="skill-work" className="section-rule mb-4">{copy.workTitle}</h2>
+        <section aria-labelledby="skill-work">
+            <h2 id="skill-work" className="section-title mb-4">{copy.workTitle}</h2>
             <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:items-end">
                 <SkillFacts skills={transferableSkills[language]} />
                 <div className="flex flex-wrap gap-2 lg:justify-end">

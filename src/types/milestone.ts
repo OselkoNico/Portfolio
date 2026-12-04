@@ -3,4 +3,5 @@ export interface Milestone {
     subTitle: string;
     period: string;
     description?: string;
+    isCurrent?: boolean;
 }

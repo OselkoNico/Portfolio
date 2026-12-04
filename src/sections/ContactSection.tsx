@@ -21,12 +21,12 @@ export default function ContactSection() {
     }, [hash]);
 
     return (
-        <section aria-labelledby={CONTACT_ID} className="bg-night-deep py-10">
+        <section aria-labelledby={CONTACT_ID} className="pb-10">
             <div className="inner-page-width">
                 <h2 ref={headingRef} id={CONTACT_ID} tabIndex={-1} className="mb-5 text-2xl leading-tight font-bold">
                     {ABOUT_PAGE[language].contact.title}
                 </h2>
-                <div className="grid items-start gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+                <div className="grid items-start gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
                     <ContactInfo />
                     <ContactForm />
                 </div>

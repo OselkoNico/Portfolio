@@ -230,6 +230,14 @@ Los controles tienen contraste y objetivos táctiles de al menos 44 × 44 px en 
 - **Border:** `slate-800` en tarjetas, `slate-700` en banners.
 - **Internal Padding:** 24px (`p-6`); banners `p-6 md:px-8`.
 
+### Tubería (signature)
+El motivo de fontanería sustituye a las tarjetas en Sobre mí, Aptitudes y Proyectos. Línea doble de 8px en `pipe` (cian al 48 % sobre `night`), declarada en `src/index.css`.
+- **Separador** (`components/ui/PipeDivider.tsx`): dos codos, válvula y bridas; se alterna con `isFlipped`.
+- **Colector:** cronología (vertical en móvil, horizontal desde `lg`), pruebas de Aptitudes y lista de Proyectos.
+- **Válvula** (`components/ui/Valve.tsx`): rellena solo para lo que está en marcha (puesto actual, disponibilidad).
+- En esas tres páginas el contenido va sobre el fondo, sin tarjetas, y los separadores ocupan todo el ancho de la página, fuera del contenedor con márgenes.
+- `section-title` (sin línea al lado) lo usan solo los `h2` de Trayectoria, los tres de Aptitudes y el de «Más proyectos» / «Resultados». Los demás `h2` (historia, disponibilidad, Contacto y proyecto destacado) llevan sus propias clases.
+
 ### Navigation
 - Barra `night-deep` con icono y nombre. El nombre se trunca si falta espacio.
 - Desde `lg`, los enlaces se agrupan en una píldora `slate-800/50` con borde. El enlace activo usa `cyan-400` con texto `slate-950` y los demás, texto `slate-300`.

@@ -4,6 +4,8 @@
 @theme {
     --color-night: #0a1120;
     --color-night-deep: #070d18;
+    /* Tuberías del plano técnico: cian apagado sobre el fondo, para separar sin competir con la acción principal */
+    --color-pipe: color-mix(in oklab, var(--color-cyan-400) 48%, var(--color-night));
     --shadow-feature: 0 0 24px color-mix(in oklab, var(--color-cyan-400) 8%, transparent);
 }
 
@@ -30,8 +32,36 @@
     @apply text-3xl leading-tight font-bold tracking-[-0.01em] text-balance sm:text-4xl;
 }
 
-@utility section-rule {
-    @apply flex items-center gap-4 text-2xl leading-tight font-bold text-balance after:h-px after:flex-1 after:bg-slate-700 after:content-[''];
+@utility section-title {
+    @apply text-2xl leading-tight font-bold text-balance;
+}
+
+/* Elemento colgado de un montante: ramal a la altura de su primera línea; el último corta la tubería ahí. */
+@utility pipe-branch {
+    position: relative;
+    padding-inline-start: calc(var(--spacing) * 10);
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        left: 0;
+        border-left: 8px double var(--color-pipe);
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        top: 10px;
+        left: 8px;
+        width: 24px;
+        border-top: 8px double var(--color-pipe);
+    }
+
+    &:last-child::before {
+        bottom: auto;
+        height: 18px;
+    }
 }
 
 @utility compact-action {

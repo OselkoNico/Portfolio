@@ -1,11 +1,12 @@
 import { useId } from "react";
+import { useLanguage } from "../hooks/useLanguage";
 import Card from "../components/ui/Card";
 import { ABOUT_PAGE } from "../data/aboutPage";
+import { ENGLISH_CONTACT_ERRORS, ENGLISH_CONTACT_ERROR_FALLBACK } from "../data/contactErrors";
 import { CONTACT_EMAIL } from "../data/contact";
 import { useContactForm } from "../hooks/useContactForm";
 import type { ContactForm as ContactValues } from "../types/contactForm";
 
-const FORM_COPY = ABOUT_PAGE.form;
 const FIELD_STYLE = "min-h-11 w-full min-w-0 rounded-lg border bg-slate-800 px-3 py-2.5 text-white caret-cyan-400";
 
 interface ContactFieldProps {
@@ -18,9 +19,13 @@ interface ContactFieldProps {
 }
 
 function ContactField({ name, value, error, isReadOnly, onChange, onBlur }: ContactFieldProps) {
+    const language = useLanguage();
     const id = useId();
     const errorId = `${id}-error`;
-    const label = FORM_COPY.fields[name];
+    const label = ABOUT_PAGE[language].form.fields[name];
+    const errorMessage = error && language === "en"
+        ? ENGLISH_CONTACT_ERRORS.get(error) ?? ENGLISH_CONTACT_ERROR_FALLBACK
+        : error;
     const controlProps = {
         id,
         name,
@@ -40,12 +45,13 @@ function ContactField({ name, value, error, isReadOnly, onChange, onBlur }: Cont
             {name === "message"
                 ? <textarea {...controlProps} rows={4} className={`${controlProps.className} block resize-y`} />
                 : <input {...controlProps} type={name === "email" ? "email" : "text"} autoComplete={name === "subject" ? undefined : name} />}
-            {error && <p id={errorId} className="text-sm text-red-400">{error}</p>}
+            {errorMessage && <p id={errorId} className="text-sm text-red-400">{errorMessage}</p>}
         </div>
     );
 }
 
 export default function ContactForm() {
+    const formCopy = ABOUT_PAGE[useLanguage()].form;
     const { formRef, values, errors, touched, status, handleChange, handleBlur, handleSubmit } = useContactForm();
     const titleId = useId();
     const isSending = status === "sending";
@@ -53,7 +59,7 @@ export default function ContactForm() {
 
     return (
         <Card className="min-w-0">
-            <h3 id={titleId} className="text-lg leading-tight font-bold">{FORM_COPY.title}</h3>
+            <h3 id={titleId} className="text-lg leading-tight font-bold">{formCopy.title}</h3>
             <form ref={formRef} aria-labelledby={titleId} noValidate onSubmit={handleSubmit} className="relative mt-3.5 space-y-3.5">
                 <div className="grid gap-3.5 sm:grid-cols-2">
                     <ContactField name="name" value={values.name} error={touched.name ? errors.name : undefined} {...fieldHandlers} />
@@ -78,14 +84,14 @@ export default function ContactForm() {
                         disabled={isSending}
                         className="compact-action primary-action cursor-pointer disabled:cursor-wait disabled:opacity-70"
                     >
-                        {isSending ? FORM_COPY.sending : FORM_COPY.submit}
+                        {isSending ? formCopy.sending : formCopy.submit}
                     </button>
                     <p role="status" className={status === "sent" ? "text-sm text-cyan-300" : "text-sm text-red-400 empty:absolute"}>
-                        {status === "sent" && FORM_COPY.success}
-                        {status === "rate-limited" && FORM_COPY.tooMany}
+                        {status === "sent" && formCopy.success}
+                        {status === "rate-limited" && formCopy.tooMany}
                         {status === "error" && (
                             <>
-                                {FORM_COPY.error}{" "}
+                                {formCopy.error}{" "}
                                 <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex min-h-11 min-w-11 items-center rounded-sm break-all underline hover:text-white focus-visible:text-white">{CONTACT_EMAIL}</a>.
                             </>
                         )}

@@ -1,9 +1,10 @@
 import { ABOUT_PAGE } from "../data/aboutPage";
+import { useLanguage } from "../hooks/useLanguage";
 import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from "../data/contact";
 import { useCopyToClipboard } from "../hooks/useCopyToClipboard";
 
 export default function ContactInfo() {
-    const { channelsTitle, description, copyLabel, copiedMessage, copyError, linkedinLabel, githubLabel } = ABOUT_PAGE.contact;
+    const { channelsTitle, description, copyLabel, copiedMessage, copyError, linkedinLabel, githubLabel } = ABOUT_PAGE[useLanguage()].contact;
     const { status, copy } = useCopyToClipboard();
     const copyStatus = status === "copied" ? copiedMessage : status === "error" ? copyError : "";
 

@@ -1,10 +1,15 @@
 import { MapPin, ArrowUp, Copyright, Mail } from "lucide-react";
 import { SiGithub } from "react-icons/si";
-import { CONTACT_EMAIL, FOOTER_ROLE, GITHUB_URL, LOCATION } from "../../data/contact";
+import { CONTACT_EMAIL, GITHUB_URL, LOCATION, SITE_NAME } from "../../data/contact";
+import { NAVIGATION } from "../../data/navigation";
+import { SITE_ROLE } from "../../data/metadata";
+import { useLanguage } from "../../hooks/useLanguage";
 
 const footerLinkClass = "flex min-h-11 min-w-11 items-center gap-2 px-3 py-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 transition-colors";
 
 export default function Footer() {
+    const language = useLanguage();
+    const copy = NAVIGATION[language];
 
     function scrollToTop() {
         const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -16,11 +21,11 @@ export default function Footer() {
             <div className="flex flex-col gap-1">
                 <p className="flex items-center gap-2">
                     <MapPin size={14} className="shrink-0 text-cyan-300" aria-hidden="true" />
-                    {LOCATION} • {FOOTER_ROLE}
+                    {LOCATION} • {SITE_ROLE[language]}
                 </p>
                 <p className="flex items-center gap-2">
                     <Copyright size={14} className="shrink-0" aria-hidden="true" />
-                    2026 Osel Francisco Nicolás Benitez. Hecho con TypeScript y Tailwind.
+                    2026 {SITE_NAME}. {copy.builtWith}
                 </p>
             </div>
 
@@ -34,7 +39,7 @@ export default function Footer() {
                 </a>
 
                 <button type="button" onClick={scrollToTop} className={`${footerLinkClass} cursor-pointer`}>
-                    <ArrowUp size={20} aria-hidden="true" /> Subir
+                    <ArrowUp size={20} aria-hidden="true" /> {copy.backToTop}
                 </button>
             </div>
         </footer>

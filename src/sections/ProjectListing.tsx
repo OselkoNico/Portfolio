@@ -1,5 +1,6 @@
 import Tag from "../components/ui/Tag";
-import { PROJECTS_PAGE } from "../data/projectsPage";
+import { useLanguage } from "../hooks/useLanguage";
+import { PROJECT_KIND_LABELS, PROJECTS_PAGE } from "../data/projectsPage";
 import type { Project } from "../types/project";
 
 function ProjectListingImage({ image, listing }: Pick<Project, "image" | "listing">) {
@@ -28,16 +29,17 @@ function ProjectListingImage({ image, listing }: Pick<Project, "image" | "listin
 }
 
 function ProjectListingSummary({ title, listing }: Pick<Project, "title" | "listing">) {
+    const language = useLanguage();
     const Heading = listing.isFeatured ? "h2" : "h3";
     const titleClass = listing.isFeatured ? "text-2xl" : "text-lg";
 
     return (
         <>
-            <p className="text-sm text-slate-400">{listing.kind}</p>
+            <p className="text-sm text-slate-400">{PROJECT_KIND_LABELS[language][listing.kind]}</p>
             <Heading className={`${titleClass} leading-tight font-bold text-balance`}>{title}</Heading>
             <p className="max-w-[58ch] text-slate-300">{listing.description}</p>
             {listing.tech.length > 0 && (
-                <ul role="list" aria-label={PROJECTS_PAGE.technologiesLabel} className="flex flex-wrap gap-1.5">
+                <ul role="list" aria-label={PROJECTS_PAGE[language].technologiesLabel} className="flex flex-wrap gap-1.5">
                     {listing.tech.map((tech) => <li key={tech} className="flex"><Tag text={tech} /></li>)}
                 </ul>
             )}

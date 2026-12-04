@@ -1,8 +1,9 @@
 import Card from "../components/ui/Card";
+import { useLanguage } from "../hooks/useLanguage";
 import { ABOUT_PAGE } from "../data/aboutPage";
 
 export default function AvailabilityCard() {
-    const { title, description } = ABOUT_PAGE.availability;
+    const { title, description } = ABOUT_PAGE[useLanguage()].availability;
 
     return (
         <aside aria-labelledby="about-availability">

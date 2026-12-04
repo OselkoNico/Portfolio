@@ -1,9 +1,10 @@
+import type { Localized } from "../types/language";
 import type { SkillCategory, SkillProof } from "../types/skill";
 import { PROJECT_REPOSITORIES } from "./projects";
 
 const PUBLIC_SKILL_URL: string | undefined = undefined;
 
-export const skillProofs: SkillProof[] = [
+const SKILL_PROOFS_ES: SkillProof[] = [
     {
         title: "Angular",
         description: "Formularios reactivos e interceptor para adjuntar el token de sesión.",
@@ -21,7 +22,25 @@ export const skillProofs: SkillProof[] = [
     }
 ];
 
-export const skillCategories: SkillCategory[] = [
+const SKILL_PROOFS_EN: SkillProof[] = [
+    {
+        title: "Angular",
+        description: "Reactive forms and an interceptor that attaches the session token.",
+        link: { label: "Supplier Management", url: PROJECT_REPOSITORIES.suppliers }
+    },
+    {
+        title: "React",
+        description: "Patient form, state managed in a hook and requests handled by an HTTP service.",
+        link: { label: "Patient Management", url: PROJECT_REPOSITORIES.patients }
+    },
+    {
+        title: "Node.js and Express",
+        description: "Catalogue API with validation and a single middleware for error responses.",
+        link: { label: "Industrial Supplies API", url: PROJECT_REPOSITORIES.supplies }
+    }
+];
+
+const SKILL_CATEGORIES_ES: SkillCategory[] = [
     {
         title: "Lenguajes e interfaz",
         skills: [
@@ -69,3 +88,55 @@ export const skillCategories: SkillCategory[] = [
         ]
     }
 ];
+
+const SKILL_CATEGORIES_EN: SkillCategory[] = [
+    {
+        title: "Languages and frontend",
+        skills: [
+            { title: "JavaScript", description: "Promises and async/await." },
+            { title: "TypeScript", description: "I use interfaces and union types daily." },
+            { title: "HTML and Tailwind CSS", description: "The interface for this portfolio." },
+            { title: "RxJS", description: "Supplier search waits until the user stops typing." },
+            { title: "Redux and Context", description: "I used Redux during training and continue to practise shared state in React." }
+        ]
+    },
+    {
+        title: "Data and APIs",
+        skills: [
+            {
+                title: "MySQL",
+                description: "Stores user and catalogue data for the",
+                link: { label: "Supplier Management API", url: PROJECT_REPOSITORIES.suppliersApi }
+            },
+            { title: "MongoDB and Mongoose", description: "Supplies catalogue, schemas and lookups by SKU." },
+            { title: "REST APIs", description: "Create, read, update and delete operations with HTTP status codes." },
+            { title: "JWT and bcrypt", description: "Sessions, role-based permissions and password protection in Supplier Management." }
+        ]
+    },
+    {
+        title: "Testing and tools",
+        skills: [
+            { title: "Vitest and Supertest", description: "Tests for the Supplier Management and Patient Management APIs." },
+            { title: "Git and GitHub", description: "Branches, pull requests and code review." },
+            { title: "GitHub Actions", description: "Runs the Supplier Management API tests on every push and pull request." },
+            { title: "Jest and Cypress", description: "Automated testing during training." },
+            { title: "Docker", description: "Used Dockerfiles and Docker Compose during training." }
+        ]
+    },
+    {
+        title: "AI in software development",
+        skills: [
+            { title: "Claude Code and Codex", description: "I use Claude Code daily and also work with Codex on this portfolio." },
+            { title: "Instructions for AI tools", description: "I define the scope of each task, provide context and review the changes." },
+            {
+                title: "Custom skills",
+                description: "I automate documentation for tickets, pull requests and commits.",
+                link: { label: "View skill", url: PUBLIC_SKILL_URL }
+            },
+            { title: "LLMs and agents", description: "I’m studying how they work and how to integrate them into web applications." }
+        ]
+    }
+];
+
+export const skillProofs: Localized<SkillProof[]> = { es: SKILL_PROOFS_ES, en: SKILL_PROOFS_EN };
+export const skillCategories: Localized<SkillCategory[]> = { es: SKILL_CATEGORIES_ES, en: SKILL_CATEGORIES_EN };

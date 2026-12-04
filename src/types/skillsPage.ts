@@ -4,5 +4,5 @@ export interface SkillsPageContent {
     projectsTitle: string;
     toolsTitle: string;
     workTitle: string;
-    actions: Record<"projects" | "contact", { label: string; to: string }>;
+    actions: Record<"projects" | "contact", string>;
 }

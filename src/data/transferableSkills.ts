@@ -1,29 +1,9 @@
-import type { TransferableSkill } from "../types/transferableSkill";
+import type { Skill } from "../types/skill";
 
-export const transferableSkills: TransferableSkill[] = [
-    {
-        icon: "search-check",
-        title: "Resolución Analítica",
-        description: "Descomposición metódica de problemas complejos en requerimientos atómicos y arquitecturas predecibles."
-    },
-    {
-        icon: "rotate-cw-clock",
-        title: "Adaptabilidad Técnica",
-        description: "Curva de aprendizaje e integración sin fricción frente a nuevos stacks, frameworks y metodologías."
-    },
-    {
-        icon: "compass",
-        title: "Autonomía Rigurosa",
-        description: "Capacidad de gestión integral de historias de usuario, autodiagnóstico de incidencias y documentación precisa."
-    },
-    {
-        icon: "circle-pile",
-        title: "Trabajo en Equipo",
-        description: "Comunicación técnica y participación en revisiones de código."
-    },
-    {
-        icon: "circle-check",
-        title: "Atención al Detalle",
-        description: "Cuido los tipos, las pruebas, los casos límite y la coherencia de la interfaz."
-    }
+export const transferableSkills: Skill[] = [
+    { title: "Diagnóstico", description: "Busco la causa de la incidencia antes de cambiar el código." },
+    { title: "Aprendizaje", description: "Sigo un plan de estudio de Java que puedes consultar en GitHub." },
+    { title: "Planificación", description: "Organizo tareas según la prioridad y los plazos." },
+    { title: "Trabajo en equipo", description: "Trabajo por tickets, reviso cambios con el equipo y hago seguimiento con mi tutor." },
+    { title: "Atención al detalle", description: "Compruebo la validación del formulario y de la API, como en Gestión de Pacientes." }
 ];

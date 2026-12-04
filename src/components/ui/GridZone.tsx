@@ -9,7 +9,7 @@ interface GridZoneProps {
 
 /** Envuelve una zona de la página con el plano técnico detrás; el foco del puntero solo se activa si la variante lo pinta. */
 export default function GridZone({ variant, children }: GridZoneProps) {
-    const zoneRef = usePointerGlow<HTMLDivElement>(variant !== "quiet");
+    const zoneRef = usePointerGlow<HTMLDivElement>(variant === "hero" || variant === "page");
 
     return (
         <div ref={zoneRef} className="relative isolate">

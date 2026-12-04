@@ -1,5 +1,5 @@
 import { NavLink, Link } from "react-router-dom";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { CircleDot, Menu, X } from "lucide-react";
 import NavActions from "./NavActions";
 import { navigation } from "../../data/navigation";
@@ -13,6 +13,7 @@ function getNavLinkClass({ isActive }: { isActive: boolean }) {
 
 export default function Navbar() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const menuButtonRef = useRef<HTMLButtonElement>(null);
     const menuClass = isMenuOpen ? "flex" : "hidden";
 
     return(
@@ -21,6 +22,12 @@ export default function Navbar() {
             onBlur={(event) => {
                 if (!event.currentTarget.contains(event.relatedTarget)) setIsMenuOpen(false);
             }}
+            onKeyDown={(event) => {
+                if (event.key === "Escape" && isMenuOpen) {
+                    setIsMenuOpen(false);
+                    menuButtonRef.current?.focus();
+                }
+            }}
         >
             <nav aria-label="Principal" className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:px-8">
                 <Link to="/" className="flex min-h-11 min-w-11 max-w-full items-center gap-2 justify-self-start" onClick={() => setIsMenuOpen(false)}>
@@ -28,6 +35,7 @@ export default function Navbar() {
                     <span className="text-base sm:text-xl font-bold text-white truncate">Osel F. Nicolás Benitez</span>
                 </Link>
                 <button
+                    ref={menuButtonRef}
                     type="button"
                     onClick={() => setIsMenuOpen(!isMenuOpen)}
                     className="flex size-11 items-center justify-center rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer lg:hidden"

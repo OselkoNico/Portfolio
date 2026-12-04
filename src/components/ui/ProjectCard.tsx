@@ -71,11 +71,7 @@ export default function ProjectCard({ project, detailed, githubLinkLabel, spansT
                                 href={link.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className={`flex min-h-11 min-w-11 items-center gap-2 text-sm rounded-lg px-4 py-2 transition-colors ${
-                                    detailed
-                                        ? "primary-action"
-                                        : "text-slate-300 bg-slate-800 border border-slate-700 hover:bg-slate-700"
-                                    }`}
+                                className="flex min-h-11 min-w-11 items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-sm text-slate-300 transition-colors hover:bg-slate-700"
                                 >
                                     {detailed && link.icon === "github" ? (
                                         <>

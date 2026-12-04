@@ -13,7 +13,6 @@ export interface Project {
     id: string;
     title: string;
     description: string;
-    longDescription?: string;
     tag: string;
     image?: ProjectImage;
     category: ProjectCategory[];

@@ -1,6 +1,6 @@
 import { MapPin, ArrowUp, Copyright, Mail } from "lucide-react";
 import { SiGithub } from "react-icons/si";
-import { CONTACT_EMAIL, GITHUB_URL } from "../../data/contact";
+import { CONTACT_EMAIL, FOOTER_ROLE, GITHUB_URL, LOCATION } from "../../data/contact";
 
 const footerLinkClass = "flex min-h-11 min-w-11 items-center gap-2 px-3 py-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 transition-colors";
 
@@ -16,7 +16,7 @@ export default function Footer() {
             <div className="flex flex-col gap-1">
                 <p className="flex items-center gap-2">
                     <MapPin size={14} className="shrink-0 text-cyan-300" aria-hidden="true" />
-                    Sopela, Bizkaia • FullStack Developer
+                    {LOCATION} • {FOOTER_ROLE}
                 </p>
                 <p className="flex items-center gap-2">
                     <Copyright size={14} className="shrink-0" aria-hidden="true" />

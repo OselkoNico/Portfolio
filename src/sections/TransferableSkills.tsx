@@ -29,7 +29,6 @@ export default function TransferableSkills() {
                             <Icon size={22} className="text-cyan-400" aria-hidden="true" />
                             <h3 className="text-lg font-bold">{skill.title}</h3>
                             <p className="text-sm text-slate-300/90">{skill.description}</p>
-                            <p className="mt-auto text-xs font-medium tracking-wide text-cyan-400">{skill.finalNote}</p>
                         </div>
                     );
                 })}

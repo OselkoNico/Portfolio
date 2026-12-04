@@ -5,7 +5,7 @@ export const HERO: HeroContent = {
     locationAndAvailability: `${LOCATION} • Abierto a oportunidades`,
     headline: "Pasé de arreglar tuberías a crear pipelines",
     name: "Osel Francisco Nicolás Benitez",
-    subtitle: "Desarrollador Full Stack junior en JavaScript y TypeScript",
+    subtitle: "Desarrollador Full Stack junior",
     description: "Más de diez años como maestro fontanero me enseñaron a diagnosticar averías y a tratar con clientes. Hoy aplico ese método al software: desarrollo, depuro y documento con Claude Code y Codex, y coordino el trabajo con Orca.",
     projectsLabel: "Ver proyectos",
     cvLabel: "Ver CV",

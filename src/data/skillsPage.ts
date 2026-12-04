@@ -1,12 +1,12 @@
 import type { SkillsPageContent } from "../types/skillsPage";
+import { LOCATION } from "./contact";
 
 export const SKILLS_HEADER: SkillsPageContent["header"] = {
-    eyebrow: "STACK MATRIX • TECH REPERTOIRE",
-    title: "Competencias Técnicas & Stack",
+    title: "Competencias técnicas",
     description: "Tecnologías y herramientas que he trabajado en la formación de Deusto, en mis proyectos y en las prácticas en Ddreamers.",
     info: [
-        { label: "ESPECIALIZACIÓN", value: "Full Stack TS / Node" },
-        { label: "SEDE", value: "Sopela, Bizkaia" }
+        { label: "ÁREA", value: "Desarrollo Full Stack" },
+        { label: "SEDE", value: LOCATION }
     ]
 };
 

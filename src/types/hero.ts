@@ -1,4 +1,4 @@
-export type HeroCodeLine = { key: string } & (
+export type HeroCodeLine = { key: string; showOnMobile?: boolean } & (
     | { type: "string"; value: string }
     | { type: "array"; value: string[] }
     | { type: "boolean"; value: boolean }

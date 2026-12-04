@@ -1,5 +1,4 @@
 import { Layers } from "lucide-react";
-import Eyebrow from "../components/ui/Eyebrow";
 import { SKILLS_HEADER } from "../data/skillsPage";
 import { ALL_SKILLS_FILTER } from "../hooks/useSkillFilter";
 import type { SkillCategory } from "../types/skill";
@@ -16,7 +15,7 @@ const FILTER_GROUP_LABEL = "Filtrar aptitudes por categoría";
 const TECHNOLOGIES_LABEL = "tecnologías";
 
 export default function SkillsHeader({ activeFilter, onFilterChange, categories, visibleSkillCount }: SkillsHeaderProps) {
-    const { eyebrow, title, description, info } = SKILLS_HEADER;
+    const { title, description, info } = SKILLS_HEADER;
     const total = categories.reduce((count, category) => count + category.count, 0);
     const filters = [{ id: ALL_SKILLS_FILTER, filterLabel: ALL_FILTER_LABEL, count: total }, ...categories];
 
@@ -24,7 +23,6 @@ export default function SkillsHeader({ activeFilter, onFilterChange, categories,
         <section className="flex flex-col gap-6 py-8">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                 <div className="flex flex-col gap-3">
-                    <Eyebrow text={eyebrow} />
                     <h1 className="text-3xl sm:text-4xl font-bold leading-tight text-balance">{title}</h1>
                     <p className="max-w-prose text-slate-300/90">{description}</p>
                 </div>

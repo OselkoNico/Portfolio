@@ -26,7 +26,7 @@ export default function Hero() {
           </div>
 
           <section className="flex flex-col gap-2">
-            <h1 className="text-4xl sm:text-5xl xl:text-6xl font-bold leading-tight text-balance">{HERO.headline}</h1>
+            <h1 className="text-4xl sm:text-5xl xl:text-[clamp(3rem,4vw,3.75rem)] font-bold leading-tight text-balance">{HERO.headline}</h1>
             <p className="text-lg sm:text-xl font-semibold text-cyan-400 text-balance">
               <span className="block">{HERO.name}</span>
               <span className="block text-base sm:text-lg font-medium text-slate-300">{HERO.subtitle}</span>

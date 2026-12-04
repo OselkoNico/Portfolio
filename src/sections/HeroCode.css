@@ -1,4 +1,4 @@
-@media (prefers-reduced-motion: no-preference) {
+@media (width >= 40rem) and (prefers-reduced-motion: no-preference) {
     .hero-code-typing {
         animation-name: hero-code-caret-blink;
         animation-timing-function: step-end;

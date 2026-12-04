@@ -3,12 +3,12 @@ import { SiGithub } from "react-icons/si";
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";
 import { CV_PATH, GITHUB_URL } from "../../data/contact";
 
-const actionClass = "flex min-h-11 min-w-11 items-center justify-center gap-2 px-3 py-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 transition-colors";
+const actionClass = "flex min-h-11 min-w-11 items-center justify-center gap-2 px-2 py-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 transition-colors";
 
 const shareLabels = {
-    idle: { icon: Share2, label: "Copiar enlace de la web" },
+    idle: { icon: Share2, label: "Copiar enlace" },
     copied: { icon: CopyCheck, label: "Enlace copiado" },
-    error: { icon: CircleAlert, label: "No se pudo copiar el enlace" }
+    error: { icon: CircleAlert, label: "Error al copiar" }
 };
 
 export default function NavActions() {
@@ -28,11 +28,10 @@ export default function NavActions() {
             <button
                 type="button"
                 onClick={() => copy(window.location.origin)}
-                className={`${actionClass} cursor-pointer`}
-                aria-label={shareLabel}
-                title={shareLabel}
+                className={`${actionClass} cursor-pointer whitespace-nowrap text-sm`}
             >
-                <ShareIcon size={20} aria-hidden="true" />
+                <ShareIcon size={20} className="shrink-0" aria-hidden="true" />
+                {shareLabel}
             </button>
             <span className="sr-only" aria-live="polite">{status === "idle" ? "" : shareLabel}</span>
         </div>

@@ -16,7 +16,12 @@ export default function Navbar() {
     const menuClass = isMenuOpen ? "flex" : "hidden";
 
     return(
-        <header className="bg-night-deep">
+        <header
+            className="sticky top-0 z-40 bg-night-deep"
+            onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) setIsMenuOpen(false);
+            }}
+        >
             <nav aria-label="Principal" className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:px-8">
                 <Link to="/" className="flex min-h-11 min-w-11 max-w-full items-center gap-2 justify-self-start" onClick={() => setIsMenuOpen(false)}>
                     <CircleDot size={20} className="shrink-0" aria-hidden="true" />
@@ -32,7 +37,7 @@ export default function Navbar() {
                 >
                     {isMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
                 </button>
-                <div id="mobile-menu" className={`col-span-2 flex-col gap-4 pb-2 lg:contents ${menuClass}`}>
+                <div id="mobile-menu" className={`col-span-2 max-h-[calc(100dvh-6rem)] flex-col gap-4 overflow-y-auto p-1 pb-2 lg:contents ${menuClass}`}>
                     <div className="flex flex-col gap-1 lg:flex-row lg:rounded-full lg:border lg:border-slate-800 lg:bg-slate-800/50 lg:p-1">
                         {navigation.map((item) => (
                             <NavLink key={item.path} to={item.path} className={getNavLinkClass} onClick={() => setIsMenuOpen(false)}>

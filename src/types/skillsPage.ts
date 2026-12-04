@@ -1,6 +1,5 @@
 export interface SkillsPageContent {
     header: {
-        eyebrow: string;
         title: string;
         description: string;
         info: { label: string; value: string }[];

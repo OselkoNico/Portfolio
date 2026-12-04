@@ -35,6 +35,17 @@
     }
 }
 
+/* Las cabeceras breves conservan la retícula hasta que se desvanece dentro del mismo bloque. */
+.grid-backdrop[data-variant="intro"] {
+    --grid-cell: 32px;
+    --grid-line: color-mix(in oklab, var(--color-slate-400) 13%, transparent);
+    --grid-fade: linear-gradient(to bottom, black 35%, transparent);
+}
+
+.grid-backdrop[data-variant="intro"] .grid-backdrop__lines {
+    background-position: left top;
+}
+
 /* Zona de contenido: solo la cuadrícula, más tenue y centrada, para acompañar sin competir */
 .grid-backdrop[data-variant="quiet"] {
     /* Centrada en la zona y con tope de alto: en móvil la zona apila tarjetas y llega a varios miles de píxeles */

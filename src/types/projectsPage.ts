@@ -1,9 +1,12 @@
 export interface ProjectsPageContent {
-    eyebrow: string;
     title: string;
     titleAccent: string;
     description: string;
     filterLabel: string;
-    githubLinkLabel: string;
+    moreTitle: string;
+    resultsTitle: string;
+    technologiesLabel: string;
     emptyMessage: string;
+    singularResult: string;
+    pluralResult: string;
 }

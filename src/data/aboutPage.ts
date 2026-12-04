@@ -1,76 +1,41 @@
 import type { AboutPageContent } from "../types/aboutPage";
-import { LOCATION } from "./contact";
 
 export const ABOUT_PAGE: AboutPageContent = {
     header: {
-        eyebrow: "PERFIL PROFESIONAL & CONEXIÓN DIRECTA",
-        title: "Sobre mí: del oficio al desarrollo de software",
-        description: "Más de diez años resolviendo averías y tratando con clientes me enseñaron a diagnosticar antes de actuar. Ahora aplico ese método al desarrollo Full Stack con JavaScript y TypeScript, y reviso cada cambio que proponen los asistentes de IA."
+        title: "Sobre mí",
+        description: "Soy desarrollador Full Stack junior y estoy de prácticas en Ddreamers. Antes trabajé más de diez años como maestro fontanero.",
+        contactLabel: "Contactar",
+        cvLabel: "Ver CV"
     },
     story: {
-        label: "PERSPECTIVA HÍBRIDA",
-        side: "Método y resiliencia",
+        title: "Del oficio al software",
         paragraphs: [
-            [
-                { text: "Durante más de diez años trabajé como ", isHighlighted: false },
-                { text: "maestro fontanero", isHighlighted: true },
-                { text: ". En ese oficio no hay sitio para la improvisación: hay que ", isHighlighted: false },
-                { text: "encontrar la causa", isHighlighted: true },
-                { text: " de la avería, explicarle al cliente qué pasa y organizar el trabajo según la prioridad y los plazos.", isHighlighted: false }
-            ],
-            [
-                { text: "En 2026 di el salto al software con el Curso Superior FullStack Developer de Deusto (750 horas) y desde octubre trabajo en ", isHighlighted: false },
-                { text: "prácticas en Ddreamers", isHighlighted: true },
-                { text: ". En mi flujo de trabajo combino ", isHighlighted: false },
-                { text: "Claude Code y Codex", isHighlighted: true },
-                { text: " y coordino las tareas en Orca. También he creado skills propias para automatizar la documentación de tickets, PRs y commits.", isHighlighted: false }
-            ]
+            "En fontanería aprendí a localizar la causa de una avería y a explicar al cliente qué había que reparar. En desarrollo sigo el mismo método: reproduzco la incidencia, busco la causa y explico el cambio al equipo.",
+            "Uso Claude Code para desarrollar, depurar y documentar. Para este portfolio combino Claude Code y Codex y coordino las tareas en Orca. He creado skills para preparar la documentación de tickets, pull requests y commits, y reviso los cambios antes de incorporarlos."
         ]
     },
-    stats: [
-        { value: "750 h", label: "FORMACIÓN EN DEUSTO" },
-        { value: "+10 años", label: "DE OFICIO" },
-        { value: "6", label: "REPOSITORIOS PÚBLICOS" }
-    ],
     availability: {
-        title: "Disponibilidad y propósito",
-        text: "Abierto a oportunidades como desarrollador Full Stack o Frontend, presencial o híbrido en Bizkaia y en remoto.",
-        pill: "ABIERTO A OPORTUNIDADES"
+        title: "Abierto a oportunidades",
+        description: "Busco puestos junior de Full Stack o Frontend. Vivo en Sopela y puedo trabajar en Bizkaia de forma presencial o híbrida, y también en remoto."
     },
-    ecosystem: {
-        label: "Ecosistema central:",
-        tags: ["React", "Angular", "TypeScript", "Node.js / Express", "MySQL / MongoDB", "APIs REST", "Claude Code", "Codex", "Orca"]
-    },
-    timeline: {
-        title: "Hitos y trayectoria",
-        range: "2013 — 2026",
-        terminal: {
-            fileName: "profile.status.sh",
-            command: "$ osel --status",
-            output: "> Prácticas en Ddreamers · abierto a oportunidades"
-        }
-    },
+    timelineTitle: "Trayectoria",
     contact: {
-        eyebrow: "CONECTEMOS & HABLEMOS",
-        title: "Contacto directo",
-        description: "¿Tienes una vacante de Frontend o Full Stack, un proyecto o una entrevista técnica en mente? Escríbeme y lo hablamos.",
-        email: {
-            label: "EMAIL PROFESIONAL",
-            note: "Respondo en horario laboral",
-            copy: { idle: "Copiar email", copied: "Email copiado", error: "No se pudo copiar" }
-        },
-        location: { label: "UBICACIÓN Y MODALIDAD", value: `${LOCATION} • Presencial, híbrido o remoto` },
-        linkedin: { title: "LinkedIn", subtitle: "Perfil profesional" },
-        github: { title: "GitHub", subtitle: "Código y repositorios" }
+        title: "Contacto",
+        channelsTitle: "Correo y perfiles",
+        description: "Si estás buscando un perfil junior de Full Stack o Frontend, escríbeme y hablamos.",
+        copyLabel: "Copiar correo",
+        copiedMessage: "Correo copiado.",
+        copyError: "No se pudo copiar. Selecciona la dirección para copiarla.",
+        linkedinLabel: "LinkedIn",
+        githubLabel: "GitHub"
     },
     form: {
-        title: "Envíame un mensaje",
-        description: "Completa el formulario y te responderé lo antes posible.",
+        title: "Escríbeme",
         fields: {
-            name: { label: "Nombre completo", placeholder: "Ej. Ana Fernández" },
-            email: { label: "Correo electrónico", placeholder: "ana@empresa.com" },
-            subject: { label: "Asunto", placeholder: "Oportunidad laboral / Entrevista técnica / Colaboración" },
-            message: { label: "Mensaje", placeholder: "Hola Osel, nos gustaría hablar contigo sobre…" }
+            name: "Nombre",
+            email: "Correo electrónico",
+            subject: "Asunto",
+            message: "Mensaje"
         },
         submit: "Enviar mensaje",
         sending: "Enviando…",

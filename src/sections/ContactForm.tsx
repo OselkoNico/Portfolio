@@ -6,7 +6,7 @@ import { useContactForm } from "../hooks/useContactForm";
 import type { ContactForm as ContactValues } from "../types/contactForm";
 
 const FORM_COPY = ABOUT_PAGE.form;
-const FIELD_STYLE = "w-full min-w-0 rounded-lg border bg-slate-800/50 px-4 py-3 text-white placeholder:text-slate-400";
+const FIELD_STYLE = "min-h-11 w-full min-w-0 rounded-lg border bg-slate-800 px-3 py-2.5 text-white caret-cyan-400";
 
 interface ContactFieldProps {
     name: keyof ContactValues;
@@ -20,26 +20,25 @@ interface ContactFieldProps {
 function ContactField({ name, value, error, isReadOnly, onChange, onBlur }: ContactFieldProps) {
     const id = useId();
     const errorId = `${id}-error`;
-    const { label, placeholder } = FORM_COPY.fields[name];
+    const label = FORM_COPY.fields[name];
     const controlProps = {
         id,
         name,
         value,
-        placeholder,
         required: true,
         readOnly: isReadOnly,
         "aria-invalid": Boolean(error),
         "aria-describedby": error ? errorId : undefined,
-        className: `${FIELD_STYLE} ${error ? "border-red-400" : "border-slate-700 focus-visible:border-cyan-400"}`,
+        className: `${FIELD_STYLE} ${error ? "border-red-400" : "border-slate-400 focus-visible:border-cyan-400"}`,
         onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => onChange(name, event.currentTarget.value),
         onBlur: (event: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => onBlur(name, event.currentTarget.value)
     };
 
     return (
-        <div className="min-w-0 space-y-2">
-            <label htmlFor={id} className="block text-sm font-medium text-slate-300">{label}</label>
+        <div className="min-w-0 space-y-1.5">
+            <label htmlFor={id} className="block text-sm">{label}</label>
             {name === "message"
-                ? <textarea {...controlProps} rows={5} className={`${controlProps.className} resize-y`} />
+                ? <textarea {...controlProps} rows={4} className={`${controlProps.className} block resize-y`} />
                 : <input {...controlProps} type={name === "email" ? "email" : "text"} autoComplete={name === "subject" ? undefined : name} />}
             {error && <p id={errorId} className="text-sm text-red-400">{error}</p>}
         </div>
@@ -48,15 +47,15 @@ function ContactField({ name, value, error, isReadOnly, onChange, onBlur }: Cont
 
 export default function ContactForm() {
     const { formRef, values, errors, touched, status, handleChange, handleBlur, handleSubmit } = useContactForm();
+    const titleId = useId();
     const isSending = status === "sending";
     const fieldHandlers = { onChange: handleChange, onBlur: handleBlur, isReadOnly: isSending };
 
     return (
         <Card className="min-w-0">
-            <h3 className="text-xl font-bold text-balance">{FORM_COPY.title}</h3>
-            <p className="mt-1 max-w-prose text-sm text-slate-300">{FORM_COPY.description}</p>
-            <form ref={formRef} noValidate onSubmit={handleSubmit} className="relative mt-6 space-y-4">
-                <div className="grid gap-4 sm:grid-cols-2">
+            <h3 id={titleId} className="text-lg leading-tight font-bold">{FORM_COPY.title}</h3>
+            <form ref={formRef} aria-labelledby={titleId} noValidate onSubmit={handleSubmit} className="relative mt-3.5 space-y-3.5">
+                <div className="grid gap-3.5 sm:grid-cols-2">
                     <ContactField name="name" value={values.name} error={touched.name ? errors.name : undefined} {...fieldHandlers} />
                     <ContactField name="email" value={values.email} error={touched.email ? errors.email : undefined} {...fieldHandlers} />
                 </div>
@@ -73,15 +72,15 @@ export default function ContactForm() {
                         readOnly={isSending}
                     />
                 </div>
-                <div className="flex flex-col items-start gap-3 sm:items-end">
+                <div className="flex flex-col items-start gap-3">
                     <button
                         type="submit"
                         disabled={isSending}
-                        className="primary-action cursor-pointer rounded-lg px-6 py-3 font-semibold disabled:cursor-wait disabled:opacity-70"
+                        className="compact-action primary-action cursor-pointer disabled:cursor-wait disabled:opacity-70"
                     >
                         {isSending ? FORM_COPY.sending : FORM_COPY.submit}
                     </button>
-                    <p role="status" aria-live="polite" className={status === "sent" ? "text-sm text-cyan-300" : "text-sm text-red-400"}>
+                    <p role="status" className={status === "sent" ? "text-sm text-cyan-300" : "text-sm text-red-400 empty:absolute"}>
                         {status === "sent" && FORM_COPY.success}
                         {status === "rate-limited" && FORM_COPY.tooMany}
                         {status === "error" && (

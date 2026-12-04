@@ -1,8 +1,9 @@
 import GridZone from "../components/ui/GridZone";
+import { useLanguage } from "../hooks/useLanguage";
 import { SKILLS_PAGE } from "../data/skillsPage";
 
 export default function SkillsHeader() {
-    const { title, description } = SKILLS_PAGE;
+    const { title, description } = SKILLS_PAGE[useLanguage()];
 
     return (
         <div className="inner-page-width">

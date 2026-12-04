@@ -1,7 +1,8 @@
 import { ABOUT_PAGE } from "../data/aboutPage";
+import { useLanguage } from "../hooks/useLanguage";
 
 export default function AboutStory() {
-    const { title, paragraphs } = ABOUT_PAGE.story;
+    const { title, paragraphs } = ABOUT_PAGE[useLanguage()].story;
 
     return (
         <section aria-labelledby="about-story" className="max-w-[67ch] space-y-3">

@@ -1,4 +1,5 @@
 import type { Project } from "../types/project";
+import { useLanguage } from "../hooks/useLanguage";
 import { PROJECTS_PAGE } from "../data/projectsPage";
 import ProjectListing from "./ProjectListing";
 
@@ -8,10 +9,12 @@ interface ProjectsGridProps {
 }
 
 export default function ProjectsGrid({ projects, isFiltered }: ProjectsGridProps) {
+    const language = useLanguage();
+    const copy = PROJECTS_PAGE[language];
     const featuredProject = projects.find(({ listing }) => listing.isFeatured);
     const moreProjects = projects.filter(({ listing }) => !listing.isFeatured);
-    const resultCount = projects.length === 1 ? PROJECTS_PAGE.singularResult : `${projects.length} ${PROJECTS_PAGE.pluralResult}`;
-    const listTitle = isFiltered ? PROJECTS_PAGE.resultsTitle : PROJECTS_PAGE.moreTitle;
+    const resultCount = projects.length === 1 ? copy.singularResult : `${projects.length} ${copy.pluralResult}`;
+    const listTitle = isFiltered ? copy.resultsTitle : copy.moreTitle;
 
     return (
         <div className="inner-page-width pb-16">
@@ -23,7 +26,7 @@ export default function ProjectsGrid({ projects, isFiltered }: ProjectsGridProps
                     {moreProjects.map((project) => <ProjectListing key={project.id} project={project} />)}
                 </section>
             )}
-            {projects.length === 0 && <p className="text-slate-300">{PROJECTS_PAGE.emptyMessage}</p>}
+            {projects.length === 0 && <p className="text-slate-300">{copy.emptyMessage}</p>}
         </div>
     );
 }

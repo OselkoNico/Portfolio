@@ -1,5 +1,6 @@
 export type ProjectCategory = "Angular" | "React" | "Backend" | "Full Stack";
-export type ProjectFilter = "Todos" | ProjectCategory;
+export type ProjectFilter = "all" | ProjectCategory;
+export type ProjectKind = "full-stack" | "backend" | "learning";
 
 export interface ProjectImage {
     src: string;
@@ -13,13 +14,12 @@ export interface Project {
     id: string;
     title: string;
     description: string;
-    longDescription?: string;
     tag: string;
     image?: ProjectImage;
     category: ProjectCategory[];
     tech: string[];
     listing: {
-        kind: "Full Stack" | "Backend" | "Aprendizaje en curso";
+        kind: ProjectKind;
         description: string;
         tech: string[];
         details: string[];

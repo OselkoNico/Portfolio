@@ -1,4 +1,5 @@
 import { specialties } from "../data/specialties";
+import { useLanguage } from "../hooks/useLanguage";
 import { HOME } from "../data/home";
 import Card from "../components/ui/Card";
 import Eyebrow from "../components/ui/Eyebrow";
@@ -6,7 +7,8 @@ import Tag from "../components/ui/Tag";
 import { iconNameMap } from "../utils/iconMaps";
 
 export default function Specialities() {
-  const { eyebrow, title, description } = HOME.specialities;
+  const language = useLanguage();
+  const { eyebrow, title, description } = HOME[language].specialities;
 
   return (
     <section className="bg-night-deep pb-16">
@@ -21,7 +23,7 @@ export default function Specialities() {
         </p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-4 sm:px-6 lg:px-8 max-w-screen-2xl mx-auto">
-        {specialties.map((specialty) => {
+        {specialties[language].map((specialty) => {
             const Icon = iconNameMap[specialty.icon];
             return(
                 <Card key={specialty.title}>

@@ -1,15 +1,16 @@
 import ProjectsGrid from "../sections/ProjectsGrid";
 import ProjectsHeader from "../sections/ProjectsHeader";
 import { projects } from "../data/projects";
+import { useLanguage } from "../hooks/useLanguage";
 import { useProjectFilter } from "../hooks/useProjectFilter";
 
 export default function Projects() {
-    const { activeFilter, setActiveFilter, filteredProjects } = useProjectFilter(projects);
+    const { activeFilter, setActiveFilter, filteredProjects, isFiltered } = useProjectFilter(projects[useLanguage()]);
 
     return (
         <>
             <ProjectsHeader activeFilter={activeFilter} onFilterChange={setActiveFilter} />
-            <ProjectsGrid projects={filteredProjects} isFiltered={activeFilter !== "Todos"} />
+            <ProjectsGrid projects={filteredProjects} isFiltered={isFiltered} />
         </>
     );
 }

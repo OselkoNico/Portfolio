@@ -1,4 +1,5 @@
 import { Mail, Copy, CopyCheck, CircleAlert } from "lucide-react";
+import { useLanguage } from "../hooks/useLanguage";
 import Eyebrow from "../components/ui/Eyebrow";
 import { useCopyToClipboard } from "../hooks/useCopyToClipboard";
 import { CONTACT_EMAIL } from "../data/contact";
@@ -12,7 +13,7 @@ const COPY_ICONS = {
 
 export default function ContactCTA() {
     const { status, copy } = useCopyToClipboard();
-    const { eyebrow, title, description, emailLabel, copyLabels } = HOME.contact;
+    const { eyebrow, title, description, emailLabel, copyLabels } = HOME[useLanguage()].contact;
     const CopyIcon = COPY_ICONS[status];
 
     return(

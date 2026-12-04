@@ -210,7 +210,7 @@ Rutas en `App.tsx`: `/` Home, `/proyectos` Projects, `/aptitudes` Skills, `/sobr
 - `sections/`: AboutHeader, AboutStory, AvailabilityCard, ContactCTA, ContactForm, ContactInfo, CtaBanner, DeveloperCode, FeaturedProjects, Hero, MilestoneTimeline, ProjectsGrid, ProjectsHeader, SkillCategorySection, SkillsHeader, Specialities, TransferableSkills
 - `pages/`: About, Home, Projects, Skills
 - `hooks/`: useContactForm, useCopyToClipboard, usePointerGlow, useProjectFilter, useSkillFilter
-- `types/`: aboutPage, contactForm, hero, home, icon, milestone, navLink, practice, project, projectsPage, skill, skillsPage, specialty, stat, transferableSkill
+- `types/`: aboutPage, contactForm, hero, home, icon, milestone, practice, project, projectsPage, skill, skillsPage, specialty, stat, transferableSkill
 - `utils/`: iconMaps, skillGrid, validateContactForm
 - `data/`: aboutPage, contact, hero, home, milestones, navigation, practices, projects, projectsPage, skills, skillsPage, specialties, stats, transferableSkills
 - `assets/`: avatar-112.webp, avatar-168.webp, projects/

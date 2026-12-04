@@ -1,9 +1,5 @@
 import { useState } from "react";
-import type { Project, ProjectCategory } from "../types/project";
-
-export type ProjectFilter = "Todos" | ProjectCategory;
-
-export const PROJECT_FILTERS: ProjectFilter[] = ["Todos", "Angular", "React", "Node.js & Backend", "Full Stack"];
+import type { Project, ProjectFilter } from "../types/project";
 
 // Función pura y exportada para poder probarla sin React
 export function filterProjects(projects: Project[], filter: ProjectFilter): Project[] {

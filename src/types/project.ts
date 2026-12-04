@@ -1,4 +1,5 @@
-export type ProjectCategory = "Angular" | "React" | "Node.js & Backend" | "Full Stack";
+export type ProjectCategory = "Angular" | "React" | "Backend" | "Full Stack";
+export type ProjectFilter = "Todos" | ProjectCategory;
 
 export interface ProjectImage {
     src: string;
@@ -17,8 +18,18 @@ export interface Project {
     image?: ProjectImage;
     category: ProjectCategory[];
     tech: string[];
+    listing: {
+        kind: "Full Stack" | "Backend" | "Aprendizaje en curso";
+        description: string;
+        tech: string[];
+        details: string[];
+        isFeatured?: boolean;
+        imageAlt: string;
+    };
     links: {
         label: string;
+        listingLabel: string;
+        listingAriaLabel?: string;
         url: string;
         icon?: "github" | "external" | "docs";
     }[];

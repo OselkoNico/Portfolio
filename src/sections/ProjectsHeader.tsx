@@ -1,52 +1,34 @@
-import { PROJECT_FILTERS, type ProjectFilter } from "../hooks/useProjectFilter";
-import { PROJECTS_PAGE } from "../data/projectsPage";
+import GridZone from "../components/ui/GridZone";
+import { PROJECT_FILTERS, PROJECTS_PAGE } from "../data/projectsPage";
+import type { ProjectFilter } from "../types/project";
 
 interface ProjectsHeaderProps {
     activeFilter: ProjectFilter;
     onFilterChange: (filter: ProjectFilter) => void;
 }
 
-export default function ProjectsHeader({ activeFilter, onFilterChange }: ProjectsHeaderProps) {
-    return(
-        <section className="px-4 sm:px-6 lg:px-8 py-6 max-w-screen-2xl mx-auto">
-            <div className="flex flex-col gap-6">
-                <span className="flex items-center gap-2 text-xs font-medium bg-slate-800 rounded-full px-3 py-1 w-fit text-cyan-400">
-                    <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full" aria-hidden="true"></span>
-                    {PROJECTS_PAGE.eyebrow}
-                </span>
+const FILTER_STYLE = "min-h-11 cursor-pointer rounded-lg px-3.5 text-sm text-slate-400 hover:bg-slate-800 hover:text-white aria-pressed:bg-slate-700 aria-pressed:font-bold aria-pressed:text-white forced-colors:aria-pressed:outline";
 
-                <div className="flex flex-col lg:flex-row lg:justify-between gap-6 lg:gap-8">
-                    <div className="flex flex-col gap-2">
-                        <h1 className="text-3xl sm:text-4xl font-bold leading-tight text-balance">
+export default function ProjectsHeader({ activeFilter, onFilterChange }: ProjectsHeaderProps) {
+    return (
+        <div className="inner-page-width">
+            <GridZone variant="intro">
+                <header className="inner-page-intro grid items-end gap-4 lg:grid-cols-[minmax(0,1fr)_auto]">
+                    <div>
+                        <h1 className="inner-page-title">
                             {PROJECTS_PAGE.title} <span className="text-cyan-400">{PROJECTS_PAGE.titleAccent}</span>
                         </h1>
-                        <p className="text-slate-300/90 max-w-prose">
-                            {PROJECTS_PAGE.description}
-                        </p>
+                        <p className="mt-2 max-w-[65ch] text-slate-300">{PROJECTS_PAGE.description}</p>
                     </div>
-
-                    <div role="group" aria-label={PROJECTS_PAGE.filterLabel} className="flex flex-wrap content-start gap-2 p-2 bg-slate-800/50 border border-slate-800 rounded-xl lg:max-w-lg">
-                        {PROJECT_FILTERS.map((filter) => {
-                            const isActive = filter === activeFilter;
-                            return(
-                                <button
-                                    key={filter}
-                                    type="button"
-                                    aria-pressed={isActive}
-                                    onClick={() => onFilterChange(filter)}
-                                    className={`min-h-11 min-w-11 text-sm px-4 py-2 rounded-lg cursor-pointer transition-colors ${
-                                        isActive
-                                            ? "bg-slate-700 text-white hover:bg-slate-600"
-                                            : "text-slate-400 hover:text-white hover:bg-slate-800"
-                                    }`}
-                                >
-                                    {filter}
-                                </button>
-                            );
-                        })}
+                    <div role="group" aria-label={PROJECTS_PAGE.filterLabel} className="flex w-fit flex-wrap gap-1 rounded-xl border border-slate-800 bg-slate-900 p-1">
+                        {PROJECT_FILTERS.map((filter) => (
+                            <button key={filter} type="button" aria-pressed={filter === activeFilter} onClick={() => onFilterChange(filter)} className={FILTER_STYLE}>
+                                {filter}
+                            </button>
+                        ))}
                     </div>
-                </div>
-            </div>
-        </section>
+                </header>
+            </GridZone>
+        </div>
     );
 }

@@ -1,33 +1,29 @@
-import type { Project } from "../types/project"
-import ProjectCard from "../components/ui/ProjectCard"
-import { PROJECTS_PAGE } from "../data/projectsPage"
+import type { Project } from "../types/project";
+import { PROJECTS_PAGE } from "../data/projectsPage";
+import ProjectListing from "./ProjectListing";
 
 interface ProjectsGridProps {
     projects: Project[];
+    isFiltered: boolean;
 }
 
-export default function ProjectsGrid({ projects }: ProjectsGridProps) {
-    if (projects.length === 0) {
-        return(
-            <section className="px-4 sm:px-6 lg:px-8 py-6 pb-16 max-w-screen-2xl mx-auto">
-                <p className="text-slate-400">{PROJECTS_PAGE.emptyMessage}</p>
-            </section>
-        )
-    }
+export default function ProjectsGrid({ projects, isFiltered }: ProjectsGridProps) {
+    const featuredProject = projects.find(({ listing }) => listing.isFeatured);
+    const moreProjects = projects.filter(({ listing }) => !listing.isFeatured);
+    const resultCount = projects.length === 1 ? PROJECTS_PAGE.singularResult : `${projects.length} ${PROJECTS_PAGE.pluralResult}`;
+    const listTitle = isFiltered ? PROJECTS_PAGE.resultsTitle : PROJECTS_PAGE.moreTitle;
 
-    return(
-        <section className="px-4 sm:px-6 lg:px-8 py-6 pb-16 max-w-screen-2xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {projects.map((project, index) => {
-                    const spansTwoColumns = index === 0;
-
-                    return (
-                        <div key={project.id} className={spansTwoColumns ? "md:col-span-2" : ""}>
-                            <ProjectCard project={project} detailed githubLinkLabel={PROJECTS_PAGE.githubLinkLabel} spansTwoColumns={spansTwoColumns} />
-                        </div>
-                    );
-                })}
-            </div>
-        </section>
-    )
+    return (
+        <div className="inner-page-width pb-16">
+            <p className="sr-only" role="status">{resultCount}</p>
+            {featuredProject && <ProjectListing project={featuredProject} />}
+            {moreProjects.length > 0 && (
+                <section aria-labelledby="more-projects" className="mt-10">
+                    <h2 id="more-projects" className="section-rule">{listTitle}</h2>
+                    {moreProjects.map((project) => <ProjectListing key={project.id} project={project} />)}
+                </section>
+            )}
+            {projects.length === 0 && <p className="text-slate-300">{PROJECTS_PAGE.emptyMessage}</p>}
+        </div>
+    );
 }

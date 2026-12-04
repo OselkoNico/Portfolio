@@ -183,7 +183,7 @@ Adaptado de Organic Driven Development (gentle-shell). Se aplica en cada petici�
    4. Algo que usan varias páginas o secciones (primitivas de `ui/`, `data/` compartido, rutas).
    5. Un cambio cuyo fallo no detectaría ninguna comprobación (tsc, lint, build ni navegador).
 
-   Además de las comprobaciones normales, lleva verificación independiente (revisión de Codex en solo lectura) y va en su propio commit.
+   Además de las comprobaciones normales, lleva verificación independiente (revisión en solo lectura del otro proveedor, §B9) y va en su propio commit.
 6. **Implementar tarea a tarea.** Test primero cuando haya un test ejecutable que cubra el cambio: verlo fallar, arreglar, verlo pasar. Mientras, comprobaciones rápidas de lo tocado; al final, las de A17. Commits revisables: ~400 líneas como referencia, no límite.
 7. **Cerrar con pruebas.** El resumen final dice qué se verificó y cómo, qué comprobaciones fallan o quedan pendientes (con la salida, A16.11) y el siguiente paso; termina con `Riesgo: ninguno` o `Riesgo: punto N (motivo)` y 2–3 cosas concretas que Osel debe mirar (navegador o líneas del diff). Nada se da por hecho sin haberlo visto funcionar.
 
@@ -279,9 +279,9 @@ Aplica a proyectos cuyo `AGENTS.md` autorice delegar en Codex mediante workers d
 |---|---|---|---|
 | Mecánica | Especificación cerrada, patrón decidido, sin decisiones (datos, traducciones, renombrados) | `codex` · `gpt-6-luna` | low |
 | Normal | Especificación cerrada con varias capas, o componente nuevo según §B4 | `codex` · `gpt-6.2-sol` | low o medium |
-| Delicada | Alto riesgo (§A18.5), causa desconocida o algo compartido | `codex` · `gpt-6.2-astra` | medium |
+| Delicada | Alto riesgo (§A18.5), causa desconocida o algo compartido | `codex` · `gpt-6.2-sol` (si falla por diagnóstico o calidad: `gpt-6.2-astra`) | medium |
 | Diseño | Necesita `/impeccable` o criterio visual | `claude` · `claude-sonnet-5-5` (rediseño: `claude-opus-5-5`) | medium |
-| Revisión | Cierre de una tarea delicada: en una sesión nueva, sobre el diff que se va a entregar, en solo lectura | `codex` · `gpt-6.2-astra` | medium |
+| Revisión | Cierre de una tarea delicada: en una sesión nueva, sobre el diff que se va a entregar, en solo lectura, por el otro proveedor | Si implementó Codex: `claude` · `claude-opus-5-5`; si Claude: `codex` · `gpt-6.2-astra` | medium |
 
 - **Esfuerzo máximo `medium`.** Si no basta, se sube de modelo, no de esfuerzo.
 - **Escalado según la causa:** si falta contexto, se corrige el encargo y puede repetir el mismo worker; si falla el entorno, se intenta recuperar o se comprueba si el bloqueo sigue. Solo un fallo de diagnóstico, criterio o calidad sube de modelo, pasando al siguiente lo ya comprobado. Si `gpt-6.2-astra` sigue bloqueado tras aplicar lo anterior, o si hace falta una decisión de Osel, se le consulta. Si una tarea resultó más simple de lo previsto, las parecidas bajan de nivel.

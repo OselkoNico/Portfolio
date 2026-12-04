@@ -4,7 +4,7 @@ Para cualquier persona o IA (Claude Code, Codex…) que modifique este repositor
 
 **DEBE** = obligatorio · **EVITA** = solo con justificación escrita en el PR · **PREFIERE** = opción por defecto. Si una tarea choca con estas reglas, la IA **se para y pregunta**.
 
-Comandos: `npm install`, `npm run dev` (Vite, :5173), `npx tsc -b` (0 errores), `npm run lint` (oxlint: 0 errores y 0 avisos), `npm run build`. Lee **§A16** y **§A18** antes de empezar y **§A17** antes de dar algo por acabado. Producto y diseño: `PRODUCT.md` (y `DESIGN.md` cuando exista).
+Comandos: `npm install`, `npm run dev` (Vite, :5173), `npx tsc -b` (0 errores), `npm run lint` (oxlint: 0 errores y 0 avisos), `npm run build`. Lee **§A16** y **§A18** (y **§B9** si orquestas) antes de empezar y **§A17** antes de dar algo por acabado. Producto y diseño: `PRODUCT.md` (y `DESIGN.md` cuando exista).
 
 ---
 
@@ -155,7 +155,7 @@ oxlint **no impone** estos límites: se comprueban al revisar. Superar el objeti
 9. Tras aplicar, **explica cada cambio en dos líneas** (archivo y líneas, qué y por qué). Es un proyecto de aprendizaje: ante un concepto nuevo de React o TypeScript, explica brevemente el porqué.
 10. Tras aplicar, **revisa el diff**, pasa las comprobaciones y **mira el navegador** (escritorio y móvil) antes de darlo por bueno.
 11. Si una verificación falla, **dilo con la salida**; no lo ocultes.
-12. **Reparto Claude/Codex:** Claude hace plan, diseño y arquitectura. Codex hace tareas mecánicas dentro de un plan aceptado (rellenar `data/` desde el CV, traducciones ES→EN, cambios repetidos con patrón decidido) y la revisión final con `/codex:review` contra `main`. Codex nunca hace push ni cambia de rama. Se delega solo con un motivo (§A18).
+12. **Reparto Claude/Codex:** Claude orquesta (plan, diseño y arquitectura) y reparte el trabajo según §B9.
 
 ## A17. Definición de terminado
 
@@ -183,11 +183,11 @@ Adaptado de Organic Driven Development (gentle-shell). Se aplica en cada petici�
    4. Algo que usan varias páginas o secciones (primitivas de `ui/`, `data/` compartido, rutas).
    5. Un cambio cuyo fallo no detectaría ninguna comprobación (tsc, lint, build ni navegador).
 
-   Además de las comprobaciones normales, lleva verificación independiente (revisión de Codex en solo lectura) y va en su propio commit.
+   Además de las comprobaciones normales, lleva verificación independiente (revisión en solo lectura del otro proveedor, §B9) y va en su propio commit.
 6. **Implementar tarea a tarea.** Test primero cuando haya un test ejecutable que cubra el cambio: verlo fallar, arreglar, verlo pasar. Mientras, comprobaciones rápidas de lo tocado; al final, las de A17. Commits revisables: ~400 líneas como referencia, no límite.
 7. **Cerrar con pruebas.** El resumen final dice qué se verificó y cómo, qué comprobaciones fallan o quedan pendientes (con la salida, A16.11) y el siguiente paso; termina con `Riesgo: ninguno` o `Riesgo: punto N (motivo)` y 2–3 cosas concretas que Osel debe mirar (navegador o líneas del diff). Nada se da por hecho sin haberlo visto funcionar.
 
-**Delegar por un motivo, no por tamaño:** solo para una búsqueda amplia, dos o más partes grandes e independientes en archivos distintos, o verificar algo de alto riesgo. El encargo lleva la petición de Osel literal y lo que haga falta saber (A16.12). Si una revisión encuentra fallos: una ronda que los corrige todos y una recomprobación solo de esos puntos; si siguen, se informan como pendientes sin entrar en bucle.
+**Delegar por un motivo, no por tamaño:** una búsqueda amplia, dos o más partes grandes e independientes en archivos distintos, verificar algo de alto riesgo o, con Orca, repartir la cuota entre Claude y Codex (§B9). El encargo lleva la petición de Osel literal y lo que haga falta saber (A16.12). Si una revisión encuentra fallos: una ronda que los corrige todos y una recomprobación solo de esos puntos; si siguen, se informan como pendientes sin entrar en bucle.
 
 **Proporcionalidad:** no se añaden comprobaciones, documentos ni pasos sin un criterio de aceptación o un riesgo con nombre.
 
@@ -268,4 +268,26 @@ Para código nuevo, el patrón es la página de Proyectos: `pages/Projects.tsx` 
 | 2026-12-01 | El teléfono no se publica en la web (va en el CV descargable) |
 | 2026-12-01 | Excepción a §A15: ramas encadenadas `feature/responsive-design` → `feature/skills-page` → `feature/about-page` → `feature/contact-api`, que salen de `feature/projects-page` sin fusionar; se fusionan en ese orden |
 | 2026-12-02 | Flujo de §A18, adaptado de ODD; el seguimiento de tareas grandes va en la memoria de Claude, no en el repo |
+| 2026-12-04 | Orquestación con Orca (§B9): Claude orquesta y reparte entre workers de Codex y Claude por nivel, con esfuerzo máximo `medium`, para sumar las dos cuotas |
 | — | Pendientes: librería de i18n, activar `strict`, dominio propio para Resend, regla de rate limit en el panel de Vercel |
+
+## B9. Orquestación con Orca
+
+Aplica a proyectos cuyo `AGENTS.md` autorice delegar en Codex mediante workers de Orca. Para el orquestador: la sesión de Claude que planifica y habla con Osel. Lanza workers con la skill `orchestration` (`worker-start --agent … --model … --effort …`); modelos: `orca agent models --agent <claude|codex>`.
+
+| Nivel | Señales | Worker | Esfuerzo |
+|---|---|---|---|
+| Mecánica | Especificación cerrada, patrón decidido, sin decisiones (datos, traducciones, renombrados) | `codex` · `gpt-6-luna` | low |
+| Normal | Especificación cerrada con varias capas, o componente nuevo según §B4 | `codex` · `gpt-6.2-sol` | low o medium |
+| Delicada | Alto riesgo (§A18.5), causa desconocida o algo compartido | `codex` · `gpt-6.2-sol` (si falla por diagnóstico o calidad: `gpt-6.2-astra`) | medium |
+| Diseño | Necesita `/impeccable` o criterio visual | `claude` · `claude-sonnet-5-5` (rediseño: `claude-opus-5-5`) | medium |
+| Revisión | Cierre de una tarea delicada: en una sesión nueva, sobre el diff que se va a entregar, en solo lectura, por el otro proveedor | Si implementó Codex: `claude` · `claude-opus-5-5`; si Claude: `codex` · `gpt-6.2-astra` | medium |
+
+- **Esfuerzo máximo `medium`.** Si no basta, se sube de modelo, no de esfuerzo.
+- **Escalado según la causa:** si falta contexto, se corrige el encargo y puede repetir el mismo worker; si falla el entorno, se intenta recuperar o se comprueba si el bloqueo sigue. Solo un fallo de diagnóstico, criterio o calidad sube de modelo, pasando al siguiente lo ya comprobado. Si `gpt-6.2-astra` sigue bloqueado tras aplicar lo anterior, o si hace falta una decisión de Osel, se le consulta. Si una tarea resultó más simple de lo previsto, las parecidas bajan de nivel.
+- **Cuota:** la implementación va a Codex por defecto. Si su cuota se agota, lo mecánico pasa a `claude-haiku-5-5` (low) y lo demás a Claude; se avisa a Osel.
+- **Encargo autocontenido:** archivos que puede tocar, qué no tocar y criterio de terminado. En UI, incluye las reglas de Impeccable que apliquen: sin texto con degradado, emojis como iconos, barras de relleno ni bordes de un solo lado; contraste ≥ 4,5:1; estados hover, foco y vacío; sin scroll horizontal a 375 px.
+- **Informe corto:** qué cambió (`archivo:línea`) y qué comprobaciones pasaron o fallaron.
+- **Paralelo:** como mucho 2 workers, cada uno en su worktree, si tocan archivos distintos y pueden implementar y comprobar su parte de forma independiente. Si comparten un contrato, debe quedar fijado en ambos encargos. Si una tarea depende de que la otra esté integrada, van en serie. Al acabar, el orquestador revisa el diff integrado y prueba el flujo conjunto.
+- **Revisión:** recibe el encargo original, el criterio de terminado, el diff integrado que se va a entregar y las comprobaciones hechas, para detectar regresiones y requisitos olvidados.
+- **Git:** los workers no hacen commit, push ni cambian de rama; el orquestador revisa el diff y el navegador (§A16.10) y propone los commits (§A16.7).

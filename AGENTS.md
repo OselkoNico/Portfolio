@@ -199,7 +199,7 @@ Adaptado de Organic Driven Development (gentle-shell). Se aplica en cada petici�
 
 ## B1. Stack
 
-React 19, TypeScript 6, Vite 8, React Router 7 (`BrowserRouter`), React Compiler, Tailwind 4, `lucide-react` (genéricos) y `react-icons` (marcas) mapeados en `utils/iconMaps.ts`, `tsc` y oxlint. Skills de diseño: Impeccable (`/impeccable`, sin hook) y `/jury` para la crítica final. Despliegue en Vercel: web estática + `api/contact.ts` (envía el formulario con Resend; `vercel.json` reescribe las rutas de la SPA).
+React 19, TypeScript 6, Vite 8, React Router 7 (`BrowserRouter`), React Compiler, Tailwind 4, `lucide-react` (genéricos) y `react-icons` (marcas) mapeados en `utils/iconMaps.ts`, `tsc` y oxlint. Skills de diseño, solo en este proyecto (`.claude/skills/`, fuera de git): Impeccable (`/impeccable`, sin hook), `/awwwards` para ideas de diseño y movimiento (sus dependencias y su stack por defecto siguen A16.2 y este B1) y `/jury` para la crítica final. Despliegue en Vercel: web estática + `api/contact.ts` (envía el formulario con Resend; `vercel.json` reescribe las rutas de la SPA).
 
 ## B2. Carpetas (`src/`)
 
@@ -270,6 +270,7 @@ Para código nuevo, el patrón es la página de Proyectos: `pages/Projects.tsx` 
 | 2026-12-02 | Flujo de §A18, adaptado de ODD; el seguimiento de tareas grandes va en la memoria de Claude, no en el repo |
 | 2026-12-04 | ~~Orquestación con Orca~~ (sustituida el 2026-12-11) |
 | 2026-12-11 | Sin Orca: se delega solo cuando compensa, sin reparto fijo por niveles ni tope de esfuerzo (§B9) |
+| 2026-12-11 | Skills de diseño solo en este proyecto: Impeccable, `/jury` y `/awwwards` (juliobsz/skills) en `.claude/skills/`, excluidas de git en local |
 | — | Pendientes: librería de i18n, activar `strict`, dominio propio para Resend, regla de rate limit en el panel de Vercel |
 
 ## B9. Delegación

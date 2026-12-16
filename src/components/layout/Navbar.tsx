@@ -1,18 +1,16 @@
 import { NavLink, Link } from "react-router-dom";
 import { useRef, useState } from "react";
-import { CircleDot, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import NavActions from "./NavActions";
-import LanguageSwitcher from "./LanguageSwitcher";
 import { NAVIGATION } from "../../data/navigation";
-import { PAGE_IDS, PAGE_PATHS } from "../../data/routes";
-import { SITE_MOBILE_NAME, SITE_SHORT_NAME } from "../../data/contact";
+import { NAV_PAGE_IDS, PAGE_PATHS } from "../../data/routes";
+import logo from "../../assets/osel.svg";
+import { SITE_SHORT_NAME } from "../../data/contact";
 import { useLanguage } from "../../hooks/useLanguage";
 
 function getNavLinkClass({ isActive }: { isActive: boolean }) {
-    const stateClass = isActive
-        ? "text-slate-950 bg-cyan-400 font-medium"
-        : "text-slate-300 hover:text-white hover:bg-slate-800";
-    return `flex min-h-11 min-w-11 items-center whitespace-nowrap rounded-lg px-4 py-2 transition-colors lg:rounded-full lg:px-3 xl:px-4 ${stateClass}`;
+    const color = isActive ? "text-cyan-400" : "text-white hover:text-cyan-400";
+    return `flex min-h-11 items-center font-medium transition-colors ${color}`;
 }
 
 export default function Navbar() {
@@ -29,7 +27,7 @@ export default function Navbar() {
 
     return(
         <header
-            className="sticky top-0 z-40 bg-night-deep"
+            className="sticky top-0 z-40 bg-night"
             onBlur={(event) => {
                 if (!event.currentTarget.contains(event.relatedTarget)) setIsMenuOpen(false);
             }}
@@ -40,37 +38,28 @@ export default function Navbar() {
                 }
             }}
         >
-            <nav aria-label={copy.primary} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-4 px-4 py-4 sm:gap-x-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:px-8">
-                <div className="flex min-w-0 items-center gap-2 sm:gap-4">
-                    <Link to={paths.home} aria-label={SITE_SHORT_NAME} className="flex min-h-11 min-w-11 items-center gap-2 font-bold text-white" onClick={handleCloseMenu}>
-                        <CircleDot size={20} className="shrink-0" aria-hidden="true" />
-                        <span className="text-base sm:text-xl lg:hidden">{SITE_MOBILE_NAME}</span>
-                        <span className="hidden truncate text-xl lg:block">{SITE_SHORT_NAME}</span>
-                    </Link>
-                    <LanguageSwitcher onSelect={handleCloseMenu} />
-                </div>
+            <nav aria-label={copy.primary} className="mx-auto grid max-w-[96rem] grid-cols-[1fr_auto_auto] items-center gap-x-2 px-[min(5%,4.8rem)] py-3 text-sm md:grid-cols-[1fr_auto_1fr]">
+                <Link to={paths.home} aria-label={SITE_SHORT_NAME} className="flex min-h-11 w-fit items-center" onClick={handleCloseMenu}>
+                    <img src={logo} className="w-16 sm:w-[77px]" width="77" height="27" alt="" />
+                </Link>
+                <NavActions onSelect={handleCloseMenu} />
                 <button
                     ref={menuButtonRef}
                     type="button"
                     onClick={() => setIsMenuOpen(!isMenuOpen)}
-                    className="flex size-11 items-center justify-center rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer lg:hidden"
+                    className="flex size-11 items-center justify-center rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer md:hidden"
                     aria-expanded={isMenuOpen}
                     aria-controls="mobile-menu"
                     aria-label={isMenuOpen ? copy.closeMenu : copy.openMenu}
                 >
                     {isMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
                 </button>
-                <div id="mobile-menu" className={`col-span-2 max-h-[calc(100dvh-6rem)] flex-col gap-4 overflow-y-auto p-1 pb-2 lg:contents ${menuClass}`}>
-                    <div className="flex flex-col gap-1 lg:flex-row lg:rounded-full lg:border lg:border-slate-800 lg:bg-slate-800/50 lg:p-1">
-                        {PAGE_IDS.map((page) => (
-                            <NavLink key={page} to={paths[page]} end className={getNavLinkClass} onClick={handleCloseMenu}>
-                                {copy.pages[page]}
-                            </NavLink>
-                        ))}
-                    </div>
-                    <div className="lg:justify-self-end">
-                        <NavActions />
-                    </div>
+                <div id="mobile-menu" className={`col-span-full flex-col md:col-span-1 md:col-start-2 md:row-start-1 md:flex md:flex-row md:gap-7 ${menuClass}`}>
+                    {NAV_PAGE_IDS.map((page) => (
+                        <NavLink key={page} to={paths[page]} end={page !== "projects"} className={getNavLinkClass} onClick={handleCloseMenu}>
+                            {copy.pages[page]}
+                        </NavLink>
+                    ))}
                 </div>
             </nav>
         </header>

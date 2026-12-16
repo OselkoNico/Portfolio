@@ -8,9 +8,7 @@ export const NAVIGATION: Localized<{
     openMenu: string;
     closeMenu: string;
     language: string;
-    share: Record<"idle" | "copied" | "error", string>;
     backToTop: string;
-    builtWith: string;
 }> = {
     es: {
         pages: { chalkTeacher: CHALK_NAME, home: "Inicio", projects: "Proyectos", skills: "Aptitudes", about: "Sobre mí", contact: "Contacto" },
@@ -19,9 +17,7 @@ export const NAVIGATION: Localized<{
         openMenu: "Abrir menú",
         closeMenu: "Cerrar menú",
         language: "Idioma",
-        share: { idle: "Copiar enlace", copied: "Enlace copiado", error: "Error al copiar" },
-        backToTop: "Subir",
-        builtWith: "Hecho con TypeScript y Tailwind."
+        backToTop: "Subir"
     },
     en: {
         pages: { chalkTeacher: CHALK_NAME, home: "Home", projects: "Projects", skills: "Skills", about: "About me", contact: "Contact" },
@@ -30,9 +26,7 @@ export const NAVIGATION: Localized<{
         openMenu: "Open menu",
         closeMenu: "Close menu",
         language: "Language",
-        share: { idle: "Copy link", copied: "Link copied", error: "Could not copy link" },
-        backToTop: "Back to top",
-        builtWith: "Built with TypeScript and Tailwind."
+        backToTop: "Back to top"
     }
 };
 

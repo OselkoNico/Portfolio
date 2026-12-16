@@ -12,5 +12,5 @@ export function useProjectFilter(projects: Project[]) {
     const [activeFilter, setActiveFilter] = useState<ProjectFilter>(ALL_PROJECTS_FILTER);
     const filteredProjects = filterProjects(projects, activeFilter);
 
-    return { activeFilter, setActiveFilter, filteredProjects, isFiltered: activeFilter !== ALL_PROJECTS_FILTER };
+    return { activeFilter, setActiveFilter, filteredProjects };
 }

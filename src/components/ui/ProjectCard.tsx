@@ -1,76 +1,43 @@
-import Card from "./Card";
-import Tag from "./Tag";
-import { SiGithub } from "react-icons/si";
+import { ArrowUpRight } from "lucide-react";
 import type { Project } from "../../types/project";
-import { Terminal } from "lucide-react";
 
-type ProjectCardProps = { project: Project; spansTwoColumns?: boolean };
-
-// Los tamaños alternativos descuentan el relleno, el borde y la separación entre columnas.
-const SINGLE_COLUMN_IMAGE_SIZES = "(min-width: 40rem) calc(100vw - 6rem - 2px), calc(100vw - 5rem - 2px)";
-const IMAGE_SIZES = `auto, (min-width: 64rem) calc(min(50vw, 48rem) - 5.75rem - 2px), (min-width: 48rem) calc(50vw - 5.25rem - 2px), ${SINGLE_COLUMN_IMAGE_SIZES}`;
-const WIDE_IMAGE_SIZES = `auto, (min-width: 64rem) calc(min(100vw, 96rem) - 7rem - 2px), ${SINGLE_COLUMN_IMAGE_SIZES}`;
-
-function ProjectImageBlock({ image, spansTwoColumns }: { image: Project["image"]; spansTwoColumns: boolean }) {
-    // Sin captura (API o repositorio sin interfaz) se muestra un recuadro neutro, sin datos inventados.
-    if (!image) {
-        const heightClass = spansTwoColumns ? "md:max-h-96" : "";
-
-        return (
-            <div aria-hidden="true" className={`flex aspect-[16/10] items-center justify-center rounded-lg border border-slate-800 bg-slate-950 ${heightClass}`}>
-                <Terminal size={40} className="text-slate-700" />
-            </div>
-        );
-    }
-
-    return (
-        <img
-            src={image.src}
-            srcSet={image.srcSet}
-            sizes={spansTwoColumns ? WIDE_IMAGE_SIZES : IMAGE_SIZES}
-            width={image.width}
-            height={image.height}
-            alt={image.alt}
-            loading="lazy"
-            decoding="async"
-            className="aspect-[16/10] w-full rounded-lg border border-slate-800 object-cover object-top"
-        />
-    );
+interface ProjectCardProps {
+    project: Project;
+    detailsLabel?: string;
 }
 
-export default function ProjectCard({ project, spansTwoColumns = false }: ProjectCardProps) {
-    return(
-        <Card className="flex flex-col h-full">
-                    <div className="flex flex-col gap-4 flex-1">
-                        <ProjectImageBlock image={project.image} spansTwoColumns={spansTwoColumns} />
-                        <span className="text-xs font-medium text-cyan-300 bg-slate-800 rounded px-2 py-1 w-fit">
-                            {project.tag}
-                        </span>
+const IMAGE_SIZES = "(min-width: 64rem) min(28vw, 26rem), (min-width: 40rem) 43vw, 88vw";
 
-                        <h3 className="text-lg font-bold text-white text-balance">{project.title}</h3>
-                        <p className="text-sm text-slate-300/90">{project.description}</p>
+export default function ProjectCard({ project, detailsLabel }: ProjectCardProps) {
+    const { image, title, description, links, tech, listing } = project;
+    const stack = tech.join(" · ");
+    const hasDetails = detailsLabel && listing.details.length > 0;
 
-                        <div className="flex flex-wrap gap-2">
-                            {project.tech.map((tech) => (
-                                <Tag key={tech} text={tech} />
-                            ))}
-                        </div>
-                    </div>
-
-                    <div className="flex flex-wrap justify-end gap-2 pt-4">
-                        {project.links.map((link) => (
-                            <a 
-                                key={link.label}
-                                href={link.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex min-h-11 min-w-11 items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-sm text-slate-300 transition-colors hover:bg-slate-700"
-                                >
-                                {link.icon === "github" && <SiGithub size={16} aria-hidden="true" />}
-                                {link.label}
-                            </a>
-                        ))}
-                    </div>
-        </Card>
-    )
+    return (
+        <article className="flex min-w-0 flex-col items-start gap-3">
+            {image && (
+                <img src={image.src} srcSet={image.srcSet} sizes={IMAGE_SIZES}
+                    width={image.width} height={image.height} alt={image.alt} loading="lazy"
+                    className="mb-1 aspect-[16/10] w-full rounded-lg object-cover object-top" />
+            )}
+            <h3 className="font-display text-xl leading-tight font-semibold tracking-tight xl:text-2xl">{title}</h3>
+            <p className="text-sm leading-relaxed text-slate-300">{description}</p>
+            <p className="text-sm text-slate-400">{stack}</p>
+            {hasDetails && (
+                <details className="disclosure w-full text-sm">
+                    <summary>{detailsLabel}</summary>
+                    <ul className="list-disc space-y-2 pl-4 text-slate-300 marker:text-cyan-400">
+                        {listing.details.map(detail => <li key={detail}>{detail}</li>)}
+                    </ul>
+                </details>
+            )}
+            <div className="mt-auto flex flex-wrap gap-x-5">
+                {links.map(({ label, url }) => (
+                    <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="text-action">
+                        {label}<span className="sr-only"> · {title}</span><ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                ))}
+            </div>
+        </article>
+    );
 }

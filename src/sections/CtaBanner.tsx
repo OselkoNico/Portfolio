@@ -1,44 +1,28 @@
-import { Terminal, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { ABOUT_PAGE } from "../data/aboutPage";
+import { HOME } from "../data/home";
+import { NAVIGATION } from "../data/navigation";
+import { PAGE_PATHS } from "../data/routes";
+import { useLanguage } from "../hooks/useLanguage";
 
-interface CtaBannerProps {
-    title: string;
-    description: string;
-    buttonLabel: string;
-    buttonUrl: string;
-    buttonVariant?: "quiet" | "primary";
-}
-
-const BUTTON_VARIANT_CLASSES = {
-    quiet: "text-slate-300 bg-slate-700 px-4 py-2 hover:bg-slate-600",
-    primary: "primary-action font-semibold px-6 py-3"
-};
-
-export default function CtaBanner({ title, description, buttonLabel, buttonUrl, buttonVariant = "quiet" }: CtaBannerProps) {
-    const buttonClass = `text-sm rounded-lg transition-colors motion-reduce:transition-none flex min-h-11 min-w-11 items-center gap-2 w-fit ${BUTTON_VARIANT_CLASSES[buttonVariant]}`;
-    const buttonContent = <>{buttonLabel} <ArrowUpRight size={16} aria-hidden="true" /></>;
-    const isInternal = buttonUrl.startsWith("/") && !buttonUrl.startsWith("//");
-    const Heading = isInternal ? "h2" : "h3";
+export default function CtaBanner() {
+    const language = useLanguage();
+    const { title, description } = ABOUT_PAGE[language].header;
+    const about = HOME[language].about;
 
     return (
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 md:gap-8 p-6 md:px-8 bg-slate-800/50 border border-slate-700 rounded-xl">
-            <div className="flex items-center gap-4">
-                <div className="w-10 h-10 shrink-0 flex items-center justify-center rounded-lg bg-slate-700">
-                    <Terminal size={20} className="text-cyan-400" aria-hidden="true" />
-                </div>
-                <div>
-                    <Heading className="text-base font-bold text-white">{title}</Heading>
-                    <p className="text-sm text-slate-400">{description}</p>
-                </div>
+        <section className="inner-page-width split-section">
+            <h2 className="section-title">{NAVIGATION[language].pages.about}</h2>
+            <div className="space-y-4">
+                <p className="font-display text-[clamp(1.7rem,3.8vw,3rem)] leading-tight font-medium tracking-tight">
+                    {title} <span className="text-cyan-400">{description}</span>
+                </p>
+                <p className="copy-text">{about.description}</p>
+                <Link to={PAGE_PATHS[language].about} className="text-action">
+                    {about.linkLabel} <ArrowRight size={17} aria-hidden="true" />
+                </Link>
             </div>
-
-            {isInternal ? (
-                <Link to={buttonUrl} className={buttonClass}>{buttonContent}</Link>
-            ) : (
-                <a href={buttonUrl} target="_blank" rel="noopener noreferrer" className={buttonClass}>
-                    {buttonContent}
-                </a>
-            )}
-        </div>
+        </section>
     );
 }

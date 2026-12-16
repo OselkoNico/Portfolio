@@ -1,45 +1,29 @@
-import PipeDivider from "../components/ui/PipeDivider";
 import type { Project } from "../types/project";
 import { useLanguage } from "../hooks/useLanguage";
+import { CHALK_PROJECT } from "../data/projects";
 import { PROJECTS_PAGE } from "../data/projectsPage";
+import ChalkFeature from "./ChalkFeature";
 import ProjectListing from "./ProjectListing";
 
-interface ProjectsGridProps {
-    projects: Project[];
-    isFiltered: boolean;
-}
-
-export default function ProjectsGrid({ projects, isFiltered }: ProjectsGridProps) {
+export default function ProjectsGrid({ projects }: { projects: Project[] }) {
     const language = useLanguage();
     const copy = PROJECTS_PAGE[language];
-    const featuredProject = projects.find(({ listing }) => listing.isFeatured);
-    const moreProjects = projects.filter(({ listing }) => !listing.isFeatured);
+    const chalkId = CHALK_PROJECT[language].id;
+    const others = projects.filter(project => project.id !== chalkId);
+    const hasChalk = projects.length > others.length;
     const resultCount = projects.length === 1 ? copy.singularResult : `${projects.length} ${copy.pluralResult}`;
-    const listTitle = isFiltered ? copy.resultsTitle : copy.moreTitle;
-    const hasDivider = featuredProject !== undefined && moreProjects.length > 0;
 
     return (
-        <div className="pt-2 pb-8">
+        <>
             <p className="sr-only" role="status">{resultCount}</p>
-            {featuredProject && (
-                <div className="inner-page-width">
-                    <ProjectListing project={featuredProject} />
-                </div>
-            )}
-            {hasDivider && <PipeDivider />}
-            {moreProjects.length > 0 && (
-                <section aria-labelledby="more-projects" className="inner-page-width">
-                    <h2 id="more-projects" className="section-title">{listTitle}</h2>
-                    <ul role="list" className="mt-6">
-                        {moreProjects.map((project) => (
-                            <li key={project.id} className="pipe-branch pb-10">
-                                <ProjectListing project={project} />
-                            </li>
-                        ))}
-                    </ul>
+            {hasChalk && <ChalkFeature />}
+            {others.length > 0 && (
+                <section className="inner-page-width inner-page-intro">
+                    <h2 className="section-title">{copy.moreTitle}</h2>
+                    <ProjectListing projects={others} detailsLabel={copy.details} />
                 </section>
             )}
-            {projects.length === 0 && <p className="inner-page-width text-slate-300">{copy.emptyMessage}</p>}
-        </div>
+            {projects.length === 0 && <p className="inner-page-width py-12 text-slate-300">{copy.emptyMessage}</p>}
+        </>
     );
 }

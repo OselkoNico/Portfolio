@@ -1,84 +1,90 @@
-import { useNavigate } from "react-router-dom";
-import { useLanguage } from "../hooks/useLanguage";
-import Button from "../components/ui/Button";
-import { ArrowRight, CircleCheck, FileUser, MapPin } from "lucide-react";
-import Card from "../components/ui/Card";
-import avatar112 from "../assets/avatar-112.webp?no-inline";
-import avatar168 from "../assets/avatar-168.webp?no-inline";
-import { PAGE_PATHS } from "../data/routes";
-import { CV_PATH } from "../data/contact";
+import { Link } from "react-router-dom";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { GITHUB_URL, LINKEDIN_URL, SITE_MOBILE_NAME, SITE_NAME } from "../data/contact";
 import { HERO } from "../data/hero";
-import DeveloperCode from "./DeveloperCode";
-import GridZone from "../components/ui/GridZone";
+import { PAGE_PATHS } from "../data/routes";
+import { useLanguage } from "../hooks/useLanguage";
+import "./Hero.css";
+
+const WAVE_COUNT = 28;
+const PROFILES = [
+    { label: "GitHub", url: GITHUB_URL },
+    { label: "LinkedIn", url: LINKEDIN_URL }
+];
+const PORTRAIT = "/avatar-social.jpg";
+
+// El SVG se calcula una sola vez. CSS mueve la trama sin repintar el estado de React.
+const WAVES = Array.from({ length: WAVE_COUNT }, (_, i) => ({
+    path: `M-20 ${420 - i * 5} C260 ${630 - i * 8} 420 ${160 + i * 13} 600 ${300 + i * 4} S850 ${40 + i * 14} 1050 ${100 + i * 9}`,
+    opacity: 0.11 + i * 0.008
+}));
+
+function Waves() {
+    return (
+        <svg className="hero-waves" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+            {WAVES.map(({ path, opacity }) => <path key={path} d={path} opacity={opacity} />)}
+        </svg>
+    );
+}
+
+function Portrait() {
+    return (
+        <div className="relative col-start-2 row-start-2 w-full self-center justify-self-center sm:row-span-3 sm:row-start-1 sm:w-[94%]">
+            <img className="w-full rounded-full" src={PORTRAIT} alt={SITE_NAME} width="600" height="600" fetchPriority="high" />
+            <svg className="portrait-orbit" viewBox="0 0 200 200" aria-hidden="true">
+                <circle cx="100" cy="100" r="95" opacity=".34" strokeWidth=".45" />
+                <circle cx="100" cy="100" r="95" pathLength="100" strokeDasharray="5 45" />
+                <circle cx="195" cy="100" r="1.75" fill="currentColor" />
+                <circle cx="5" cy="100" r="1.75" fill="currentColor" />
+            </svg>
+        </div>
+    );
+}
+
+function HeroActions() {
+    const language = useLanguage();
+    const copy = HERO[language];
+    const paths = PAGE_PATHS[language];
+
+    return (
+        <div className="space-y-3 text-sm font-medium">
+            <div className="flex flex-wrap items-center gap-x-6">
+                <Link to={paths.projects} className="compact-action primary-action gap-2">
+                    {copy.projectsLabel} <ArrowRight size={17} aria-hidden="true" />
+                </Link>
+                <Link to={paths.contact} className="text-action text-white">{copy.contactLabel}</Link>
+            </div>
+            <div className="flex gap-5 text-slate-300">
+                {PROFILES.map(({ label, url }) => (
+                    <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 hover:text-cyan-400">
+                        {label} <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                ))}
+            </div>
+        </div>
+    );
+}
 
 export default function Hero() {
-  const language = useLanguage();
-  const copy = HERO[language];
-  const navigate = useNavigate();
+    const copy = HERO[useLanguage()];
 
-  const githubHandle = copy.githubUrl.replace("https://", "");
-
-  return (
-    <GridZone variant="hero">
-      <section className="flex flex-col lg:flex-row gap-10 lg:gap-8 px-4 sm:px-6 lg:px-8 py-8 lg:py-6 max-w-screen-2xl mx-auto">
-        <div className="flex-1 min-w-0 flex flex-col gap-6">
-          <div>
-            <span className="flex items-center gap-2 text-xs font-medium text-slate-300 bg-slate-800/50 border border-slate-700 rounded-full px-3 py-1 w-fit">
-              <MapPin size={14} className="shrink-0 text-cyan-400" aria-hidden="true" />
-              {copy.locationAndAvailability}
-            </span>
-          </div>
-
-          <section className="flex flex-col gap-2">
-            <h1 className="text-4xl sm:text-5xl xl:text-[clamp(3rem,4vw,3.75rem)] font-bold leading-tight text-balance">{copy.headline}</h1>
-            <p className="text-lg sm:text-xl font-semibold text-cyan-400 text-balance">
-              <span className="block">{copy.name}</span>
-              <span className="block text-base sm:text-lg font-medium text-slate-300">{copy.subtitle}</span>
-            </p>
-            <p className="text-slate-300/90 max-w-prose text-pretty">
-              {copy.description}
-            </p>
-          </section>
-
-          <div className="flex flex-wrap gap-4">
-            <Button variant="primary" onClick={() => navigate(PAGE_PATHS[language].projects)}>
-              {copy.projectsLabel} <ArrowRight size={18} aria-hidden="true" />
-            </Button>
-          
-              <a href={CV_PATH}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-3 rounded-lg font-semibold cursor-pointer transition-colors text-white bg-slate-800 border border-slate-600 hover:bg-slate-700 flex items-center justify-center gap-2 w-fit">
-              <FileUser size={18} className="text-cyan-300" aria-hidden="true" /> {copy.cvLabel}
-            </a>
-          </div>
-        </div>
-
-        <div className="flex-1 min-w-0">
-          <Card className="shadow-feature">
-            <div className="flex flex-col gap-4">
-              <div className="flex items-center gap-3">
-                <img
-                  src={avatar112}
-                  srcSet={`${avatar112} 2x, ${avatar168} 3x`}
-                  width={56}
-                  height={56}
-                  decoding="async"
-                  alt=""
-                  className="w-14 h-14 rounded-xl object-cover"
-                />
-                <span className="text-sm text-slate-300">{githubHandle}</span>
-              </div>
-
-              <DeveloperCode code={copy.code} />
-              <div className="flex items-center gap-2 text-xs text-slate-300 bg-slate-900 border border-slate-700 rounded-lg px-4 py-3">
-                <CircleCheck size={18} className="shrink-0 text-cyan-300" aria-hidden="true" />
-                {copy.status.description}
-              </div>
+    return (
+        <section className="profile-hero">
+            <Waves />
+            <div className="inner-page-width relative grid grid-cols-[59%_35%] items-center justify-between gap-y-5 py-10 sm:grid-cols-[55%_38%] sm:py-[min(7vw,7rem)]">
+                <p className="col-span-full flex items-center gap-2 self-end text-xs text-slate-300 sm:col-span-1 sm:text-sm">
+                    <span className="size-2 shrink-0 rounded-full bg-cyan-400 ring-4 ring-cyan-400/10" />{copy.locationAndAvailability}
+                </p>
+                <div>
+                    <h1 className="inner-page-title max-sm:max-w-[7ch] max-sm:text-[clamp(2.4rem,10.8vw,4rem)]">{SITE_MOBILE_NAME}</h1>
+                    <p className="font-display mt-2 text-[clamp(1.0625rem,3vw,2.5rem)] leading-tight font-medium tracking-tight text-cyan-400 max-sm:max-w-[18ch]">{copy.subtitle}</p>
+                </div>
+                <Portrait />
+                <div className="col-span-full self-start space-y-6 sm:col-span-1">
+                    <p className="copy-text max-w-[45ch]">{copy.description}</p>
+                    <HeroActions />
+                </div>
             </div>
-          </Card>
-        </div>
-      </section>
-    </GridZone>
-  );
+        </section>
+    );
 }

@@ -1,8 +1,9 @@
 export interface SkillsPageContent {
+    summary: { title: string; linkLabel: string };
     title: string;
     description: string;
-    projectsTitle: string;
     toolsTitle: string;
     workTitle: string;
-    actions: Record<"projects" | "contact", string>;
+    learningTitle: string;
+    projectsLabel: string;
 }

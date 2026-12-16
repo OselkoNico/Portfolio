@@ -4,16 +4,16 @@ import type { AboutPageContent } from "../types/aboutPage";
 export const ABOUT_PAGE: Localized<AboutPageContent> = {
     es: {
         header: {
-            title: "Sobre mí",
-            description: "Soy desarrollador Full Stack junior y estoy de prácticas en Ddreamers. Antes trabajé más de diez años como maestro fontanero.",
-            contactLabel: "Contactar",
-            cvLabel: "Ver CV"
+            title: "Más de diez años resolviendo problemas.",
+            description: "Ahora también con código."
         },
         story: {
             title: "Del oficio al software",
+            linkLabel: "Conocer ChalkTeacher",
             paragraphs: [
-                "En fontanería aprendí a localizar la causa de una avería y a explicar al cliente qué había que reparar. En desarrollo sigo el mismo método: reproduzco la incidencia, busco la causa y explico el cambio al equipo.",
-                "Uso Claude Code para desarrollar, depurar y documentar. Para este portfolio combino Claude Code y Codex y coordino las tareas en Orca. He creado skills para preparar la documentación de tickets, pull requests y commits, y reviso los cambios antes de incorporarlos."
+                "Durante más de diez años trabajé como maestro fontanero en Bilbao. Cuando llegaba a una avería, lo primero era entender qué había pasado. Después tocaba explicar al cliente qué había que reparar y coordinar el trabajo con otros profesionales.",
+                "Hoy, cuando algo falla en una aplicación, sigo un proceso parecido. Reproduzco el problema, busco la causa y explico al equipo qué he cambiado y cómo comprobarlo.",
+                "Después de formarme en Deusto Formación, empecé mis prácticas en Ddreamers. Fuera del trabajo desarrollo ChalkTeacher para poder revisar lo que hacen varios agentes de IA a la vez."
             ]
         },
         availability: {
@@ -22,9 +22,8 @@ export const ABOUT_PAGE: Localized<AboutPageContent> = {
         },
         timelineTitle: "Trayectoria",
         contact: {
-            title: "Contacto",
-            channelsTitle: "Correo y perfiles",
-            description: "Si estás buscando un perfil junior de Full Stack o Frontend, escríbeme y hablamos.",
+            title: "¿Hablamos?",
+            channelsTitle: "Contacto directo",
             copyLabel: "Copiar correo",
             copiedMessage: "Correo copiado.",
             copyError: "No se pudo copiar. Selecciona la dirección para copiarla.",
@@ -48,16 +47,16 @@ export const ABOUT_PAGE: Localized<AboutPageContent> = {
     },
     en: {
         header: {
-            title: "About me",
-            description: "I’m a junior full-stack developer and an intern at Ddreamers. Before moving into software, I spent more than ten years as a master plumber.",
-            contactLabel: "Get in touch",
-            cvLabel: "View CV"
+            title: "Over ten years solving problems.",
+            description: "Now with code, too."
         },
         story: {
             title: "From plumbing to software",
+            linkLabel: "Explore ChalkTeacher",
             paragraphs: [
-                "As a plumber, I learned to find the cause of a fault and explain to the customer what needed fixing. I take the same approach in software: I reproduce the issue, trace it to its source and explain the change to the team.",
-                "I use Claude Code to develop, debug and write documentation. For this portfolio, I use Claude Code and Codex and coordinate tasks in Orca. I’ve built skills to draft documentation for tickets, pull requests and commits, and I review changes before integrating them."
+                "For more than ten years I worked as a master plumber in Bilbao. My first job was to find out what went wrong. Then I explained the repair to the customer and coordinated the work with other trades.",
+                "When an application fails, I follow a similar process. I reproduce the issue, trace it to its source and show the team what I changed and how to check it.",
+                "After training at Deusto Formación, I started my internship at Ddreamers. Outside work, I build ChalkTeacher to review the work of several AI agents at once."
             ]
         },
         availability: {
@@ -66,9 +65,8 @@ export const ABOUT_PAGE: Localized<AboutPageContent> = {
         },
         timelineTitle: "Career path",
         contact: {
-            title: "Contact",
-            channelsTitle: "Email and profiles",
-            description: "If you’re hiring for a junior full-stack or frontend role, I’d be happy to hear from you.",
+            title: "Let’s talk.",
+            channelsTitle: "Direct contact",
             copyLabel: "Copy email address",
             copiedMessage: "Email address copied.",
             copyError: "Could not copy the address. Select it to copy it manually.",

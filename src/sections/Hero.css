@@ -1,0 +1,61 @@
+.profile-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 82% 55%, var(--color-slate-800), transparent 52%);
+}
+
+.profile-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 65% 45%, color-mix(in srgb, var(--color-cyan-400) 14%, transparent), transparent 46%);
+}
+
+.hero-waves, .portrait-orbit {
+    position: absolute;
+    color: var(--color-cyan-400);
+    stroke: currentColor;
+    fill: none;
+    pointer-events: none;
+}
+
+.hero-waves {
+    inset: 0;
+    width: 105%;
+    height: 100%;
+    stroke-width: .85;
+    mask-image: linear-gradient(90deg, transparent 30%, black 73%);
+}
+
+.portrait-orbit {
+    inset: -6%;
+    width: 112%;
+}
+
+@media (width < 40rem) {
+    .hero-waves {
+        height: 67%;
+        mask-image: linear-gradient(90deg, transparent 15%, black 95%);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .profile-hero::before { animation: tide 10s ease-in-out infinite alternate; }
+    .hero-waves { animation: drift 9s ease-in-out infinite alternate; }
+    .portrait-orbit { animation: orbit 23s linear infinite; }
+}
+
+@keyframes tide {
+    from { transform: translate(1%, 10%); }
+    to { transform: translate(16%, -14%); }
+}
+
+@keyframes drift {
+    from { transform: translate(-4%, 4%) skewY(-5deg); }
+    to { transform: translate(0, -4%) skewY(5deg); }
+}
+
+@keyframes orbit {
+    to { transform: rotate(360deg); }
+}

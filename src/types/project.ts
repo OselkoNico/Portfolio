@@ -1,4 +1,4 @@
-export type ProjectCategory = "Angular" | "React" | "Backend" | "Full Stack";
+export type ProjectCategory = "AI" | "Frontend" | "Angular" | "React" | "Backend" | "Full Stack";
 export type ProjectFilter = "all" | ProjectCategory;
 export type ProjectKind = "full-stack" | "backend" | "learning";
 

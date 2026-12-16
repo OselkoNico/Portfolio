@@ -1,61 +1,31 @@
 import type { Localized } from "../types/language";
 import type { HomeContent } from "../types/home";
 
+export const CONTACT_PATHS: Localized<string> = { es: "/contacto", en: "/en/contact" };
+
 export const HOME: Localized<HomeContent> = {
     es: {
-        featuredProjects: {
-            eyebrow: "PROYECTOS",
-            title: "Proyectos seleccionados",
-            linkLabel: "Ver todos los proyectos",
-            banner: {
-                title: "¿Quieres ver el código completo?",
-                description: "Revisa el código, los tests y los README en GitHub.",
-                buttonLabel: "Ver repositorios en GitHub"
-            }
-        },
-        specialities: {
-            eyebrow: "STACK Y CAPACIDADES",
-            title: "Especialidades",
-            description: "Lo que he trabajado en la formación, en mis proyectos y en las prácticas: del frontend a la API y la base de datos."
+        featuredProjects: { title: "Otros proyectos", linkLabel: "Ver todos" },
+        about: {
+            description: "Antes de dedicarme al desarrollo fui maestro fontanero en Bilbao. Todavía aplico lo que aprendí buscando el origen de una avería.",
+            linkLabel: "Leer mi historia"
         },
         contact: {
-            eyebrow: "CONTACTO DIRECTO",
-            title: "¿Buscas un desarrollador junior con ganas de aprender y resolver?",
-            description: "Estoy abierto a entrevistas técnicas y pruebas de código, en Bizkaia o en remoto.",
-            emailLabel: "Iniciar conversación",
-            copyLabels: {
-                idle: "Copiar email",
-                copied: "Email copiado",
-                error: "No se pudo copiar"
-            }
+            title: "¿Hablamos?",
+            description: "Busco un puesto junior de desarrollo Full Stack o Frontend en Bizkaia o en remoto.",
+            label: "Contactar"
         }
     },
     en: {
-        featuredProjects: {
-            eyebrow: "PROJECTS",
-            title: "Selected projects",
-            linkLabel: "View all projects",
-            banner: {
-                title: "Want to explore the code?",
-                description: "Explore the code, tests and READMEs on GitHub.",
-                buttonLabel: "View repositories on GitHub"
-            }
-        },
-        specialities: {
-            eyebrow: "TECH STACK AND SKILLS",
-            title: "Specialties",
-            description: "What I’ve worked on during training, personal projects and my internship, from frontends to APIs and databases."
+        featuredProjects: { title: "Other projects", linkLabel: "View all" },
+        about: {
+            description: "Before becoming a developer I was a master plumber in Bilbao. I still use what I learnt tracing faults back to their source.",
+            linkLabel: "Read my story"
         },
         contact: {
-            eyebrow: "GET IN TOUCH",
-            title: "Looking for a junior developer who enjoys learning and solving problems?",
-            description: "I’m open to technical interviews and coding assessments, in Bizkaia or remotely.",
-            emailLabel: "Send an email",
-            copyLabels: {
-                idle: "Copy email address",
-                copied: "Email address copied",
-                error: "Could not copy"
-            }
+            title: "Let’s talk.",
+            description: "I’m looking for a junior full-stack or frontend role in Bizkaia or remotely.",
+            label: "Get in touch"
         }
     }
 };

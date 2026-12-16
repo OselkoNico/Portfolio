@@ -6,9 +6,9 @@ export const milestones: Localized<Milestone[]> = {
         {
             title: "Desarrollador Full Stack en prácticas",
             subTitle: "Ddreamers",
-            period: "Desde octubre de 2026",
+            period: "Octubre de 2026 — Actualidad",
             isCurrent: true,
-            description: "Desarrollo y mantengo USA-LO, una tienda en línea con catálogo, moneda e idioma por país. Trabajo con tickets en Jira y revisiones de código."
+            description: "Trabajo en USA-LO, una tienda online que adapta el catálogo, la moneda y el idioma a cada país. Desarrollo funcionalidades, resuelvo incidencias y reviso los cambios con el equipo."
         },
         {
             title: "Curso Superior FullStack Developer",
@@ -32,9 +32,9 @@ export const milestones: Localized<Milestone[]> = {
         {
             title: "Full-stack developer intern",
             subTitle: "Ddreamers",
-            period: "Since October 2026",
+            period: "October 2026 — Present",
             isCurrent: true,
-            description: "I develop and maintain USA-LO, an online shop with country-specific catalogues, currencies and languages. I work with Jira tickets and code reviews."
+            description: "I work on USA-LO, an online shop with country-specific catalogues, currencies and languages. I build features, fix issues and review changes with my team."
         },
         {
             title: "Advanced Full Stack Development course",

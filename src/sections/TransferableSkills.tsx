@@ -1,24 +1,28 @@
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { CONTACT_HASH, PAGE_PATHS } from "../data/routes";
+import { PAGE_PATHS } from "../data/routes";
 import { useLanguage } from "../hooks/useLanguage";
-import SkillFacts from "../components/ui/SkillFacts";
 import { SKILLS_PAGE } from "../data/skillsPage";
-import { transferableSkills } from "../data/transferableSkills";
+import { JAVA_PLAN } from "../data/projects";
 
 export default function TransferableSkills() {
     const language = useLanguage();
     const copy = SKILLS_PAGE[language];
-    const { projects, contact } = copy.actions;
-    const paths = PAGE_PATHS[language];
+    const plan = JAVA_PLAN[language];
+    const [repository] = plan.links;
 
     return (
-        <section aria-labelledby="skill-work">
-            <h2 id="skill-work" className="section-title mb-4">{copy.workTitle}</h2>
-            <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:items-end">
-                <SkillFacts skills={transferableSkills[language]} />
-                <div className="flex flex-wrap gap-2 lg:justify-end">
-                    <Link to={paths.projects} className="compact-action secondary-action">{projects}</Link>
-                    <Link to={`${paths.about}${CONTACT_HASH}`} className="compact-action primary-action">{contact}</Link>
+        <section className="bg-night-deep">
+            <div className="inner-page-width inner-page-intro space-y-4">
+                <h2 className="section-title">{copy.learningTitle}</h2>
+                <p className="copy-text">{plan.listing.description}</p>
+                <div className="flex flex-wrap gap-x-6">
+                    <a href={repository.url} target="_blank" rel="noopener noreferrer" className="text-action">
+                        {repository.listingLabel} <ArrowUpRight size={17} aria-hidden="true" />
+                    </a>
+                    <Link to={PAGE_PATHS[language].projects} className="text-action">
+                        {copy.projectsLabel} <ArrowRight size={17} aria-hidden="true" />
+                    </Link>
                 </div>
             </div>
         </section>

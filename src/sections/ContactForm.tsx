@@ -6,7 +6,7 @@ import { CONTACT_EMAIL } from "../data/contact";
 import { useContactForm } from "../hooks/useContactForm";
 import type { ContactForm as ContactValues } from "../types/contactForm";
 
-const FIELD_STYLE = "min-h-11 w-full min-w-0 rounded-lg border bg-slate-800 px-3 py-2.5 text-white caret-cyan-400";
+const FIELD_STYLE = "min-h-11 w-full min-w-0 rounded-lg border bg-slate-900 px-3 py-2.5 text-white caret-cyan-400";
 
 interface ContactFieldProps {
     name: keyof ContactValues;
@@ -33,7 +33,7 @@ function ContactField({ name, value, error, isReadOnly, onChange, onBlur }: Cont
         readOnly: isReadOnly,
         "aria-invalid": Boolean(error),
         "aria-describedby": error ? errorId : undefined,
-        className: `${FIELD_STYLE} ${error ? "border-red-400" : "border-slate-400 focus-visible:border-cyan-400"}`,
+        className: `${FIELD_STYLE} ${error ? "border-red-400" : "border-slate-500 focus-visible:border-cyan-400"}`,
         onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => onChange(name, event.currentTarget.value),
         onBlur: (event: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => onBlur(name, event.currentTarget.value)
     };
@@ -58,7 +58,7 @@ export default function ContactForm() {
 
     return (
         <div className="min-w-0">
-            <h3 id={titleId} className="text-lg leading-tight font-bold">{formCopy.title}</h3>
+            <h2 id={titleId} className="section-subtitle">{formCopy.title}</h2>
             <form ref={formRef} aria-labelledby={titleId} noValidate onSubmit={handleSubmit} className="relative mt-3.5 space-y-3.5">
                 <div className="grid gap-3.5 sm:grid-cols-2">
                     <ContactField name="name" value={values.name} error={touched.name ? errors.name : undefined} {...fieldHandlers} />

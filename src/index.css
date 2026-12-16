@@ -1,67 +1,80 @@
 @import "tailwindcss";
 
-/* Colores propios del sistema (ver DESIGN.md); el resto sale de la paleta slate/cyan de Tailwind */
+/* Conservamos los nombres de las utilidades existentes con la paleta del portfolio. */
 @theme {
-    --color-night: #0a1120;
-    --color-night-deep: #070d18;
-    /* Tuberías del plano técnico: cian apagado sobre el fondo, para separar sin competir con la acción principal */
-    --color-pipe: color-mix(in oklab, var(--color-cyan-400) 48%, var(--color-night));
+    --font-sans: "Inter", Arial, sans-serif;
+    --font-display: "Space Grotesk", Arial, sans-serif;
+    --color-white: #f2f6f4;
+    --color-night: #080f10;
+    --color-night-deep: #0e1b1c;
+    --color-cyan-300: #a4f6df;
+    --color-cyan-400: #70e3c5;
+    --color-cyan-500: #54cbb7;
+    --color-slate-950: var(--color-night-deep);
+    --color-slate-900: #102121;
+    --color-slate-800: #162829;
+    --color-slate-700: #253739;
+    --color-slate-600: #46625b;
+    --color-slate-500: #86a7a5;
+    --color-slate-400: #a3b5b1;
+    --color-slate-300: #b3c5c2;
+    --color-slate-200: #dcece9;
+    --color-slate-100: #f3faf8;
     --shadow-feature: 0 0 24px color-mix(in oklab, var(--color-cyan-400) 8%, transparent);
 }
 
 @utility primary-action {
-    color: var(--color-black);
-    background-image: linear-gradient(to right, var(--color-cyan-400), var(--color-cyan-500));
+    color: var(--color-night-deep);
+    background-color: var(--color-cyan-400);
 
     @variant hover {
         &:not(:disabled) {
-            filter: brightness(1.05);
+            background-color: var(--color-cyan-300);
         }
     }
 }
 
 @utility inner-page-width {
-    @apply mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[96rem] px-[min(6.4%,6.15rem)];
 }
 
 @utility inner-page-intro {
-    @apply pt-6 pb-7 lg:pt-8 lg:pb-8;
+    @apply py-[clamp(2.25rem,5.4vw,5.25rem)];
 }
 
 @utility inner-page-title {
-    @apply text-3xl leading-tight font-bold tracking-[-0.01em] text-balance sm:text-4xl;
+    @apply text-[clamp(2.375rem,7vw,5.625rem)] leading-[1.07] font-semibold tracking-[-0.04em] text-balance;
 }
 
 @utility section-title {
-    @apply text-2xl leading-tight font-bold text-balance;
+    @apply text-[clamp(1.75rem,4.2vw,3.625rem)] leading-[1.07] font-semibold tracking-[-0.04em] text-balance;
 }
 
-/* Elemento colgado de un montante: ramal a la altura de su primera línea; el último corta la tubería ahí. */
-@utility pipe-branch {
-    position: relative;
-    padding-inline-start: calc(var(--spacing) * 10);
+@utility copy-text {
+    @apply max-w-[62ch] text-[clamp(0.9375rem,1.58vw,1.1875rem)] leading-[1.58] text-slate-300;
+}
 
-    &::before {
-        content: "";
-        position: absolute;
-        inset-block: 0;
-        left: 0;
-        border-left: 8px double var(--color-pipe);
+@utility section-subtitle {
+    @apply text-[clamp(1.25rem,2.4vw,2rem)] leading-[1.15] font-semibold tracking-[-0.04em] text-balance;
+}
+
+@utility text-action {
+    @apply inline-flex min-h-11 items-center gap-2 text-sm font-medium text-cyan-400 hover:text-cyan-300 hover:underline underline-offset-4;
+}
+
+@utility split-section {
+    @apply inner-page-intro grid items-start gap-6 sm:grid-cols-[35%_minmax(0,1fr)] sm:gap-x-[6%];
+}
+
+@layer components {
+    .disclosure summary {
+        @apply flex min-h-12 cursor-pointer items-center justify-between gap-4 py-3 font-semibold hover:text-cyan-400;
     }
 
-    &::after {
-        content: "";
-        position: absolute;
-        top: 10px;
-        left: 8px;
-        width: 24px;
-        border-top: 8px double var(--color-pipe);
-    }
-
-    &:last-child::before {
-        bottom: auto;
-        height: 18px;
-    }
+    .disclosure summary::-webkit-details-marker { display: none; }
+    .disclosure summary::after { content: "+"; color: var(--color-cyan-400); }
+    .disclosure[open] summary::after { content: "−"; }
+    .disclosure p { @apply mb-3 max-w-prose leading-relaxed text-slate-300; }
 }
 
 @utility compact-action {
@@ -69,10 +82,13 @@
 }
 
 @utility secondary-action {
-    @apply border border-slate-600 bg-slate-800 text-white hover:bg-slate-700;
+    @apply border border-slate-600 text-white hover:text-cyan-400 hover:border-cyan-400;
 }
 
 @layer base {
+    h1, h2, h3 { font-family: var(--font-display); }
+    button:enabled { cursor: pointer; }
+
     html {
         color-scheme: dark;
         scrollbar-color: var(--color-slate-700) var(--color-night-deep);

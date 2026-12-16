@@ -6,11 +6,12 @@ interface SectionIntro {
 }
 
 export interface AboutPageContent {
-    header: SectionIntro & { contactLabel: string; cvLabel: string };
-    story: { title: string; paragraphs: string[] };
+    header: SectionIntro;
+    story: { title: string; linkLabel: string; paragraphs: string[] };
     availability: SectionIntro;
     timelineTitle: string;
-    contact: SectionIntro & {
+    contact: {
+        title: string;
         channelsTitle: string;
         copyLabel: string;
         copiedMessage: string;

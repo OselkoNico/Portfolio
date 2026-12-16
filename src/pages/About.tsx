@@ -1,24 +1,26 @@
-import PipeDivider from "../components/ui/PipeDivider";
+import { Navigate, useLocation } from "react-router-dom";
+import { CONTACT_HASH, PAGE_PATHS } from "../data/routes";
+import { useLanguage } from "../hooks/useLanguage";
 import AboutHeader from "../sections/AboutHeader";
 import AboutStory from "../sections/AboutStory";
-import AvailabilityCard from "../sections/AvailabilityCard";
-import ContactSection from "../sections/ContactSection";
+import ContactCTA from "../sections/ContactCTA";
 import MilestoneTimeline from "../sections/MilestoneTimeline";
+import Specialities from "../sections/Specialities";
 
 export default function About() {
+    const { hash, search } = useLocation();
+    const paths = PAGE_PATHS[useLanguage()];
+
+    // Los enlaces antiguos del portfolio apuntaban al formulario dentro de Sobre mí.
+    if (hash === CONTACT_HASH) return <Navigate to={{ pathname: paths.contact, search }} replace />;
+
     return (
         <>
             <AboutHeader />
-            <PipeDivider />
-            <div className="inner-page-width">
-                <div className="grid items-start gap-x-16 gap-y-6 pt-4 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-                    <AboutStory />
-                    <AvailabilityCard />
-                </div>
-                <MilestoneTimeline />
-            </div>
-            <PipeDivider isFlipped />
-            <ContactSection />
+            <AboutStory />
+            <MilestoneTimeline />
+            <Specialities />
+            <ContactCTA />
         </>
     );
 }

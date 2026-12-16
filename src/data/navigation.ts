@@ -1,3 +1,4 @@
+import { CHALK_NAME } from "./projects";
 import type { Localized, PageId } from "../types/language";
 
 export const NAVIGATION: Localized<{
@@ -12,7 +13,7 @@ export const NAVIGATION: Localized<{
     builtWith: string;
 }> = {
     es: {
-        pages: { home: "Inicio", projects: "Proyectos", skills: "Aptitudes", about: "Sobre mí y Contacto" },
+        pages: { chalkTeacher: CHALK_NAME, home: "Inicio", projects: "Proyectos", skills: "Aptitudes", about: "Sobre mí", contact: "Contacto" },
         primary: "Principal",
         skip: "Saltar al contenido",
         openMenu: "Abrir menú",
@@ -23,7 +24,7 @@ export const NAVIGATION: Localized<{
         builtWith: "Hecho con TypeScript y Tailwind."
     },
     en: {
-        pages: { home: "Home", projects: "Projects", skills: "Skills", about: "About & Contact" },
+        pages: { chalkTeacher: CHALK_NAME, home: "Home", projects: "Projects", skills: "Skills", about: "About me", contact: "Contact" },
         primary: "Primary",
         skip: "Skip to content",
         openMenu: "Open menu",

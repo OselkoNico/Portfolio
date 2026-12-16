@@ -3,25 +3,21 @@ import type { SkillsPageContent } from "../types/skillsPage";
 
 export const SKILLS_PAGE: Localized<SkillsPageContent> = {
     es: {
-        title: "Aptitudes técnicas",
-        description: "Desarrollo interfaces y APIs con JavaScript. Estos son los proyectos donde puedes ver cómo trabajo y las herramientas que uso.",
-        projectsTitle: "Tecnologías en proyectos",
+        summary: { title: "Tecnologías", linkLabel: "Cómo las utilizo" },
+        title: "Cómo trabajo",
+        description: "Cuatro decisiones de mis proyectos explican cómo uso estas herramientas.",
         toolsTitle: "Herramientas y prácticas",
-        workTitle: "Cómo trabajo",
-        actions: {
-            projects: "Ver proyectos",
-            contact: "Contactar"
-        }
+        workTitle: "Organización y trabajo en equipo",
+        learningTitle: "En formación",
+        projectsLabel: "Ver proyectos"
     },
     en: {
-        title: "Technical skills",
-        description: "I build interfaces and APIs with JavaScript. These projects show how I work and which tools I use.",
-        projectsTitle: "Technologies in my projects",
+        summary: { title: "Technologies", linkLabel: "How I use them" },
+        title: "How I work",
+        description: "Four decisions from my projects show how I use these tools.",
         toolsTitle: "Tools and practices",
-        workTitle: "How I work",
-        actions: {
-            projects: "View projects",
-            contact: "Get in touch"
-        }
+        workTitle: "Planning and teamwork",
+        learningTitle: "Currently learning",
+        projectsLabel: "View projects"
     }
 };
